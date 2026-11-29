@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.93.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.94.0...HEAD)
+
+## [0.94.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.93.0...byworkflow-0.94.0) (2026-11-29)
+
+**Expiring weekly quota counts as surplus** — Paid weekly allowance no longer resets unused just because it sits below the `>50%` surplus threshold. When a fresh quota reading shows a paid plan is within 24 hours of its weekly reset, still below 90% weekly usage, and its session window is not throttled, your Manager treats that plan as in surplus: it may scale up to 4–5 concurrent tracks and routes self-selected work to that plan's models first. The 90% weekly stop, the active-task cap, goal-anchored work selection, and the adoption-vs-discard quality brake all still apply.
 
 ## [0.93.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.92.0...byworkflow-0.93.0) (2026-11-29)
 
