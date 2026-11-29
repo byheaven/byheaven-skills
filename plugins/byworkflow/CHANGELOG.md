@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.92.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.93.0...HEAD)
+
+## [0.93.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.92.0...byworkflow-0.93.0) (2026-11-29)
+
+**Always-loaded followup closure** — Task owners now sweep for out-of-scope defects, unmet-bar or blocked items, recurring process friction, and later-real-use observations directly inside their core closure contract rather than relying on an on-demand reference file. Mandate-covered followups and observations route silently to your Manager, project queue, or observation record with zero placeholder filler, so your report surfaces only decisions that need you.
+
+### Improvements
+
+- **Closure reference** Slimmed repetition in `task-owner/references/closure.md` while keeping architecture-impact checks, five-route disposition, the process-delta evidence bar, and conditional micro-retros
+- **Manager** Inspects silently handed-off followups and post-merge observations in task-owner closure receipts before settling a task or refilling freed slots, keeping mandate-covered items out of your Decisions
 
 ## [0.92.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.91.0...byworkflow-0.92.0) (2026-11-28)
 
