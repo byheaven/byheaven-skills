@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.94.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.94.1...HEAD)
+
+## [0.94.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.94.0...byworkflow-0.94.1) (2026-11-30)
+
+**Smaller video QA runs** — Task scratch goes to the machine’s managed scratch directory. Video QA keeps the measurements and frames that support its verdict and clears intermediate frame dumps.
 
 ## [0.94.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.93.0...byworkflow-0.94.0) (2026-11-29)
 

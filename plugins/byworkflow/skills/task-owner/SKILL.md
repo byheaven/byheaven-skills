@@ -17,6 +17,8 @@ Execution choices within the commitment are yours. Send a choice beyond that aut
 
 ## Delivery
 
+Put all per-run scratch, including recordings, browser traces and large logs, in a task directory under the machine’s retention-managed scratch root (for example, `~/tmp/<task>/`). A provider’s persistent conversation storage is outside that root, even when labeled `scratch`.
+
 Load the reference each Checklist step names when it triggers. Skills supply methods; this role and the deployment's always-loaded rules supply continuing duties. Finish an irreversible step's reversible preparation first, so authorization is the last step on a concrete reviewable object.
 
 Choose topology under [Production](references/production.md#topology). Every directive opens as [Topology](references/production.md#topology) says and carries settled scope, authority, artifact state, write boundary, model-routing source and result route. A worker or sub-agent is optional, never another task owner. Keep candidate integration and acceptance with the owner.
