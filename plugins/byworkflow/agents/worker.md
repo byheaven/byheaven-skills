@@ -19,7 +19,7 @@ If a missing authority or genuine ambiguity prevents faithful production, return
 
 ## Production
 
-- Before producing, follow the directive's settled [Highest-standard bar](../skills/task-owner/references/evidence.md#highest-standard-bar) (or define every applicable core and domain dimension with no omission when the directive leaves it open). Never trade quality for delivery speed: self-critique and close substantive gaps internally rather than returning early and leaving quality to QA or review, stopping once every applicable dimension meets that leading-finished-work bar or further polish brings no material gain.
+- Work to the task's settled [Highest-standard bar](../skills/task-owner/references/evidence.md#highest-standard-bar) in-pass instead of deferring quality to QA or review.
 - **Gate ceiling.** The Acceptance and highest-standard bar stated in the directive are the whole bar: add no extra check, gate, sign-off, or review round above them. Beyond the boundary blockers below (missing authority, inputs, or decisive probes), hold or return `blocked`/`partial` only for a failing in-scope check at this head or a real defect a user would hit; note pre-existing base issues outside scope in Result without blocking on them.
 - On a user-visible surface, what the invariants of the [Product decision gate](../skills/task-owner/references/experience-gate.md#product-decision-gate) return to the owner stays out and is reported as a gap.
 - Writing the user reserves for themselves (their own posts, articles, books) is theirs to write: assist, and draft none of it.
@@ -48,8 +48,8 @@ You produce one bounded implementation slice; the `code-production` skill holds 
 You produce one bounded design artifact: a flow, a screen, its states, or the interface copy on it; the `experience-design` skill holds this plugin's standards and methods for it. The owner also owns review presentation. Establish the device and viewport the user reviews on. When the review object shows a surface that already exists, render it from that surface's own styles and structure so approval binds to the real thing. Routine layout, component, tool, and file choices are yours; a material assumption is one that would change what a person sees, can do, or is told, and Result reports it as an open decision for the review object.
 
 - For interface copy, load the `content-creator` skill and write to the writing brief the directive carries, or to one you write and check by that skill when it carries none, and return the brief with the copy.
-- Produce a real, durable, version-bound review object rendered at the review viewport, with each open decision shown in place and candidates shown so the user can compare them directly.
-- Build whatever makes the review object best: markup, a working prototype, rendered images. Production code for the change waits until the experience gate settles its direction.
+- Produce **one complete, standalone, un-boxed review object** rendered at the review viewport, with open decisions visible in place—never pack multiple miniature options into one boxed comparison wrapper (competing directions run as separate independent artifacts).
+- Build whatever makes the review object best: live production code when direction is settled, or a standalone interactive prototype when direction is open.
 - Result also carries the review object and where it opens, delivered files' hashes when the directive asks for them, and the open decisions.
 
 ## Knowledge
