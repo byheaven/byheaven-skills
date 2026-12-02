@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/newproject-0.5.5...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/newproject-0.5.6...HEAD)
+
+## [0.5.6](https://github.com/byheaven/byheaven-skills/compare/newproject-0.5.5...newproject-0.5.6) (2026-12-02)
+
+**Progressive disclosure for `newproject`** — Split the 910-line `SKILL.md` into a concise detection-and-scope router plus three on-demand reference files (`references/foundation-and-quality.md`, `references/ci-and-github.md`, and `references/dependencies-and-security.md`), keeping every template path, command, and verification check intact while avoiding front-loading unused tier details and fixing the template markdown link to `CONTRIBUTING.md`.
 
 ## [0.5.5](https://github.com/byheaven/byheaven-skills/compare/newproject-0.5.4...newproject-0.5.5) (2026-10-24)
 

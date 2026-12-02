@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.96.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.0...HEAD)
+
+## [0.97.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.96.1...byworkflow-0.97.0) (2026-12-02)
+
+**Leaner always-loaded `manager` and `task-owner` skills** — Moved detailed exploratory pre-work mechanics and freed-slot refill steps from `manager/SKILL.md` into `manager/references/project.md` and deduplicated repeated closure, code-style, and handoff prose across `manager/SKILL.md` and `task-owner/SKILL.md`, cutting always-loaded prompt footprint significantly so nested Manager workspaces stay well under host byte and token limits without dropping any policy or red line.
 
 ## [0.96.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.96.0...byworkflow-0.96.1) (2026-12-02)
 
