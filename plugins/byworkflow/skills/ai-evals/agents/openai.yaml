@@ -1,0 +1,3 @@
+interface:
+  display_name: "AI Evals"
+  short_description: "Build, audit, and hillclimb AI evals without overfitting"

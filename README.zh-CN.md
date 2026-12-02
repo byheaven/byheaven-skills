@@ -18,6 +18,7 @@
   - **code-production** — 单个有界改动的代码编写与检查方法
   - **diagnosing-bugs** — 为难查的 bug 建立反馈回路，并对已到达用户或生产环境的 bug 分类
   - **qa** — 在真实构建上测试一次改动（部署前或部署后），逐项给出带证据的结论
+  - **ai-evals** — 构建、体检并迭代优化 AI/LLM 评测集，防止过拟合与评分器漂移
   - **roundtable** — 向多个模型家族提出同一问题并对比回答（仅由你手动调用）
 - **cache-timer**（仅限 Claude Code）— Claude Code Mod：在输入框下方的状态行中倒计时提示缓存，并可通过 `/cache-timer` 设置 Claude Code 自带空闲压缩的开关、阈值和过期提醒
 - **newproject** — 完整项目初始化：脚手架、CI、代码规范、发布自动化、GitHub 仓库配置、依赖管理与安全扫描

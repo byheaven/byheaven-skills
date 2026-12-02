@@ -30,6 +30,8 @@ skills/qa                 QA of a change on the real build: verdicts,
                           regression of touched features, first-time-user
                           walkthroughs; a project overlay supplies
                           environments and test identities
+skills/ai-evals           Build, audit, and hillclimb AI/LLM evaluation
+                          suites without overfitting or grader drift
 skills/experience-design  From the job and the journey down to screens
                           that need fewer words, and the words that remain
 skills/grilling           Question rounds that converge a direction (Grill)
@@ -109,6 +111,12 @@ and the verifier's safety-fact check adapt ideas from the `benchmark-checklist`
 and `blast-radius` skills of Lauren Tan's
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) under the MIT
 license; its notice is in `skills/code-production/LICENSE-pstack`.
+
+The prompt-auditing checklist in `skills/writing-for-agents/references/prompt-audit.md`
+and the evaluation discipline in `skills/ai-evals/SKILL.md` adapt model-agnostic
+practices from Anthropic's
+[anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/claude-api)
+under the Apache-2.0 license, stripped of host and SDK coupling for cross-runtime use.
 
 ## Usage
 

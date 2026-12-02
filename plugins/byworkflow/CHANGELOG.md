@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.94.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.95.0...HEAD)
+
+## [0.95.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.94.1...byworkflow-0.95.0) (2026-12-02)
+
+**AI evals and prompt auditing** — You now have a model- and runtime-agnostic `ai-evals` skill for building, auditing, and iteratively improving AI/LLM evaluation suites without overfitting or grader drift. It enforces a 5-axis pre-climb audit (task hygiene, isolated harness, single-run metric capture, deterministic-first grading, and sensitivity/ceiling checks), explicit human sign-off on cases and pilot grades before paid runs, strict train/held-out-test separation, capability-vs-regression suite graduation, single-variable iteration with plateau root-cause triage, and human diff review whenever a round touches the eval harness or grader.
+
+### Improvements
+
+- **Writing for agents** Added an on-demand `references/prompt-audit.md` guide linked from `Pruning` (zero always-loaded context cost) covering `git blame` provenance checks, separating obsolete model workarounds from load-bearing context with empty-diff validity, strict untrusted-data boundaries, and two-artifact output (audit report plus proposed diff) with hypothesis verification
 
 ## [0.94.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.94.0...byworkflow-0.94.1) (2026-11-30)
 
