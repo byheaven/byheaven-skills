@@ -60,13 +60,12 @@ Independent derivation can expose materially different options before a user-own
 
 ## Handoff
 
-A handoff transfers authorized work to its task owner. Before sending it, the sender dry-runs the landing against live state and the rules the task will meet, and asks the user every checkpoint it can foresee in one round, each with its recommendation; a category of decision the deployment makes default-on needs no question. The task then runs to closure on that authority, with no gate added on the way. Its first message carries:
+A handoff transfers authorized work to its task owner. Before sending it, dry-run the landing against live state and applicable rules, and ask the user every foreseeable checkpoint in one round with recommendations; default-on categories need no question. The task then runs to closure on that authority without added gates. Keep the handoff lean (~1 page) across four parts, leaving implementation steps, architecture, and file choices to the receiver and never restating workspace rules, runbooks, or CI gates:
 
-- **Outcomes:** the results the work must deliver, each with who judges it. When removing or replacing an existing mechanism, rule, or structure, enumerate each responsibility the superseded mechanism carried and mark whether it is explicitly dropped by the user or carried by the new design.
-- **Intent:** full locked Goal and benchmark, observation, user-selected route or method, and Defaults ledger. Never pre-narrow the Goal or lock legacy compromises into patch constraints; keep user-locked decisions strictly distinct from dispatcher-proposed implementation steps, which remain revisable proposals.
-- **Authority:** the user's exact action request, source and date; keep it separate from the sender's interpretation.
-- **Scope and Acceptance:** boundaries, exact artifact/write target, dependencies, and behavioral Acceptance predicates (observable real-world behaviors and true judges — never engineering proxies such as green CI, unit tests, builds, or wiring). Whenever a required behavior depends on a deployed environment, live bindings or secrets, external vendors, or a distributed build, name the live target, explicit small verification budget (when metered or paid), and receipt owner so live observation closes with delivery.
-- **Context and return:** required sources, owner/session, result route and coordinator question route. Missing routing is a gap, not permission to ask elsewhere.
+- **Outcome & why:** locked Goal, benchmark, observation (if any), and judge—framed positively with no pre-scripted steps or `minimal` narrowing. When removing or replacing a mechanism, state each carried responsibility as dropped by the user or preserved by the new design.
+- **Settled decisions & authority:** the user's exact action request, source, date, Defaults ledger, and concrete hard risks, separate from sender interpretation. Behavioral invariants (privacy, opt-in visibility, silent non-notification) stay in behavior, never UI disclaimers.
+- **Non-discoverable context & write boundary:** exact write target, dependencies, concurrent active threads/PRs, verbal decisions not yet in files, and non-obvious sources.
+- **Behavioral Acceptance & return:** observable real-world behaviors and true judges (never engineering proxies), live target and verification budget when deployed observation applies, plus owner/session, result route, and coordinator question route. Missing routing is a gap, not permission to ask elsewhere.
 
 A park/queue request uses the same packet; the receiver creates any required record. An onward handoff preserves the locked Intent.
 

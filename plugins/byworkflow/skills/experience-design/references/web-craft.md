@@ -1,13 +1,13 @@
 # Web and UI craft
 
-Design-engineering standards for **Stage 2 (engineering integration and polish)** on web and interactive UI surfaces. Keep this runtime and hygiene reference out of Stage 1 creative exploration ([Two stages for open design work](../SKILL.md#two-stages-for-open-design-work)), and load it right before wiring or polishing production UI code alongside the project's own design system and [platforms.md](platforms.md).
+Design-engineering standards for **production wiring and polish** on web and interactive UI surfaces. Keep this runtime and hygiene reference out of open-direction creative exploration ([Direct delivery and open-direction comparison](../SKILL.md#direct-delivery-and-open-direction-comparison)), and load it right before wiring or polishing production UI code alongside the project's own design system and [platforms.md](platforms.md).
 
 ## Surface mode
 
 Name the surface's mode before laying out pixels; ambition looks different in each:
 
 - **Persuade and Experience** (landing pages, showcases, brand moments, games): commit to a distinct point of view rooted in the subject matter—one characteristic opening moment, deliberate composition, and expressive color or media.
-- **Operate and Read** (workbenches, admin consoles, internal portals, dense documentation): ambition shows as precision, speed, density, restraint, and zero visual interference. Familiar patterns earn their place; decoration that slows scanning or navigation leaves.
+- **Operate and Read** (workbenches, admin consoles, internal portals, dense documentation): ambition shows as tactile precision, speed, density, and subject-rooted clarity—not drab generic boxes. Familiar patterns earn their place; decoration that slows scanning or navigation leaves.
 
 ## Visual calibration and color strategy
 

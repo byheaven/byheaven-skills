@@ -9,14 +9,13 @@ Every step, element, and word a person meets must **earn its place** in their ex
 
 The project's own authorities come first. Its Vision, brand ethos, official mark, and ethical red lines are fixed; its sensory worlds (themes, materials, motion, layout) grow over time unless a task explicitly extends an already-settled surface in place. Where authorities are silent, this skill is design judgment to draw on, not law: depart from any default when the result serves the person better. The floor in step 3, the red lines, and every floor the project sets always hold.
 
-## Two stages for open design work
+## Direct delivery and open-direction comparison
 
-For a new surface, page redesign, or open visual direction, separate **creative exploration** from **engineering integration**:
+Match the delivery route to whether direction is settled or genuinely open:
 
-1. **Stage 1 — Clean-sandbox exploration.** Work in a lightweight interactive sandbox fed only a concise Soul Brief (Vision, brand ethos, official mark, hard red lines, real user job, and factual constraints) plus living sensory specimens—leave repository runbooks, approval matrices, full product manuals, legacy token lints, and CSS hygiene checklists out of this stage so attention stays on visual and interactive craft. Where the project holds multiple or growing brand sensory worlds, deliver both an evolution of an existing sensory world and at least one **brand-new sensory world** derived freshly from Vision and brand ethos. Every section across the entire page must stand on visual composition, media, or live interaction rather than explanatory prose walls.
-2. **Stage 2 — Engineering integration.** Once the owner picks the winning interactive prototype, wire real data, auth and security boundaries, accessible primitives, runtime hygiene (`references/web-craft.md`), tests, and documentation. When the chosen sensory world or prototype conflicts with stale code tokens or specs, extend or update the specs and theme registry to carry the new design rather than diluting the design to fit old constraints.
-
-These two stages separate **direction exploration** from **engineering integration**; they do not mean Stage 2 ships as one monolithic pull request. Once Stage 1 settles direction for a complex multi-dimension feature or game, break Stage 2 into vertical experience milestones under [Multi-unit delivery](../task-owner/references/production.md#multi-unit-delivery) so each craft pillar reaches the bar—landing a first working skeleton closes that milestone alone, never the whole feature.
+1. **Settled direction — deliver directly.** When the surface, sensory world, or interaction direction is already settled (extending an existing surface, routine feature, or deterministic fix), build directly to leading finished-work craft in the real codebase without an exploratory sandbox detour.
+2. **Open direction — independent parallel full artifacts.** When visual or interaction direction is genuinely open (a new surface, major redesign, or user-requested comparison), dispatch independent parallel candidates (default two distinct model families under [Competing candidates](../task-owner/references/design-rounds.md#competing-candidates)). Feed each candidate only a concise Soul Brief (Vision, brand ethos, official mark, hard red lines, real user job, and factual constraints) plus living sensory specimens—keep repository runbooks, approval matrices, full product manuals, legacy token lints, and CSS hygiene checklists out of creative exploration. Each candidate delivers **one complete, standalone, un-boxed interactive artifact** where visual composition and live interaction carry every section rather than explanatory prose walls—never ask a single agent to pack 2–3 miniature options into one boxed comparison-pack wrapper.
+3. **Integration after selection.** Once a candidate is chosen, wire real data, auth, accessibility, runtime hygiene (`references/web-craft.md`), tests, and documentation, extending stale specs and tokens to carry the chosen design rather than diluting it back into old constraints. For a complex multi-dimension feature or game, split integration into vertical craft milestones under [Multi-unit delivery](../task-owner/references/production.md#multi-unit-delivery) rather than collapsing every pillar into one monolithic pull request.
 
 Product decisions follow the project's decision rights, and P1 where the project names none. Reuse what the owner has settled; a choice those rights keep for the owner is a proposal the owner decides, through the project's own review process, before it shapes the product, and the designer makes the rest. This skill guides how to design and judge; it authorizes no change.
 
@@ -30,7 +29,7 @@ Work in layers, from the job down to the words. A symptom on the surface often s
 - Write the progress the person wants in their circumstance: what they get done, how they want to feel, and how they want to be seen. Write what they use today for it, including doing nothing.
 - Pick one primary person in one scene and resolve tradeoffs for them, without failing the others. The same person in another scene is another user.
 - The new way must beat the old by more than the cost of switching: learning, setup, migration, risk, and social cost. Lower the anxiety and the habit cost, not only add attraction.
-- Name what excellent looks like: the best experience anywhere for this job and scene, anchored in the task's [Highest-standard bar](../task-owner/references/evidence.md#highest-standard-bar) with no applicable dimension omitted (paying special attention to real examples proving the product promise, zero fabricated third-party assets, target-locale ecosystem fit, visual/motion/copy craft, functional edge cases, and adherence to locked user decisions). Never trade quality for speed; step 6 judges every applicable dimension against this bar (`MEETS BAR` / `BELOW BAR` / `UNVERIFIED`) and closes substantive gaps before handoff without looping on minor polish.
+- Name what excellent looks like: the best experience anywhere for this job and scene, anchored in the task's [Highest-standard bar](../task-owner/references/evidence.md#highest-standard-bar). Judge every applicable dimension in step 6 and close substantive gaps before handoff without looping on minor polish.
 - Name the session shape: a quick visit that finishes and leaves, a long working session, or play. It sets density, pacing, and how much the product should hold attention.
 
 Done when the job, the person, the scene, the current alternative, the benchmark, and the session shape are each named and marked as settled by the owner (with its source), supported by evidence, assumed, or open for the owner.
@@ -55,7 +54,7 @@ Done when every step has a named contribution to the job or to the person's prot
 Put every element and every string through the **deletion test**, in order:
 
 1. Can the person get it by looking or by doing? A visible state, a familiar pattern, a format that labels itself ("12 left"), or one tap that teaches the rule. Then delete the words and let the design carry it.
-2. Is it the system vouching for itself? Guarantees about storage, sync, validation, verification, versions, or internal process belong in correct behavior. Delete them; speak only when the guarantee fails and the person must act.
+2. Is it the system vouching for itself? Guarantees about storage, backup exclusion, logout cleanup, silent non-notification on decline, sync, validation, or internal process belong in silent correct behavior—never printed as UI captions, widget footers, or disclaimers. Delete them; speak only when a guarantee fails and the person must act.
 3. Has the screen already said it? A heading, intro, helper, and toast repeating one fact keep one, in the place the person looks.
 4. Is it rare but needed? Move it behind progressive disclosure, one level deep and findable.
 
@@ -63,7 +62,7 @@ The **floor** survives every deletion, because without it the person decides bli
 
 - money, cost, or any spend of a balance;
 - consequences that cannot be undone, such as deletion, leaving, or publishing;
-- who can see what, and how to change it;
+- public visibility or irreversible sharing scope, and how to change it (keep routine opt-in presence and silent non-notification expressed through live state and behavior, not explanatory sentences);
 - where information comes from, how current it is, and how certain, whenever that changes the person's decision; this includes whether a person or a machine made something, wherever the product distinguishes them;
 - a failure the person cannot infer from the screen, with the way out of it;
 - what a control does, when its form cannot show it;

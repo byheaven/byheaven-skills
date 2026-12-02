@@ -13,7 +13,7 @@ Scale concurrent tracks from fresh plan-allowance readings within the project's 
 
 ## Work worth doing
 
-Choose work anchored to an active goal or unmet roadmap exit gate—worth doing even without surplus—inside the mandate and limits, leaving the user no new decision or delivering concrete evidence that makes a waiting decision cheaper. Prefer what the available model family adds: reversible exploratory pre-work under [Taking work](../SKILL.md#taking-work) (isolated-worktree prototypes, spikes, architecture or UX option packs, deep research kept on local branches), cross-family reads of recently landed work, test and documentation debt, and queued tasks that family suits.
+Choose work anchored to an active goal or unmet roadmap exit gate—worth doing even without surplus—inside the mandate and limits, leaving the user no new decision or delivering concrete evidence that makes a waiting decision cheaper. Prefer what the available model family adds: reversible exploratory pre-work under [Taking work](../SKILL.md#taking-work) (independent parallel full-artifact prototypes for open visual/interaction directions, architecture spikes, or deep research kept on local branches), cross-family reads of recently landed work, test and documentation debt, and queued tasks that family suits.
 
 Spend every other plan as little as possible, the Manager's own included. Sessions on the surplus plan do the reading, triage, prototyping, fixing, and verification; the Manager keeps to selecting, briefing, and reporting. Surplus justifies no new recurring check, monitor, filler work to occupy free slots, or unsolicited review burden beyond choices the user already owes.
 

@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.95.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.96.0...HEAD)
+
+## [0.96.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.95.0...byworkflow-0.96.0) (2026-12-02)
+
+**Lean four-part handoffs and unshackled direct delivery** — Pruned accumulated handoff ceremony, duplicated rubric prose, and over-prescriptive design constraints across `task-owner`, `manager`, `experience-design`, `code-production`, `qa`, `worker`, and `verifier` so agents reach their full capability directly without pre-scripted implementation steps or boxed comparison packs.
+
+### Improvements
+
+- **Unified four-part handoff contract** Slimmed `task-owner/references/production.md`, `task-owner/references/direction.md`, and `manager/SKILL.md` to a concise one-page shape across all task types (outcome & why, user-settled decisions & hard risks, non-discoverable context & write boundary, behavioral judge & return), forbidding pre-scripted implementation steps, `minimal` narrowing, and restated repository rules or runbooks
+- **Direct delivery vs independent parallel design comparison** Replaced mandatory two-stage sandboxing and single-agent 2–3 option comparison packs in `experience-design`, `task-owner/references/design-rounds.md`, `task-owner/references/experience-gate.md`, `manager`, and `worker` with direct full-craft delivery when direction is settled and independent parallel full-artifact candidates (default two model families, each delivering one standalone un-boxed artifact) when visual or interaction direction is open or comparison is requested
+- **Silent privacy behavior and single-source rubric** Clarified in `experience-design` Step 3 that routine opt-in presence, silent non-notification on decline, and storage/backup hygiene live in silent behavior rather than printed UI captions, loosened `web-craft.md` `Operate and Read` wording for subject-rooted tactile clarity, and deduplicated repeated `Highest-standard bar` / verdict / round-cap prose across `task-owner`, `code-production`, `qa`, `worker`, and `verifier` into pointers to `task-owner/references/evidence.md#highest-standard-bar`
 
 ## [0.95.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.94.1...byworkflow-0.95.0) (2026-12-02)
 
