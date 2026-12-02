@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.96.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.96.1...HEAD)
+
+## [0.96.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.96.0...byworkflow-0.96.1) (2026-12-02)
+
+**Preserve full visibility floor and open visual-only comparisons** — Restored full audience visibility (`who can see what, and how to change it`) in `experience-design` Step 3 (expressed through live state or controls while keeping storage, backup exclusion, logout cleanup, and silent non-notification in silent behavior) and aligned `task-owner/references/experience-gate.md` so `visual-only` requests with open direction or explicit comparison also run independent parallel standalone candidates.
 
 ## [0.96.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.95.0...byworkflow-0.96.0) (2026-12-02)
 

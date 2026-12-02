@@ -62,7 +62,7 @@ The **floor** survives every deletion, because without it the person decides bli
 
 - money, cost, or any spend of a balance;
 - consequences that cannot be undone, such as deletion, leaving, or publishing;
-- public visibility or irreversible sharing scope, and how to change it (keep routine opt-in presence and silent non-notification expressed through live state and behavior, not explanatory sentences);
+- who can see what, and how to change it (expressed through live state or controls at the point of choice; keep local storage, backup exclusion, logout cleanup, and silent non-notification in silent behavior rather than explanatory UI text);
 - where information comes from, how current it is, and how certain, whenever that changes the person's decision; this includes whether a person or a machine made something, wherever the product distinguishes them;
 - a failure the person cannot infer from the screen, with the way out of it;
 - what a control does, when its form cannot show it;
