@@ -9,7 +9,7 @@ Whoever produces or reviews such a change works to the same standards; the `expe
 - interaction or mixed, heavy or medium: a clickable high-fidelity prototype with real copy, realistic data, and every applicable state, rendered at the reviewer's device viewport;
 - game mechanic or 3D scene, heavy or medium: a playable graybox prototype on the target device for feel and pacing, a visual target (a concept image or one polished scene) for the look, and its frame rate measured on a real device;
 - content-only: exact copy in its real UI context;
-- visual-only: one representative high-fidelity sample;
+- visual-only: independent parallel standalone high-fidelity samples when visual direction is open or comparison is requested, otherwise one representative high-fidelity sample;
 - deterministic correction: the exact expected before/after result;
 - light adjustment to an interaction or game feel: one rendered before/after of the adjusted element.
 
