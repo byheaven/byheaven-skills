@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.1...HEAD)
+
+## [0.97.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.0...byworkflow-0.97.1) (2026-12-02)
+
+**Keep a 5% weekly reserve** — Managers can use the included weekly allowance for surplus work until usage reaches 95%. Paid extra credits stay untouched.
 
 ## [0.97.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.96.1...byworkflow-0.97.0) (2026-12-02)
 
