@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.2...HEAD)
+
+## [0.97.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.1...byworkflow-0.97.2) (2026-12-04)
+
+**Zero-leak session provenance** — When recording producer or review session provenance in a pull request or commit, `task-owner` now uses an opaque ref (such as `Provenance: <runtime> (<model-family>) · ref:<opaque-id>`) and never pastes private hostnames, local filesystem paths, or internal deep links carrying environment UUIDs.
 
 ## [0.97.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.0...byworkflow-0.97.1) (2026-12-02)
 
