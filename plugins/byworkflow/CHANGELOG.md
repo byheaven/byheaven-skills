@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.1...HEAD)
+
+## [0.98.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.0...byworkflow-0.98.1) (2026-12-04)
+
+**Project diagnosis stays with one owner.** The task investigating a request now asks you to confirm its goal directly and carries it through delivery. Managers collect read-only findings for their own synthesis or when a task cannot reach you.
 
 ## [0.98.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.2...byworkflow-0.98.0) (2026-12-04)
 
