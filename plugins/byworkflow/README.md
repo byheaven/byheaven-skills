@@ -35,6 +35,10 @@ skills/ai-evals           Build, audit, and hillclimb AI/LLM evaluation
 skills/experience-design  From the job and the journey down to screens
                           that need fewer words, and the words that remain
 skills/grilling           Question rounds that converge a direction (Grill)
+skills/reframe            Explicit-only 4-step domain reframing: ranked
+                          verified expert terms, neighboring-field analogies
+                          and break points, unmentioned dimensions, and
+                          rewritten brief
 skills/roundtable         One question to several model families, compared
                           in one saved file (interactive or unattended)
 skills/writing-for-agents How to write skills, rules, and directives agents
@@ -106,11 +110,12 @@ loop as the outcome a fix is proven on rather than a stop rule, leaves the
 number of hypotheses and the probing tools to the agent, and adds the
 classification of escaped bugs.
 
-The performance method in `skills/code-production/references/performance.md`
-and the verifier's safety-fact check adapt ideas from the `benchmark-checklist`
-and `blast-radius` skills of Lauren Tan's
+The performance method in `skills/code-production/references/performance.md`,
+the verifier's safety-fact check, and `skills/reframe/SKILL.md` adapt ideas from
+the `benchmark-checklist`, `blast-radius`, and `reframe` skills of Lauren Tan's
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) under the MIT
-license; its notice is in `skills/code-production/LICENSE-pstack`.
+license; the notices are in `skills/code-production/LICENSE-pstack` and
+`skills/reframe/LICENSE`.
 
 The prompt-auditing checklist in `skills/writing-for-agents/references/prompt-audit.md`
 and the evaluation discipline in `skills/ai-evals/SKILL.md` adapt model-agnostic

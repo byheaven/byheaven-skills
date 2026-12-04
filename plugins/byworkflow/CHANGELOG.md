@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.2...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.0...HEAD)
+
+## [0.98.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.2...byworkflow-0.98.0) (2026-12-04)
+
+**On-demand domain reframing** — Invoke `/reframe` whenever you start an unfamiliar or multi-dimension design, gameplay, or architecture topic to get 8–12 impact-ranked expert terms backed by verified links, 2–3 neighboring-field analogies with explicit break points, unmentioned critical dimensions, and a rewritten brief. The skill stays explicit-invocation-only (`disable-model-invocation: true` and `allow_implicit_invocation: false`) so it adds zero always-loaded context overhead.
+
+### Improvements
+
+- **Direction** Upgraded `Practitioner's bar` in `task-owner/references/direction.md` to align with the four-step reframing method—disambiguating problem forks by observable sign, verifying real-world domain references directly, testing where neighboring-field analogies break, and rewriting the brief in sharper terms before splitting into delivery units
 
 ## [0.97.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.97.1...byworkflow-0.97.2) (2026-12-04)
 
