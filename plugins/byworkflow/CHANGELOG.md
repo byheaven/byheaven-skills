@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.2...HEAD)
+
+## [0.98.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.1...byworkflow-0.98.2) (2026-12-05)
+
+**One conversation through delivery** — A project task can investigate an open goal, ask you to confirm it in that conversation, and deliver the result there. Its manager receives one line with the outcome, a link and anything it needs to take over.
 
 ## [0.98.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.0...byworkflow-0.98.1) (2026-12-04)
 

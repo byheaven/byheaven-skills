@@ -1,6 +1,6 @@
 # Direction
 
-Direction helps the user form a tested judgment before Delivery. It is run by the **direction owner**, the conversation where the user forms project ideas; the session that delivers a task, its **task owner**, receives its result through [Handoff](#handoff), except for a task the user starts directly in that session, which directs it itself under [Direct start](#direct-start). A user's explanation or proposed solution is an input to assess; the original meaning and authorization remain distinct. The direction owner investigates facts, challenges a false premise, and recommends the simplest coherent direction; the user owns value, risk, taste, and irreversible choices.
+Direction helps the user form a tested judgment before Delivery. The **direction owner** is the conversation where the user settles the Goal. This can be the delivering task under [Direct start](#direct-start) or a separate conversation that transfers a settled Goal under [Handoff](#handoff). A user's explanation or proposed solution is an input to assess; the original meaning and authorization remain distinct. The direction owner investigates facts, challenges a false premise, and recommends the simplest coherent direction; the user owns value, risk, taste, and irreversible choices.
 
 ## Intent
 
@@ -29,7 +29,7 @@ If the project defines an improvement or learning method, read its applicable br
 
 For an existing app in a repository, read its open pull requests, remote branches, and worktrees before locking an interface, cutting a worktree, or dispatching a sub-agent. Approved but unmerged work is landed in the user's eyes; its merge order against the new work is a frontier question.
 
-Under P1, defer only actions dependent on an unsettled user-owned choice; continue unaffected work covered by an effective Delivery request. Discussion ends with a settled direction in the current conversation; the direction owner hands it to a task owner under [Handoff](#handoff) only once the user explicitly asks for the work.
+Under P1, defer only actions dependent on an unsettled user-owned choice; continue unaffected work covered by an effective Delivery request. Discussion ends with a settled direction in the current conversation. If another task will deliver it, use [Handoff](#handoff) once the user has explicitly requested the work.
 
 Before asking the user to judge a concrete review object, follow [Review presentation](review-presentation.md).
 
@@ -65,7 +65,7 @@ Independent derivation can expose materially different options before a user-own
 
 ## Handoff
 
-A handoff transfers authorized work to its task owner. Before sending it, dry-run the landing against live state and applicable rules, and ask the user every foreseeable checkpoint in one round with recommendations; default-on categories need no question. The task then runs to closure on that authority without added gates. Keep the handoff lean (~1 page) across four parts, leaving implementation steps, architecture, and file choices to the receiver and never restating workspace rules, runbooks, or CI gates:
+A handoff transfers a settled Goal and the authority for the requested work to its task owner. Before sending it, dry-run the landing against live state and applicable rules, and ask the user every foreseeable checkpoint in one round with recommendations; default-on categories need no question. The task then runs to closure on that authority without added gates. Keep the handoff lean (~1 page) across four parts, leaving implementation steps, architecture, and file choices to the receiver and never restating workspace rules, runbooks, or CI gates:
 
 - **Outcome & why:** locked Goal, benchmark, observation (if any), and judge—framed positively with no pre-scripted steps or `minimal` narrowing. When removing or replacing a mechanism, state each carried responsibility as dropped by the user or preserved by the new design.
 - **Settled decisions & authority:** the user's exact action request, source, date, Defaults ledger, and concrete hard risks, separate from sender interpretation. Behavioral invariants (privacy, opt-in visibility, silent non-notification) stay in behavior, never UI disclaimers.
@@ -82,7 +82,9 @@ Every question or decision for the user, including a Reopen Direction delta and 
 
 ## Direct start
 
-A user-started task forms and confirms its Goal in that conversation through Discussion, Grill and any selected Independent derivation. No handoff is needed; [Delivery gate](#delivery-gate) opens execution there.
+When the delivering task can reach the user and its Goal is open, it owns Direction whether the user or a Manager started it. Use Discussion, Grill and any selected Independent derivation to investigate read-only.
+
+In the confirmation round, show the proposed Goal. Use the user’s question route and form. In the absence of a prescribed form, ask here under [Asking](runtimes.md#asking), “Is this the outcome you want this task to deliver?” End the turn. Resume here on the answer under the [Delivery gate](#delivery-gate).
 
 ## Delivery gate
 
