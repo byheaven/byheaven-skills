@@ -4,19 +4,15 @@ The skill-specific branch of [`writing-for-agents`](SKILL.md): what changes when
 
 ## Invocation
 
-Two choices, trading the two loads:
+Default every skill to **model-invoked** so the agent discovers and triggers it autonomously and the human never has to act as a manual command index:
 
-- A **model-invoked** skill keeps a `description`, so the agent can fire it autonomously, and other skills can reach it. You can still type its name: model-invocation always _includes_ user reach; a description only ever adds agent discovery, never removes the human's. The description is the skill's top-level context pointer, forced to stay loaded at all times: permanent context load in exchange for discoverability. A model-invoked skill whose content is all reference is also one home for shared reference: another skill can invoke it, so reference needed by several skills lives in one place. Mechanics: declare the skill model-invoked in each host's own packaging metadata, for every host the skill ships for, and write a model-facing description carrying the trigger branches (the pointer-writing rules in `SKILL.md` apply in full).
-- A **user-invoked** skill strips the description from the agent's reach: only the human typing its name can invoke it, and no other skill can. Zero context load on a host that supports user-only invocation, but it spends cognitive load: you are the index that must remember it exists. Mechanics: hosts read this from different metadata, so declare the skill user-invoked in each host's own packaging metadata, for every host the skill ships for. A host that cannot hide a skill from the agent still shows its description, and the skill keeps its context load there. The `description` becomes human-facing: a one-line summary, trigger lists stripped.
-
-Pick model-invocation only when the agent must reach the skill on its own, or another skill must. If it only ever fires by hand, make it user-invoked and pay no context load where the host supports that.
-
-Shared reference that two user-invoked skills both need can live in neither: neither can fire the other. Push it to a plain file outside the skill system: external reference any skill can point at.
+- A **model-invoked** skill keeps a crisp `description`, so the agent can fire it autonomously and other skills can reach it. The human can still type its name directly: model-invocation always _includes_ user reach, and a description only adds agent discovery without removing manual entry. Because the description stays loaded in context, keep it lean and branch-precise (the pointer-writing rules in `SKILL.md` apply in full). A model-invoked skill whose content is all reference also gives shared reference one home other skills can reach. Mechanics: keep model invocation enabled in each host's packaging metadata, for every host the skill ships for.
+- Avoid **user-only** locks (`disable-model-invocation: true` / `allow_implicit_invocation: false`) as a routine context-saving shortcut: hiding a skill from the agent pushes routing and recall onto the human and breaks autonomous closed-loop execution. Use a user-only lock only when an explicit safety boundary or external deployment policy requires human-only entry; when forced to keep one, keep any shared reference in a plain external file any skill can point at.
 
 ## Splitting by invocation
 
-The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split off a model-invoked skill when you have a distinct leading word that should trigger it on its own (a trigger word you actually use in your prompts), or another skill must reach it. You pay context load for the new always-loaded description, so that independent reach has to be worth it.
+The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split off a separate skill when you have a distinct leading word or branch that should trigger on its own, or another skill must reach it. Because every skill stays model-invoked, split only when the independent discovery earns its always-loaded description line.
 
 ## Router skills
 
-When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others and when to reach for each, so the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills are out of the agent's reach, so nothing but the human can invoke them.
+If a deployment still carries multiple user-only skills, a **router skill** names them and when to reach for each so the human remembers one entry instead of many. Prefer keeping skills model-invoked with sharp descriptions so the agent routes directly without a manual router.

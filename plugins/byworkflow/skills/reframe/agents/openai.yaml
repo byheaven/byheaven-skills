@@ -3,4 +3,4 @@ interface:
   short_description: "Teach expert vocabulary, borrow neighboring-field concepts, name missing dimensions, and rewrite your description"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

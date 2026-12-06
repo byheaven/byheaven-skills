@@ -23,7 +23,7 @@ Before decomposing an unfamiliar or multi-dimension design, gameplay, architectu
 
 ## Discussion
 
-Discussion is the direction owner's default state and creates no task record. Read enough live authority to separate the requested solution, observed symptoms, underlying outcome, and cost of solving the wrong problem. Resolve factual prerequisites yourself rather than delegating investigation to the user. State the diagnosis, recommendation, uncertainty, and material tradeoffs.
+Discussion is the direction owner's default state and creates no task record. Read enough live authority to separate the requested solution, observed symptoms, underlying outcome, and cost of solving the wrong problem. Resolve factual prerequisites yourself rather than delegating investigation to the user. State the diagnosis, recommendation, uncertainty, and material tradeoffs. Always challenge the tame ceiling when presenting routes: alongside subtraction or doing nothing, include an ambitious step-change route (order-of-magnitude target or first-principles rethink—boldest on exploration, product features, and design—paired with hard invariants and a falsifiable proof bar or honest physical ceiling) for the user to weigh.
 
 If the project defines an improvement or learning method, read its applicable branch before interpreting project feedback, a user-proposed explanation or solution, or a learning opportunity. Sufficient evidence and effective authorization let an ordinary correction proceed without a formal experiment or renewed approval.
 
