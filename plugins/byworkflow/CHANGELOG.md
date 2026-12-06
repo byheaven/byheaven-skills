@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.2...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.99.0...HEAD)
+
+## [0.99.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.2...byworkflow-0.99.0) (2026-12-06)
+
+**Ambitious step-change routes across every task** — Direction and parallel design exploration now actively challenge the tame ceiling alongside subtraction alternatives, pairing order-of-magnitude targets or first-principles rethinks (boldest on exploration, product features, and design) with hard invariants and falsifiable proof bars.
+
+**Automatic skill discovery by default** — Removed the manual-only invocation lock from `reframe` (`disable-model-invocation: true` and `allow_implicit_invocation: false`) so agents invoke it automatically before decomposing unfamiliar or multi-dimension work, and updated `writing-for-agents` so skills stay model-invoked by default instead of pushing command recall onto the user.
 
 ## [0.98.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.1...byworkflow-0.98.2) (2026-12-05)
 

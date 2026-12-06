@@ -35,10 +35,9 @@ skills/ai-evals           Build, audit, and hillclimb AI/LLM evaluation
 skills/experience-design  From the job and the journey down to screens
                           that need fewer words, and the words that remain
 skills/grilling           Question rounds that converge a direction (Grill)
-skills/reframe            Explicit-only 4-step domain reframing: ranked
-                          verified expert terms, neighboring-field analogies
-                          and break points, unmentioned dimensions, and
-                          rewritten brief
+skills/reframe            4-step domain reframing: ranked verified expert
+                          terms, neighboring-field analogies and break points,
+                          unmentioned dimensions, and rewritten brief
 skills/roundtable         One question to several model families, compared
                           in one saved file (interactive or unattended)
 skills/writing-for-agents How to write skills, rules, and directives agents

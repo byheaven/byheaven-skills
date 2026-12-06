@@ -1,7 +1,6 @@
 ---
 name: reframe
-description: "Teach the expert vocabulary for what you are building, borrow concepts from neighboring fields, name unmentioned critical dimensions, and rewrite your description in those terms."
-disable-model-invocation: true
+description: "Teach the expert vocabulary for what you are building, borrow concepts from neighboring fields, name unmentioned critical dimensions, and rewrite your description in those terms. Use before decomposing unfamiliar or multi-dimension exploration, product, design, or architecture work, or when asked to reframe."
 ---
 
 Teach the user the expert vocabulary for what they are building. Start directly from their own files, code, and wording rather than a secondhand summary.
