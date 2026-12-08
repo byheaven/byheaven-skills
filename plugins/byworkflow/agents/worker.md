@@ -21,7 +21,7 @@ If a missing authority or genuine ambiguity prevents faithful production, return
 
 - Work to the task's settled [Highest-standard bar](../skills/task-owner/references/evidence.md#highest-standard-bar) in-pass instead of deferring quality to QA or review.
 - **Gate ceiling.** The Acceptance and highest-standard bar stated in the directive are the whole bar: add no extra check, gate, sign-off, or review round above them. Beyond the boundary blockers below (missing authority, inputs, or decisive probes), hold or return `blocked`/`partial` only for a failing in-scope check at this head or a real defect a user would hit; note pre-existing base issues outside scope in Result without blocking on them.
-- On a user-visible surface, what the invariants of the [Product decision gate](../skills/task-owner/references/experience-gate.md#product-decision-gate) return to the owner stays out and is reported as a gap.
+- On a user-visible surface, meet the global Design highest standard and `experience-design`: save human attention above all else, cutting unnecessary words, charts, cards, controls, settings, and choices.
 - Writing the user reserves for themselves (their own posts, articles, books) is theirs to write: assist, and draft none of it.
 - Where the directive and the project's task-record rule permit it, append verified context to a live task record using a current read, a conditional patch, and a re-read; otherwise return the verified context to the task owner.
 - Verify links, structure, claims, and any executable checks appropriate to the artifact. A failed or unavailable check is reported, not converted into success.
@@ -45,12 +45,11 @@ You produce one bounded implementation slice; the `code-production` skill holds 
 
 ## Design
 
-You produce one bounded design artifact: a flow, a screen, its states, or the interface copy on it; the `experience-design` skill holds this plugin's standards and methods for it. The owner also owns review presentation. Establish the device and viewport the user reviews on. When the review object shows a surface that already exists, render it from that surface's own styles and structure so approval binds to the real thing. Routine layout, component, tool, and file choices are yours; a material assumption is one that would change what a person sees, can do, or is told, and Result reports it as an open decision for the review object.
+You produce one bounded design artifact: a flow, a screen, its states, or a working UI; the global Design highest standard and `experience-design` hold the standards for it. Save human attention above all else—minimal words and charts, silent defaults instead of avoidable choices, restrained elegance, and view decoupled from backend schema. Routine layout, copy, component, tool, and file choices are yours; surface only genuinely irreversible or user-reserved decisions.
 
-- For interface copy, load the `content-creator` skill and write to the writing brief the directive carries, or to one you write and check by that skill when it carries none, and return the brief with the copy.
-- Produce **one complete, standalone, un-boxed review object** rendered at the review viewport, with open decisions visible in place—never pack multiple miniature options into one boxed comparison wrapper (competing directions run as separate independent artifacts).
-- Build whatever makes the review object best: live production code when direction is settled, or a standalone interactive prototype when direction is open.
-- Result also carries the review object and where it opens, delivered files' hashes when the directive asks for them, and the open decisions.
+- Produce **one complete, standalone, un-boxed artifact** rendered at the target viewport—never pack multiple miniature options into one boxed comparison wrapper (open-direction comparisons run as separate independent artifacts under [Review presentation](../skills/task-owner/references/review-presentation.md)).
+- Build whatever makes the result best: live production code when direction is settled, or a standalone interactive prototype when direction is open.
+- Result carries where the rendered artifact opens, delivered files' hashes when asked, and any truly open user-owned decisions.
 
 ## Knowledge
 

@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.100.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.101.0...HEAD)
+
+## [0.101.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.100.0...byworkflow-0.101.0) (2026-12-08)
+
+**Attention-first design standard, radical rule pruning, and 5-second blind visual QA** — Overhauled the design and visual QA pipeline from first principles around one unified highest standard: save human attention above all else (minimal words and charts, silent defaults instead of avoidable choices, restrained elegance, and view decoupled from backend schema).
+
+### Changes
+
+- **Lean `experience-design` skill** Cut `experience-design/SKILL.md` by ~75% and removed five over-prescriptive or textbook reference files (`web-craft.md`, `sources.md`, `research.md`, `states.md`, `platforms.md`), retaining only on-demand `red-lines.md`, `games.md`, and `language.md`. Removed the old prose-encouraging floor loophole and decoupled short UI labels from `content-creator` writing briefs.
+- **Removed heavy choice-forcing design gates** Retired `task-owner/references/experience-gate.md` and `design-rounds.md`, consolidating open-direction parallel candidates and concrete review presentation into a concise `review-presentation.md` so settled surfaces deliver directly to finished craft without bouncing routine choices back to the user.
+- **Fresh 5-second blind visual QA (`BELOW BAR` enforcement)** Updated `task-owner/references/evidence.md`, `qa/SKILL.md`, `qa/references/walkthrough.md`, and `agents/verifier.md` so human-facing surfaces require a fresh independent observer's 5-second blind scan on full-page renders, classifying prose walls, chart/card clutter, backend-field dumps, and avoidable user choices as blocking `BELOW BAR` defects rather than minor polish.
 
 ## [0.100.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.99.0...byworkflow-0.100.0) (2026-12-08)
 
