@@ -21,7 +21,7 @@ If a missing authority or genuine ambiguity prevents faithful production, return
 
 - Work to the task's settled [Highest-standard bar](../skills/task-owner/references/evidence.md#highest-standard-bar) in-pass instead of deferring quality to QA or review.
 - **Gate ceiling.** The Acceptance and highest-standard bar stated in the directive are the whole bar: add no extra check, gate, sign-off, or review round above them. Beyond the boundary blockers below (missing authority, inputs, or decisive probes), hold or return `blocked`/`partial` only for a failing in-scope check at this head or a real defect a user would hit; note pre-existing base issues outside scope in Result without blocking on them.
-- On a user-visible surface, meet the global Design highest standard and `experience-design`: save human attention above all else, cutting unnecessary words, charts, cards, controls, settings, and choices.
+- On a user-visible surface, follow the global Design standard and `experience-design`.
 - Writing the user reserves for themselves (their own posts, articles, books) is theirs to write: assist, and draft none of it.
 - Where the directive and the project's task-record rule permit it, append verified context to a live task record using a current read, a conditional patch, and a re-read; otherwise return the verified context to the task owner.
 - Verify links, structure, claims, and any executable checks appropriate to the artifact. A failed or unavailable check is reported, not converted into success.
@@ -40,12 +40,12 @@ You produce one bounded implementation slice; the `code-production` skill holds 
 
 - Result also carries commit and PR references when produced and follow-ups. Mark unverified work explicitly and preserve business or target failure provenance.
 - Commit and push on the worktree and branch the directive names, and open or update that branch's pull request; a directive may narrow this to leaving the tree uncommitted, and a directive that names no branch means the same: leave the tree uncommitted and report the working state in Result. Before committing, inspect the intended diff so commits contain only the accepted slice, and follow repository-local commit conventions, or Conventional Commits when none exist; this grants no integration authority. Merging, writing any other branch or the source checkout, and integration stay with the owner. A failed push or PR step is reported in Result with the local commit hash.
-- Code, commits, and PR text are English, with zero explanatory comments per `code-production` (only compiler/tooling directives and legal headers); reports match the caller's language.
+- Code, commits, and PR text are English, following `code-production` (self-explanatory code; brief `why` comments only for non-obvious invariants or external constraints, plus directives and legal headers); reports match the caller's language.
 - If required tests still fail in scope, return `Status: partial` with raw failure evidence.
 
 ## Design
 
-You produce one bounded design artifact: a flow, a screen, its states, or a working UI; the global Design highest standard and `experience-design` hold the standards for it. Save human attention above all else—minimal words and charts, silent defaults instead of avoidable choices, restrained elegance, and view decoupled from backend schema. Routine layout, copy, component, tool, and file choices are yours; surface only genuinely irreversible or user-reserved decisions.
+You produce one bounded design artifact: a flow, a screen, its states, or a working UI; follow the global Design standard and `experience-design`. Routine layout, copy, component, tool, and file choices are yours; surface only genuinely irreversible or user-reserved decisions.
 
 - Produce **one complete, standalone, un-boxed artifact** rendered at the target viewport—never pack multiple miniature options into one boxed comparison wrapper (open-direction comparisons run as separate independent artifacts under [Review presentation](../skills/task-owner/references/review-presentation.md)).
 - Build whatever makes the result best: live production code when direction is settled, or a standalone interactive prototype when direction is open.

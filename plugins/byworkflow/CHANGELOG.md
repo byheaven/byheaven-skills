@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.101.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.102.0...HEAD)
+
+## [0.102.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.101.0...byworkflow-0.102.0) (2026-12-08)
+
+**Outcome-oriented Design standard and broad prohibition cleanup** — Replaced the overly ascetic Design prohibitions with a positive, HCI- and visualization-grounded standard, removed repeated slogan duplication across skills/agents, and converted overly rigid blanket bans (zero `why` comments, blanket test bans, hard brief/quota caps, and one-size-fits-all blind scans on minor UI tweaks) to outcome-oriented judgment while preserving every true red line.
+
+### Changes
+
+- **Positive, craft-complete `experience-design` and bidirectional 5-second blind scan** Rewrote `experience-design/SKILL.md` and `qa/references/walkthrough.md` around high signal, effortless clarity, finished craft, complexity absorption (smart defaults, no host-duplicated controls, progressive disclosure), spatial depth and preattentive visual encoding before prose, and product-matched aesthetic tone—classifying both clutter/prose walls/redundant controls and flat, signifier-poor text+number collages as blocking `BELOW BAR`.
+- **Single-source cleanup and outcome-oriented code/test/brief standards** Removed duplicated Design slogans from `code-production`, `evidence.md`, `worker.md`, and `verifier.md`; relaxed blanket zero-comment and test bans to allow brief `why` comments on non-obvious invariants/external constraints and behavior/invariant tests on complex logic (keeping the ban on boilerplate comments and self-confirming fake tests); removed rigid `~1 page`/`minimal` wordlists, `reframe` item quotas, and mandatory blind scans on minor localized UI edits (scaled to risk under P2).
 
 ## [0.101.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.100.0...byworkflow-0.101.0) (2026-12-08)
 

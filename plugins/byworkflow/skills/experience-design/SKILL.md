@@ -1,28 +1,20 @@
 ---
 name: experience-design
-description: Method for designing any human-facing feature, UI, dashboard, flow, or screen to save human attention above all else—minimal words and charts, silent defaults instead of choices, and restrained elegance. Use when creating, redesigning, or reviewing any interface.
+description: Method for designing human-facing features, UIs, dashboards, and flows with high signal, effortless clarity, finished craft, smart defaults, spatial depth, and preattentive visual encoding matched to the product's Vision and moment. Use when creating, redesigning, or reviewing any interface.
 ---
 
 # Experience design
 
-Every human-facing feature, UI, dashboard, or flow shares one highest standard: **save human attention above all else**. Cut every unnecessary entity—words, charts, cards, controls, settings, and choices—and resolve defaults silently rather than asking the person to choose. Aim for restrained, effortless elegance where structure, hierarchy, and direct interaction speak at a glance.
+Every human-facing surface earns the person's attention through **high signal, effortless clarity, and finished craft**. Absorb avoidable complexity into smart defaults and direct interaction (progressive disclosure for the rest), let visual hierarchy, spatial depth, and preattentive visual encoding speak before prose, and match aesthetic tone—from calm utility to warm, expressive craft—to the product's Vision and moment.
 
 The project's Vision, brand ethos, official mark, and ethical red lines always hold; where they are silent, rely on design judgment rather than template habits.
 
 ## Core principles
 
-- **Decouple the view from the backend schema.** Start from the single decision or action the person needs right now—never by laying backend JSON fields, counts, or config keys onto the screen. If a number, chart, or field does not change what the person understands or does, cut it.
-- **Resolve choices silently.** Defaults are decisions made on the person's behalf. Pick the best, safest reversible behavior automatically instead of exposing toggles, filters, modes, or setup forms; keep a control only when the person genuinely needs to steer behavior.
-- **Let structure and state carry meaning.** Replace subtitles, section hints, methodology footers, formulas, and system-vouching disclaimers (storage, sync, backup, non-billing notices) with silent correct behavior, clear hierarchy, or progressive disclosure on demand. Keep only what changes the person's action or guards real irreversible risk, cost, or privacy—expressed at the point of choice through live state or controls, never prose walls.
-- **One focal point, restrained craft.** Show order through space, scale, alignment, and contrast. Use graphics only when they compress comprehension faster than a single clean number; never add decorative charts, nested cards, or `·`-joined metric sentences.
-
-### Structural bar
-
-| Avoid | Deliver |
-| --- | --- |
-| KPI card rows packed with tags, 2-line caveats, and `·`-joined backend fields | One scannable focal view with clean numbers, generous breathing room, and secondary detail tucked away |
-| Exposed thresholds, knobs, and explanatory paragraphs explaining system internals | Silent optimal defaults; only the rare control a person truly adjusts |
-| Welcome banners, setup tours, and prose walls explaining how to use the screen | First screen is the working product; direct action teaches by doing |
+- **Visual encoding and hierarchy before prose.** Decouple the view from the backend schema: start from the judgment or action the person needs right now. Express comparisons, trends, proportions, and state through preattentive visual channels (position, length, scale, semantic color) and interactive overview-to-detail exploration (overview first, filter/hover/drill down on demand) rather than prose walls or raw text-and-number collages.
+- **Absorb avoidable complexity.** Defaults are decisions made on the person's behalf. Pick the best, safest reversible behavior automatically, never duplicate controls the host platform already provides (such as a plugin's own enable switch), and tuck infrequent tuning behind progressive disclosure; keep a top-level control only when the person genuinely steers it in regular use.
+- **Depth, signifiers, and finished craft.** Clarity comes from deliberate spatial grouping, subtle layering and surface contrast, unmistakable interactive signifiers, crisp typography, and responsive feedback—not from stripping the screen into a bare, flat wireframe. Every screen should feel like a finished product at first glance.
+- **Match aesthetic tone to Vision and moment.** Adapt visual voice—from calm, crisp utility for operational tools and dashboards to warm, expressive, or playful craft for consumer, social, or game surfaces—to the product's Vision and human moment. Keep behavioral invariants and irreversible-risk, cost, or privacy guards in silent behavior or live controls at the point of choice, never as disclaimer walls.
 
 ## Delivery route
 
@@ -31,7 +23,7 @@ The project's Vision, brand ethos, official mark, and ethical red lines always h
 
 ## Verification
 
-Render **full-page** captures across target viewports and themes with realistic live states (never above-the-fold crops alone). Every human-facing surface closes through a **fresh independent observer without producer context** running the **5-second blind scan** and live journey check ([QA walkthrough](../qa/references/walkthrough.md))—never producer self-approval alone. Failing to save human attention (prose walls, chart/card clutter, backend-field dumps, or avoidable choices) is a blocking `BELOW BAR` defect under [Highest-standard bar](../task-owner/references/evidence.md#highest-standard-bar).
+Render **full-page** captures across target viewports and themes with realistic live states (never above-the-fold crops alone). Every new or substantially redesigned human-facing surface closes through a **fresh independent observer without producer context** running the **5-second blind scan** and live journey check ([QA walkthrough](../qa/references/walkthrough.md))—never producer self-approval alone; minor localized edits scale verification to risk under P2. Both noise (prose walls, backend-field dumps, decorative clutter, redundant choices) and under-crafted austerity (flat wireframes, missing interactive signifiers, bare text-and-number collages, or tone mismatched to Vision) are blocking `BELOW BAR` defects under [Highest-standard bar](../task-owner/references/evidence.md#highest-standard-bar).
 
 ## On-demand references
 
