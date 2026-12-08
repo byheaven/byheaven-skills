@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.99.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.100.0...HEAD)
+
+## [0.100.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.99.0...byworkflow-0.100.0) (2026-12-08)
+
+**Quiet, plain-language human updates** — `manager` and `task-owner` now stay quiet unless you need to decide or act or a finished outcome is ready to use, writing short plain-language summaries with clickable links instead of repeating unchanged reminders or pasting commit SHAs, CI run IDs, test counts, internal codes, or quota logs into chat. Real risks, unknowns, unverified items, and undo steps stay visible in plain words while technical records remain behind links.
 
 ## [0.99.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.98.2...byworkflow-0.99.0) (2026-12-06)
 

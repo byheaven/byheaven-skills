@@ -23,4 +23,4 @@ Read current usage from the plan provider's account usage surface or the host's 
 
 At **95% or more of the included weekly allowance used (5% or less left)**, stop surplus dispatches and save and pause surplus work in progress. User-dispatched work continues under its own authorization. When no fresh reading is available, never guess a percentage: during an explicit user surplus call, finish only work selected at the run's start that can stay within the included allowance, start no additional surplus work, and report the reading as missing; during ordinary event, freed-slot, or daily starts, skip surplus expansion and run only standard mandate-priority work.
 
-After stopping a surplus run, report once: what ran, what it found and changed, and the usage reading at the stop, or that it was missing.
+After stopping a surplus run, record the usage reading at the stop (or that it was missing) in the run record; tell the user in plain language only what changed or needs their action, keeping quota percentages and background pool-switching details silent unless work stalls and needs them.
