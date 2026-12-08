@@ -1,17 +1,17 @@
 ---
 name: content-creator
-description: "Writing brief and drafting method for any writing task (product and interface copy, articles, introductions, documents written to be read such as a Vision or a PRD, messages sent on the user's behalf). Use before drafting or revising any of them, and whenever the user writes something to publish under their own name."
+description: "Writing brief and drafting method for human-read prose (posts, articles, introductions, documents written to be read such as a Vision or a PRD, messages sent on the user's behalf). Use before drafting or revising any of them, and whenever the user writes something to publish under their own name."
 ---
 
 # Content Creator
 
 Every writing task starts with a **writing brief**, and the draft follows that brief. The executor writes the brief, checks it, drafts, and then gives the user the brief and the draft together for one review. Style is chosen for each piece from its reader and purpose.
 
-A **writing task** is text whose value lies in how a human reader receives it: product and interface copy, posts, articles, introductions, documents written to be read such as a Vision, principles, or a PRD, and messages sent on the user's behalf. Conversation replies, status updates, code, commit and PR text, instructions for agents (skills, rules, charters, directives), and documents that record facts for reference (decision records, product behavior documents, architecture, runbooks, reviews) are not writing tasks.
+A **writing task** is prose whose value lies in how a human reader receives it: posts, articles, introductions, documents written to be read such as a Vision, principles, or a PRD, and messages sent on the user's behalf. Short UI labels and interface controls follow `experience-design`; conversation replies, status updates, code, commit and PR text, instructions for agents (skills, rules, charters, directives), and fact-reference records are not writing tasks.
 
 ## 1. Writing brief
 
-Write the brief before drafting or revising, and check it yourself: each item below is filled, specific, and consistent with what the project has settled. Then draft without waiting for approval. A Vision, other project documents, and product copy go through this brief and an agent draft even when the user signs them. Writing the user reserves for themselves (their own posts, articles, books) is theirs to write: assist, and draft none of it.
+Write the brief before drafting or revising, and check it yourself: each item below is filled, specific, and consistent with what the project has settled. Then draft without waiting for approval. A Vision and other project documents written to be read go through this brief and an agent draft even when the user signs them. Writing the user reserves for themselves (their own posts, articles, books) is theirs to write: assist, and draft none of it.
 
 - **Author**: who is speaking, as a specific person or voice (a product team; a product's in-app companion; the founder in a Vision).
 - **Reader**: who reads it and in what moment, described by what they already know, what they care about, and what would convince them, as specific as the piece allows.
