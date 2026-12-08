@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.102.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.102.1...HEAD)
+
+## [0.102.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.102.0...byworkflow-0.102.1) (2026-12-08)
+
+**Intent-first advisory stress-testing in Direction** — Clarified `task-owner/references/direction.md` Frontier admission so explicit value, taste, and finalized-wording choices settle directly, while untested solution, rule, or design drafts raised by the user enter the frontier with unpacked intent, authoritative domain-practice stress-testing, and stronger alternatives alongside the draft.
 
 ## [0.102.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.101.0...byworkflow-0.102.0) (2026-12-08)
 
