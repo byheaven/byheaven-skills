@@ -11,7 +11,7 @@ QA observes one change on the real build and returns a **verdict** per item with
 
 Each item ends **PASS**, **FAIL**, **NOT RUN** or **BLOCKED**.
 
-- **PASS**: the required outcome observed on the stated build, by an observation able to fail. A PASS names every stand-in it rests on, since a stand-in proves only its own layer ([Owner acceptance](../task-owner/references/evidence.md#owner-acceptance) item 3): `PASS (emulated 320 px)`, `PASS (stubbed 410)`, `PASS (simulated slow network)`.
+- **PASS**: the required outcome observed on the stated build, by an observation able to fail. A PASS names every stand-in it rests on, since a stand-in proves only its own layer ([Owner acceptance](../task-owner/references/evidence.md#owner-acceptance) item 3): `PASS (emulated 320 px)`, `PASS (stubbed 410)`, `PASS (simulated slow network)`. When a stand-in replaces a host, dependency, or environment, ground its contract (inputs, defaults, and override precedence) in the real target rather than assumptions so the harness cannot mask defects the real layer triggers; if the real layer is reachable, observe it directly.
 - **FAIL**: an observed outcome contradicting the expected one, with the step that reproduces it.
 - **NOT RUN**: not executed, its evidence unsettled as Owner acceptance item 4 lists, or unread; so is a skip, a stub without its qualifier, or a repeat of the same correlated check.
 - **BLOCKED**: a prerequisite outside QA's reach is missing (an account, a device, access, quota); name it and what would unblock it.

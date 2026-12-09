@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.104.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.104.1...HEAD)
+
+## [0.104.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.104.0...byworkflow-0.104.1) (2026-12-08)
+
+**Real-contract grounding for QA stand-ins** — Clarified `qa/SKILL.md` so any stand-in replacing a host, dependency, or environment grounds its inputs, defaults, and override precedence in the real target (preventing synthetic harnesses from masking real-layer defects) and observes the real layer directly whenever it is reachable.
 
 ## [0.104.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.103.0...byworkflow-0.104.0) (2026-12-08)
 
