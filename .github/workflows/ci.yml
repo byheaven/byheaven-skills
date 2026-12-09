@@ -46,5 +46,8 @@ jobs:
       - name: Test task-owner scripts
         run: python3 -m unittest discover -s plugins/byworkflow/skills/task-owner/scripts
 
+      - name: Test docs-audit scripts
+        run: python3 -m unittest discover -s plugins/byworkflow/skills/docs-audit/scripts
+
       - name: Test Pi extensions
         run: node --experimental-strip-types --test plugins/byworkflow/.pi-plugin/*.test.mjs

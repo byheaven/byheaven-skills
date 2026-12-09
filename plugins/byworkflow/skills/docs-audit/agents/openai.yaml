@@ -1,0 +1,6 @@
+interface:
+  display_name: "Docs Audit"
+  short_description: "Evidence-driven documentation and knowledge-base audit, drift reconciliation, deduplication, and safe reversible cleanup"
+
+policy:
+  allow_implicit_invocation: true
