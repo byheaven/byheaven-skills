@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.102.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.103.0...HEAD)
+
+## [0.103.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.102.1...byworkflow-0.103.0) (2026-12-08)
+
+**Evidence-driven codebase health audits and targeted debt removal (`codebase-audit`)** — Added a model-invoked `codebase-audit` skill to `byworkflow` for auditing repositories and subsystems without triggering speculative rewrites. Audit mode runs read-only by default: it grounds in the repository's own standards and active branches, ranks candidate debt by deterministic signals (git churn × module load, dead surface, escape hatches, and guardrail blind spots), keeps stable boring code untouched, and delivers a decision-ready wave plan. Authorized cleanup loads `references/remediation.md` to pin behavior contracts first, check indirect blast radius, subtract before adding, prove equivalence and reader-load reduction, and encode recurring mechanical debt into shrink-only repository ratchets.
 
 ## [0.102.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.102.0...byworkflow-0.102.1) (2026-12-08)
 
