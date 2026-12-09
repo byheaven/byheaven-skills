@@ -19,6 +19,7 @@ Pi, and Grok Bot all run them; `cache-timer` is the one Claude Code-only extensi
   - **experience-design** — Design what a person experiences, from the job and journey down to screens and their words
   - **content-creator** — Writing brief and drafting method for copy, articles, and documents. Writing you reserve for yourself (your own posts, articles, books) is yours to write: it assists, and drafts none of it
   - **code-production** — Code editing and checking method for one bounded change
+  - **codebase-audit** — Evidence-driven codebase health audit, targeted technical-debt removal, and shrink-only repository ratchets
   - **diagnosing-bugs** — Build a feedback loop for a hard bug, and classify bugs that reached users or production
   - **qa** — Test a change on the real build, before or after deploy, and report a verdict per item with evidence
   - **ai-evals** — Build, audit, and iteratively improve AI/LLM evaluation suites without overfitting or grader drift

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Codebase Audit"
+  short_description: "Evidence-driven codebase health audit, high-leverage technical-debt removal, and shrink-only repository ratchets"
+
+policy:
+  allow_implicit_invocation: true

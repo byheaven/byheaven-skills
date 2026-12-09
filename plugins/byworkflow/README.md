@@ -24,6 +24,8 @@ skills/manager            A project's Manager: holds the project's outcome,
                           takes over stuck work and recommends; handoff
                           receipt, mandate, sizing, peers
 skills/code-production    Code editing and checking method
+skills/codebase-audit     Evidence-driven codebase health audit, targeted
+                          technical-debt removal, and shrink-only ratchets
 skills/diagnosing-bugs    Feedback loop for a hard bug; classifies escaped
                           bugs
 skills/qa                 QA of a change on the real build: verdicts,
@@ -110,11 +112,13 @@ number of hypotheses and the probing tools to the agent, and adds the
 classification of escaped bugs.
 
 The performance method in `skills/code-production/references/performance.md`,
-the verifier's safety-fact check, and `skills/reframe/SKILL.md` adapt ideas from
-the `benchmark-checklist`, `blast-radius`, and `reframe` skills of Lauren Tan's
-[pstack](https://github.com/cursor/plugins/tree/main/pstack) under the MIT
-license; the notices are in `skills/code-production/LICENSE-pstack` and
-`skills/reframe/LICENSE`.
+the verifier's safety-fact check, `skills/reframe/SKILL.md`, and the
+contract-pinned remediation and evidence-filtered audit method in
+`skills/codebase-audit/` adapt ideas from the `benchmark-checklist`,
+`blast-radius`, `reframe`, `interrogate`, and `refactoring` skills/playbooks of
+Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) under
+the MIT license; the notices are in `skills/code-production/LICENSE-pstack`,
+`skills/reframe/LICENSE`, and `skills/codebase-audit/LICENSE`.
 
 The prompt-auditing checklist in `skills/writing-for-agents/references/prompt-audit.md`
 and the evaluation discipline in `skills/ai-evals/SKILL.md` adapt model-agnostic
