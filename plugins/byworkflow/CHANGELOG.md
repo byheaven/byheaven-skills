@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.103.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.104.0...HEAD)
+
+## [0.104.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.103.0...byworkflow-0.104.0) (2026-12-08)
+
+**Evidence-driven documentation and knowledge-base audits with a read-only entropy probe (`docs-audit`)** — Added a model-invoked `docs-audit` skill to `byworkflow` for auditing and tidying both versioned repository documentation and personal Markdown/wikilink knowledge bases without triggering speculative reorgs. Audit mode stays read-only by default and pairs with a bundled zero-dependency probe (`scripts/doc_signals.py`) that surfaces broken links, lingering `archived`/completed records, stale drafts, exact duplicates and title collisions, lagging `verified-at` commit pins, and unreferenced artifact directories in seconds while keeping quiet archives and personal notes untouched. Authorized cleanup loads `references/remediation.md` to execute reversible repairs directly under the target's own rules with clear undo paths, pausing only for irreversible deletions or human-owned commitments and approval gates.
 
 ## [0.103.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.102.1...byworkflow-0.103.0) (2026-12-08)
 

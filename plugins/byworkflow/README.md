@@ -26,6 +26,8 @@ skills/manager            A project's Manager: holds the project's outcome,
 skills/code-production    Code editing and checking method
 skills/codebase-audit     Evidence-driven codebase health audit, targeted
                           technical-debt removal, and shrink-only ratchets
+skills/docs-audit         Evidence-driven documentation and knowledge-base
+                          audit, read-only entropy probe, and reversible cleanup
 skills/diagnosing-bugs    Feedback loop for a hard bug; classifies escaped
                           bugs
 skills/qa                 QA of a change on the real build: verdicts,
