@@ -5,7 +5,7 @@ description: "Writing brief and drafting method for human-read prose (posts, art
 
 # Content Creator
 
-Every writing task starts with a **writing brief**, and the draft follows that brief. The executor writes the brief, checks it, drafts, and then gives the user the brief and the draft together for one review. Style is chosen for each piece from its reader and purpose.
+Substantial human-read writing starts with a concise **writing brief**, and the draft follows that brief: write the brief, check it, draft, and give the user the brief and draft together for one review. For short routine edits against an already-settled brand voice or approved brief, align directly without repeating brief scaffolding. Style is chosen for each piece from its reader and purpose.
 
 A **writing task** is prose whose value lies in how a human reader receives it: posts, articles, introductions, documents written to be read such as a Vision, principles, or a PRD, and messages sent on the user's behalf. Short UI labels and interface controls follow `experience-design`; conversation replies, status updates, code, commit and PR text, instructions for agents (skills, rules, charters, directives), and fact-reference records are not writing tasks.
 

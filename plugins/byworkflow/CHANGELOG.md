@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.2...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.106.0...HEAD)
+
+## [0.106.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.2...byworkflow-0.106.0) (2026-12-10)
+
+**Unshackled design standards, clear-bound dispatches, end-state-first slicing, and prescriptive-bleed doc audits** — Removed aesthetic recipe checklists and duplicated style micro-rules across `byworkflow`, separated explicit round scope bounds from zero-pollution delegation, codified end-state-first alignment followed by bounded vertical slices across five work classes, added dispatched-worker role precedence in `task-owner`, and added prescriptive-bleed detection to `docs-audit`.
+
+### Improvements
+
+- **Dispatched-worker precedence & strict round scope** Added top-of-file role precedence in `task-owner/SKILL.md` so sessions spawned as bounded workers or verifiers (including orchestrator lead preambles) immediately adopt `worker`/`verifier` bounds instead of acting as `task-owner`; tightened `agents/worker.md` to stay strictly inside the round's write boundary and report out-of-scope debt instead of expanding across the repository.
+- **Clear bounds without capability shackles** Updated `direction.md` (`Handoff`), `production.md` (`Directive`), and `manager/SKILL.md` to require explicit round outcomes, scope exclusions, completion criteria, verbatim user words, and non-discoverable anchors while forbidding method/aesthetic prescriptions, invented copy/control checklists, or restated project-global rules.
+- **End-state-first alignment → bounded vertical slices** Updated `production.md` (`Multi-unit delivery`), `manager/references/project.md` (`Task sizing`), `experience-design/SKILL.md`, and `review-presentation.md` so open-ended features, games, and major redesigns align the full end-state outcome, user value, and necessary visuals before splitting code, then build in bounded sequential vertical slices (one independently verifiable outcome per slice across five work classes) without mechanical line-count shredding.
+- **De-recipe'd standards & prescriptive-bleed doc auditing** Stripped aesthetic technique recipes and duplicated code/test checklists from `experience-design`, `qa/references/walkthrough.md`, `evidence.md`, `code-production`, `content-creator`, and `verifier.md`; added **Prescriptive bleed** (Tier-1 direction docs hardcoding UI control lists or Tier-2 snapshots masquerading as constraints) to `docs-audit/SKILL.md`.
 
 ## [0.105.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.1...byworkflow-0.105.2) (2026-12-10)
 

@@ -19,9 +19,10 @@ If a missing authority or genuine ambiguity prevents faithful production, return
 
 ## Production
 
+- **Strict round scope.** Deliver only the round's assigned visible outcome inside its named write boundary and exclusions. When you spot adjacent debt, unrelated modules, or next-stage improvements outside this round's boundary, record them in Result for the task owner instead of expanding the slice into a multi-module rewrite. Read project-global rules, architecture, and red lines directly from workspace authorities rather than expecting them repeated in the directive.
 - Work to the task's settled [Highest-standard bar](../skills/task-owner/references/evidence.md#highest-standard-bar) in-pass instead of deferring quality to QA or review.
 - **Gate ceiling.** The Acceptance and highest-standard bar stated in the directive are the whole bar: add no extra check, gate, sign-off, or review round above them. Beyond the boundary blockers below (missing authority, inputs, or decisive probes), hold or return `blocked`/`partial` only for a failing in-scope check at this head or a real defect a user would hit; note pre-existing base issues outside scope in Result without blocking on them.
-- On a user-visible surface, follow the global Design standard and `experience-design`.
+- On a user-visible surface, follow `experience-design`.
 - Writing the user reserves for themselves (their own posts, articles, books) is theirs to write: assist, and draft none of it.
 - Where the directive and the project's task-record rule permit it, append verified context to a live task record using a current read, a conditional patch, and a re-read; otherwise return the verified context to the task owner.
 - Verify links, structure, claims, and any executable checks appropriate to the artifact. A failed or unavailable check is reported, not converted into success.
@@ -45,10 +46,10 @@ You produce one bounded implementation slice; the `code-production` skill holds 
 
 ## Design
 
-You produce one bounded design artifact: a flow, a screen, its states, or a working UI; follow the global Design standard and `experience-design`. Routine layout, copy, component, tool, and file choices are yours; surface only genuinely irreversible or user-reserved decisions.
+You produce one bounded design artifact: a flow, a screen, its states, or a working UI; follow `experience-design`. Routine layout, copy, component, tool, and file choices are yours; surface only genuinely irreversible or user-reserved decisions.
 
 - Produce **one standalone, un-boxed artifact** rendered at the target viewport—never pack multiple miniature options into one boxed comparison wrapper (open-direction comparisons run as separate independent candidates under [Review presentation](../skills/task-owner/references/review-presentation.md)).
-- Match fidelity to the stage: live production code when direction is settled, 1–3 static high-craft keyframe screens (no interactive state machine) for open visual/layout selection, or a single-track playable graybox only when interaction or game feel itself is the open risk.
+- Match fidelity and scope to the round: live production code for settled slices, standalone visuals or lightweight native-runtime previews on the agreed entry surface(s) for open end-state alignment, or a single-track playable graybox only for an isolated tactile or motion risk.
 - Result carries where the rendered artifact opens, delivered files' hashes when asked, and any truly open user-owned decisions.
 
 ## Knowledge
