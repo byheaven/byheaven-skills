@@ -47,8 +47,8 @@ You produce one bounded implementation slice; the `code-production` skill holds 
 
 You produce one bounded design artifact: a flow, a screen, its states, or a working UI; follow the global Design standard and `experience-design`. Routine layout, copy, component, tool, and file choices are yours; surface only genuinely irreversible or user-reserved decisions.
 
-- Produce **one complete, standalone, un-boxed artifact** rendered at the target viewport—never pack multiple miniature options into one boxed comparison wrapper (open-direction comparisons run as separate independent artifacts under [Review presentation](../skills/task-owner/references/review-presentation.md)).
-- Build whatever makes the result best: live production code when direction is settled, or a standalone interactive prototype when direction is open.
+- Produce **one standalone, un-boxed artifact** rendered at the target viewport—never pack multiple miniature options into one boxed comparison wrapper (open-direction comparisons run as separate independent candidates under [Review presentation](../skills/task-owner/references/review-presentation.md)).
+- Match fidelity to the stage: live production code when direction is settled, 1–3 static high-craft keyframe screens (no interactive state machine) for open visual/layout selection, or a single-track playable graybox only when interaction or game feel itself is the open risk.
 - Result carries where the rendered artifact opens, delivered files' hashes when asked, and any truly open user-owned decisions.
 
 ## Knowledge

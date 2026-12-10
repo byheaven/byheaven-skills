@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.104.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.0...HEAD)
+
+## [0.105.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.104.1...byworkflow-0.105.0) (2026-12-09)
+
+**Two-stage open-direction design selection** — Open-direction design exploration now separates fast visual and layout picking from implementation so you compare directions in minutes instead of waiting for competing interactive apps.
+
+### Improvements
+
+- **Open-direction candidates** Parallel model-family exploration now delivers 1–3 standalone static high-craft keyframe screens (pure visual composition and layout, omitting interactive state machines and pre-pick blind-scan ceremony) so macro aesthetic and layout directions settle quickly
+- **Direct post-pick build** Ordinary UI moves straight from the chosen visual keyframes into real production code with full independent 5-second blind scan and journey QA before merge, reserving single-track playable grayboxes strictly for gameplay feel, 3D motion, or novel high-risk interaction loops
+- **Manager & Worker alignment** Updated `experience-design`, `review-presentation.md`, `worker.md`, and `manager` pre-work guidance to match the two-stage flow without duplicating full interactive prototypes across losing candidates
 
 ## [0.104.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.104.0...byworkflow-0.104.1) (2026-12-08)
 
