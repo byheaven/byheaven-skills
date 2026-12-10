@@ -65,11 +65,11 @@ Independent derivation can expose materially different options before a user-own
 
 ## Handoff
 
-A handoff transfers a settled Goal and the authority for the requested work to its task owner. Before sending it, dry-run the landing against live state and applicable rules, and ask the user every foreseeable checkpoint in one round with recommendations; default-on categories need no question. The task then runs to closure on that authority without added gates. Keep the handoff lean across four parts, leaving implementation steps, architecture, and file choices to the receiver and never restating workspace rules, runbooks, or CI gates:
+A handoff transfers a settled Goal and authority for the requested work to its task owner. Before sending it, dry-run the landing against live state and applicable rules, and ask the user every foreseeable checkpoint in one round with recommendations; default-on categories need no question. The task then runs to closure on that authority without added gates. Separate **clear round bounds** (always explicit) from **methods and project-global rules** (never prescribed or restated—the receiver reads workspace authorities directly):
 
-- **Outcome & why:** locked Goal, benchmark, observation (if any), and judge—framed positively without pre-scripting steps. When removing or replacing a mechanism, state each carried responsibility as dropped by the user or preserved by the new design.
-- **Settled decisions & authority:** the user's exact action request, source, date, Defaults ledger, and concrete hard risks, separate from sender interpretation. Behavioral invariants (privacy, opt-in visibility, silent non-notification) stay in behavior, never UI disclaimers.
-- **Non-discoverable context & write boundary:** exact write target, dependencies, concurrent active threads/PRs, verbal decisions not yet in files, and non-obvious sources.
+- **Round outcome, scope & exclusions:** locked Goal, exact in-scope boundary and explicit out-of-scope exclusions for this round, completion criterion, observation (if any), and behavioral judge. When removing or replacing a mechanism, state each carried responsibility as dropped by the user or preserved by the new design.
+- **Verbatim user decisions & authority:** the user's exact verbatim request, source, date, Defaults ledger, and any unpersisted in-session verbal decisions—never paraphrased into sender-authored UI checklists, sample copy, aesthetic recipes, or restated project-global red lines.
+- **Non-discoverable facts & write boundary:** exact write target (worktree/branch/directory), concurrent active threads/PRs to avoid colliding with, and authoritative source paths.
 - **Behavioral Acceptance & return:** observable real-world behaviors and true judges (never engineering proxies), live target and verification budget when deployed observation applies, plus owner/session, result route, and coordinator question route. Missing routing is a gap, not permission to ask elsewhere.
 
 A park/queue request uses the same packet; the receiver creates any required record. An onward handoff preserves the locked Intent.

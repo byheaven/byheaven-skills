@@ -16,6 +16,7 @@ Documentation debt is worth fixing when it **actively misleads current readers o
 - **Truth drift:** current docs contradicting live code, schemas, commands, or verified reality (stale verification pins, outdated product or architecture descriptions, broken commands).
 - **Authority collision:** multiple active documents claiming ownership of the same scope or copying facts instead of linking one semantic owner.
 - **Zombie and unretired surface:** `archived`-staged notes lingering in active folders, completed task records sitting in live queues, stale drafts, or unreferenced task-period design and evidence packages.
+- **Prescriptive bleed (authority overreach):** Tier-1 direction, alignment, blueprint, or governance docs hardcoding UI control checklists, fixed layout slots, sample copy, or implementation steps that constrain future design/execution beyond true outcomes and red lines—or Tier-2 current-product snapshots framed as binding constraints on new work.
 - **Navigation and contract breaks:** broken relative links or wikilinks, unreachable authorities missing from their entry index or manifest, or shrink-only allowlists carrying resolved or unpruned debt.
 
 **Quiet notes stay.** Historical archives, journals, reading clips, and stable personal notes that neither compete for active authority nor mislead current work stay untouched; cosmetic reshuffling and speculative taxonomy rewrites break links without compounding value. **A short or empty finding list is a valid outcome** when a surface is already clean.
@@ -47,7 +48,7 @@ Documentation debt is worth fixing when it **actively misleads current readers o
 4. **Classify by action class and reversibility.** Assign each surviving finding one primary action class:
    - **Subtract:** archive or retire zombie artifacts, completed task records, unreferenced task-period bundles, or obsolete copies.
    - **Consolidate:** merge competing active authorities into one canonical owner, demoting predecessors with explicit supersession pointers.
-   - **Reconcile:** update drifted current docs to match verified live truth, repair broken links/anchors, or register missing index/manifest entries.
+   - **Reconcile:** update drifted current docs to match verified live truth, strip prescriptive UI/implementation checklists out of Tier-1 direction docs (or clearly mark current-state snapshots as non-constraining compatibility records), repair broken links/anchors, or register missing index/manifest entries.
    - **Ratchet:** shrink an existing allowlist or encode a recurring mechanical class into a deterministic check rather than adding prose rules.
    - **Keep quiet:** note checked areas intentionally left untouched, with the reason, so readers know they were not missed.
 
