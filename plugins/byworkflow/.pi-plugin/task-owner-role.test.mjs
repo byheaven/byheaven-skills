@@ -5,13 +5,17 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sessionRole from './task-owner-role.ts';
 
-async function run(cwd, extraOptions = {}) {
+async function run(cwd, extraOptions = {}, afterRole = undefined) {
   const handlers = new Map();
   sessionRole({ on: (name, handler) => handlers.set(name, handler) });
-  assert.deepEqual([...handlers.keys()], ['before_agent_start']);
+  assert.deepEqual([...handlers.keys()], ['before_agent_start', 'context', 'agent_end']);
   const event = { systemPromptOptions: { cwd, sections: { existing: 'keep' }, ...extraOptions } };
   const result = await handlers.get('before_agent_start')(event);
-  return { sections: event.systemPromptOptions.sections, options: event.systemPromptOptions, result };
+  if (afterRole) {
+    afterRole(event.systemPromptOptions);
+    await handlers.get('context')({ type: 'context', messages: [] });
+  }
+  return { sections: event.systemPromptOptions.sections, options: event.systemPromptOptions, result, handlers };
 }
 
 function project(settings) {
@@ -107,4 +111,29 @@ test('a forced system prompt that already includes the raw role body is not dupl
   assert.equal(result, undefined);
   assert.equal(options.forceSystemPrompt, forced);
   assert.equal(options.forceSystemPrompt.split('# Task owner').length - 1, 1);
+});
+
+test('late sections added after before_agent_start (such as codemode and mcp_servers) survive forceSystemPrompt', async () => {
+  const codemodeSection = 'Tools and namespaces:\n- mcp__paseo';
+  const { options, handlers } = await run(
+    undefined,
+    { forceSystemPrompt: 'Base prompt\n\nPlugin delegation guidance' },
+    (opts) => {
+      opts.sections.codemode = codemodeSection;
+    },
+  );
+  assert.ok(options.forceSystemPrompt.includes('<task_owner_role>\n# Task owner'));
+  assert.ok(options.forceSystemPrompt.includes(`<codemode>\n${codemodeSection}\n</codemode>`));
+  assert.ok(!options.forceSystemPrompt.includes('<existing>'));
+
+  // Repeating context projection in the same run stays idempotent.
+  await handlers.get('context')({ type: 'context', messages: [] });
+  assert.equal(options.forceSystemPrompt.split('<codemode>\n').length - 1, 1);
+
+  // Normal runs (no forceSystemPrompt) stay untouched by the context hook.
+  const normal = await run(undefined, {}, (opts) => {
+    opts.sections.codemode = codemodeSection;
+  });
+  assert.equal(normal.options.forceSystemPrompt, undefined);
+  assert.equal(normal.sections.codemode, codemodeSection);
 });

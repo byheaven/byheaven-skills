@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.2...HEAD)
+
+## [0.105.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.1...byworkflow-0.105.2) (2026-12-10)
+
+**Preserve late Pi sections under host prompt overrides** — Built-in Pi sections written after package extensions (such as `<codemode>` and `<mcp_servers>`) now also reach the model when a host wrapper forces the system prompt string.
+
+### Bug Fixes
+
+- **Pi role extension** Mirror sections added to `options.sections` after `before_agent_start` into `forceSystemPrompt` during the `context` hook before Pi projects the forced prompt, keeping normal structured runs unchanged
 
 ## [0.105.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.0...byworkflow-0.105.1) (2026-12-10)
 
