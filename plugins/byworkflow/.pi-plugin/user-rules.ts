@@ -13,12 +13,17 @@ import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { BuildSystemPromptOptions, ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { applyForcedSection, stripForcedSections } from "./forced-prompt.ts";
 
 const RULES_FILE = join(homedir(), ".agents", "AGENTS.md");
 const SECTION = "user_cross_agent_rules";
+const MANAGED_SECTIONS = [SECTION];
 
-/** Every other prompt text of this run: custom and appended prompts, context files, other sections. */
+/** Effective prompt text already reaching the model before this extension injects its section. */
 function otherPromptText(options: BuildSystemPromptOptions): string[] {
+	if (typeof options.forceSystemPrompt === "string") {
+		return [stripForcedSections(options.forceSystemPrompt, MANAGED_SECTIONS)];
+	}
 	const texts: unknown[] = [options.customPrompt, options.appendSystemPrompt];
 	for (const file of options.contextFiles ?? []) texts.push(file?.content);
 	for (const [name, value] of Object.entries(options.sections ?? {})) {
@@ -27,20 +32,26 @@ function otherPromptText(options: BuildSystemPromptOptions): string[] {
 	return texts.flat().filter((t): t is string => typeof t === "string");
 }
 
-export default function userRules(pi: ExtensionAPI) {
-	pi.on("before_agent_start", async (event) => {
-		const options = event.systemPromptOptions;
-		let text: string;
-		try {
-			text = (await readFile(RULES_FILE, "utf8")).trim();
-		} catch {
-			delete options.sections[SECTION];
-			return;
-		}
-		if (!text || otherPromptText(options).some((t) => t.includes(text))) {
-			delete options.sections[SECTION];
-			return;
-		}
-		options.sections[SECTION] = `# User rules (${RULES_FILE})\n\n${text}`;
-	});
+export function createUserRules(rulesFile = RULES_FILE) {
+	return function userRules(pi: ExtensionAPI) {
+		pi.on("before_agent_start", async (event) => {
+			const options = event.systemPromptOptions;
+			let text: string;
+			try {
+				text = (await readFile(rulesFile, "utf8")).trim();
+			} catch {
+				delete options.sections[SECTION];
+				return applyForcedSection(options, SECTION, undefined, MANAGED_SECTIONS);
+			}
+			if (!text || otherPromptText(options).some((t) => t.includes(text))) {
+				delete options.sections[SECTION];
+				return applyForcedSection(options, SECTION, undefined, MANAGED_SECTIONS);
+			}
+			const content = `# User rules (${rulesFile})\n\n${text}`;
+			options.sections[SECTION] = content;
+			return applyForcedSection(options, SECTION, content, MANAGED_SECTIONS);
+		});
+	};
 }
+
+export default createUserRules();

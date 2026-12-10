@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.1...HEAD)
+
+## [0.105.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.0...byworkflow-0.105.1) (2026-12-10)
+
+**Reliable Pi role and rule delivery** — Pi sessions now preserve your active `task-owner` or `manager` role and cross-agent user rules even when an earlier host extension overrides the full system prompt.
+
+### Bug Fixes
+
+- **Pi role extension** Keep `<task_owner_role>` and `<manager_role>` delivered when a preceding `before_agent_start` handler sets `forceSystemPrompt`, without duplicating sections across turns or leaving stale role blocks behind
+- **Pi user-rules extension** Reconcile `~/.agents/AGENTS.md` injection and deduplication against `forceSystemPrompt` as well as structured `options.sections`
 
 ## [0.105.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.104.1...byworkflow-0.105.0) (2026-12-09)
 

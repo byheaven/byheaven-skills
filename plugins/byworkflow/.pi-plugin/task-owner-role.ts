@@ -13,10 +13,12 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { applyForcedSection } from "./forced-prompt.ts";
 
 const DEFAULT_ROLE = "task-owner";
 /** Session roles this plugin ships, each with the prompt section it fills. */
 const SECTIONS: Record<string, string> = { "task-owner": "task_owner_role", manager: "manager_role" };
+const MANAGED_SECTIONS = Object.values(SECTIONS);
 
 /** The role the project at `cwd` names, else the default; an unreadable setting falls back to the default. */
 export async function projectRole(cwd: string | undefined): Promise<string> {
@@ -33,8 +35,11 @@ export default function sessionRole(pi: ExtensionAPI) {
 	pi.on("before_agent_start", async (event) => {
 		const options = event.systemPromptOptions;
 		const role = await projectRole(options.cwd);
-		const body = await readFile(new URL(`../skills/${role}/SKILL.md`, import.meta.url), "utf8");
-		for (const section of Object.values(SECTIONS)) delete options.sections[section];
-		options.sections[SECTIONS[role]] = body.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
+		const raw = await readFile(new URL(`../skills/${role}/SKILL.md`, import.meta.url), "utf8");
+		const body = raw.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
+		const section = SECTIONS[role];
+		for (const name of MANAGED_SECTIONS) delete options.sections[name];
+		options.sections[section] = body;
+		return applyForcedSection(options, section, body, MANAGED_SECTIONS, (stripped) => stripped.includes(body));
 	});
 }
