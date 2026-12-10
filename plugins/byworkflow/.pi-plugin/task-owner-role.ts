@@ -12,7 +12,7 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { BuildSystemPromptOptions, ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { applyForcedSection } from "./forced-prompt.ts";
 
 const DEFAULT_ROLE = "task-owner";
@@ -32,6 +32,9 @@ export async function projectRole(cwd: string | undefined): Promise<string> {
 }
 
 export default function sessionRole(pi: ExtensionAPI) {
+	let forcedRunOptions: BuildSystemPromptOptions | undefined;
+	let sectionsAtRoleInjection = new Map<string, string>();
+
 	pi.on("before_agent_start", async (event) => {
 		const options = event.systemPromptOptions;
 		const role = await projectRole(options.cwd);
@@ -40,6 +43,31 @@ export default function sessionRole(pi: ExtensionAPI) {
 		const section = SECTIONS[role];
 		for (const name of MANAGED_SECTIONS) delete options.sections[name];
 		options.sections[section] = body;
-		return applyForcedSection(options, section, body, MANAGED_SECTIONS, (stripped) => stripped.includes(body));
+		const result = applyForcedSection(options, section, body, MANAGED_SECTIONS, (stripped) =>
+			stripped.includes(body),
+		);
+		if (typeof options.forceSystemPrompt === "string") {
+			forcedRunOptions = options;
+			sectionsAtRoleInjection = new Map(Object.entries(options.sections));
+		} else {
+			forcedRunOptions = undefined;
+			sectionsAtRoleInjection = new Map();
+		}
+		return result;
+	});
+
+	// Built-in extensions (such as codemode and mcp_servers) write options.sections after package
+	// extensions run in before_agent_start; mirror those late sections before Pi projects forceSystemPrompt.
+	pi.on("context", () => {
+		if (!forcedRunOptions || typeof forcedRunOptions.forceSystemPrompt !== "string") return;
+		for (const [name, content] of Object.entries(forcedRunOptions.sections ?? {})) {
+			if (!content || sectionsAtRoleInjection.get(name) === content) continue;
+			applyForcedSection(forcedRunOptions, name, content, [name], (stripped) => stripped.includes(content));
+		}
+	});
+
+	pi.on("agent_end", () => {
+		forcedRunOptions = undefined;
+		sectionsAtRoleInjection = new Map();
 	});
 }
