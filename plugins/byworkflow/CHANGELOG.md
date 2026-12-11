@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.106.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.107.0...HEAD)
+
+## [0.107.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.106.1...byworkflow-0.107.0) (2026-12-11)
+
+**Two-stage lightweight open exploration & anti-anchoring authority split** — Separated direction authorities (Vision, brand, and verbatim user request) from replaceable legacy code/UI in dispatches and codified a strict tiered two-stage contract for open exploration so macro visual direction locks in ~10 minutes before committing heavy production engineering.
+
+### Improvements
+
+- **Anti-anchoring authority separation (`production.md`, `direction.md`, `worker.md`)** Dispatches and handoffs now separate direction authorities (Vision, brand, product intent) from replaceable legacy code/UI, labeling legacy implementations strictly as disposable baseline or minimal interface contract rather than co-equal authority.
+- **Tiered two-stage open exploration (`production.md`, `review-presentation.md`, `experience-design`, `worker.md`, `manager/references/project.md`)** Stage 1 (~10 min) delivers only the lightest standalone, un-boxed fullscreen visuals that test aesthetics, narrative, and spatial hierarchy (2–4 high-craft keyframe storyboards or an ultra-light interactive preview + core tradeoffs; single-scene stripped micro-prototype only when pure 3D/physics feel is genuinely unjudgeable from stills) while deferring full-repo compilation, multi-entry wiring, accessibility matrices, automated unit tests, and long scripted recordings to Stage 2; once direction locks (or for settled work, skipping Stage 1), Stage 2 runs full-speed in real code via bounded vertical slices to full craft and hardening.
 
 ## [0.106.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.106.0...byworkflow-0.106.1) (2026-12-10)
 

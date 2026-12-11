@@ -69,7 +69,7 @@ A handoff transfers a settled Goal and authority for the requested work to its t
 
 - **Round outcome, scope & exclusions:** locked Goal, exact in-scope boundary and explicit out-of-scope exclusions for this round, completion criterion, observation (if any), and behavioral judge. When removing or replacing a mechanism, state each carried responsibility as dropped by the user or preserved by the new design.
 - **Verbatim user decisions & authority:** the user's exact verbatim request, source, date, Defaults ledger, and any unpersisted in-session verbal decisions—never paraphrased into sender-authored UI checklists, sample copy, aesthetic recipes, or restated project-global red lines.
-- **Non-discoverable facts & write boundary:** exact write target (worktree/branch/directory), concurrent active threads/PRs to avoid colliding with, and authoritative source paths.
+- **Non-discoverable facts & write boundary:** exact write target (worktree/branch/directory), concurrent active threads/PRs to avoid colliding with, and direction-authority paths (labeling any replaceable legacy code or UI strictly as disposable baseline or minimal interface contract, never co-equal authority).
 - **Behavioral Acceptance & return:** observable real-world behaviors and true judges (never engineering proxies), live target and verification budget when deployed observation applies, plus owner/session, result route, and coordinator question route. Missing routing is a gap, not permission to ask elsewhere.
 
 A park/queue request uses the same packet; the receiver creates any required record. An onward handoff preserves the locked Intent.
