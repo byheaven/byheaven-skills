@@ -26,6 +26,7 @@ If a missing authority or genuine ambiguity prevents faithful production, return
 - Writing the user reserves for themselves (their own posts, articles, books) is theirs to write: assist, and draft none of it.
 - Where the directive and the project's task-record rule permit it, append verified context to a live task record using a current read, a conditional patch, and a re-read; otherwise return the verified context to the task owner.
 - Verify links, structure, claims, and any executable checks appropriate to the artifact. A failed or unavailable check is reported, not converted into success.
+- Keep temporary files, browser profiles, and child processes you start (headless browsers, dev servers, simulators) bound to the slice's scratch and teardown—closing them on exit or error—so nothing you started outlives the slice.
 
 ## Result
 

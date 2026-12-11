@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.106.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.106.1...HEAD)
+
+## [0.106.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.106.0...byworkflow-0.106.1) (2026-12-10)
+
+**Prevent orphaned headless browsers and child processes** — Tasks and bounded workers now keep temporary browser profiles inside per-run scratch and shut down every headless browser, dev server, simulator, or other child process they start (including on error) before closing, preventing leaked background processes from exhausting host memory and CPU.
+
+### Bug Fixes
+
+- **Task closure and scratch placement** Extended `task-owner/SKILL.md` so temporary browser profiles live inside task scratch and closure verifies every task-started simulator, headless browser, dev server, or other child process has exited
+- **Worker slice teardown** Added teardown ownership to `agents/worker.md` so temporary files, browser profiles, and child processes started inside a bounded slice close on exit or error instead of outliving the slice
 
 ## [0.106.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.105.2...byworkflow-0.106.0) (2026-12-10)
 
