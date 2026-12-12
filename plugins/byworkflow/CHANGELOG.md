@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.111.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.112.0...HEAD)
+
+## [0.112.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.111.0...byworkflow-0.112.0) (2026-12-12)
+
+**Unified open-stage Grilling and dispatch Goal-lock boundary** — Merged initial derivation and design-tree Grilling into one convergence loop so user-initiated open tasks with unsettled goal, value, gameplay, or architecture premises Grill before Stage 1 or production code, while keeping pure blind visual comparisons and autonomous Manager pre-work direct to Stage 1 and explicitly separating process/model selection from a locked Goal.
+
+### Improvements
+
+- **Unified derivation + Grill convergence** Updated `grilling/SKILL.md`, `task-owner/SKILL.md`, and `task-owner/references/direction.md` so Round 2 derivation and design-tree Grill run as one loop until the frontier empties, never treating a process-route or model choice as locking an open Goal
+- **Open-stage routing & post-Grill Stage 1 handoff** Updated `experience-design/SKILL.md`, `task-owner/references/review-presentation.md`, `task-owner/references/production.md`, and `agents/worker.md` to route open tasks by openness (unsettled goal/value/gameplay/architecture Grills first; pure blind visual compares and autonomous pre-work enter Stage 1 directly via 4 raw slots; post-Grill Stage 1 attaches a concise 1-page Grill direction summary with zero aesthetic recipes or restated rules)
+- **Dispatch lock tags & autonomous pre-work boundary** Updated `manager/SKILL.md` and `manager/references/project.md` to require explicit `Goal: open (Grill first)` vs `Goal: locked` dispatch tags while preserving upfront-Grill-free local autonomous pre-work
+- **Rule-seam regression guard** Added `scripts/test_byworkflow_contracts.py` to check open-stage Grill pointers, dispatch lock boundaries, Stage 1 packet modes, and internal markdown link/heading integrity across `plugins/byworkflow/`
 
 ## [0.111.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.110.0...byworkflow-0.111.0) (2026-12-12)
 
