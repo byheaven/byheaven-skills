@@ -4,7 +4,7 @@ When another agent, model or tool drives the steps, the QA owner keeps every ver
 
 ## The brief
 
-The executor sees nothing but its brief, so the brief is self-contained: the exact build, the items as triples with expected observables, the carrier, every safety rule of the overlay and of this skill's Guardrails written out, the budgets, the output paths (report, screenshots, request log, guard log), and the cleanup. When the executor also loads its own standing rules, the brief's first line says which instructions win.
+The executor sees nothing but its brief, so the brief is self-contained: the exact build, the items as triples with expected observables, the carrier, every safety rule of the overlay and of this skill's Guardrails written out, the budgets, the output paths (report, screenshots, request log, guard log), and the cleanup. For a [5-second blind scan](walkthrough.md) or blind review, omit expected UI feature or screen names, scope summaries, known-defect lists, and waiver dichotomies—pass only the target build/SHA, artifact paths, raw primary authorities, safety guardrails, budgets, and output paths in a context isolated from code review. When the executor also loads its own standing rules, the brief's first line says which instructions win.
 
 State each rule with its intent and scope, so the executor can tell a legitimate method from the risk the rule guards. A rule written too broadly blocks real work: one brief forbade a mocking call that the project's own registered journey makes; another, asking to mask an identifier "in every file you write", was read as forbidding a byte-for-byte project copy. When a run stops on such a rule, rewrite the rule with its scope, rerun, and report the stop as a QA brief error, never a product failure.
 

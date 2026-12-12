@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.107.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.108.0...HEAD)
+
+## [0.108.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.107.1...byworkflow-0.108.0) (2026-12-12)
+
+**Spoiler-free dispatches and sharper UI checks** — Blind reviews, cross-family reviews, and Stage 1 explorations now carry only the exact artifacts and primary authorities their class allows, preventing pre-filled defect tables, waiver framing, or IA checklists from skewing results.
+
+### Improvements
+
+- **Dispatch isolation** Separated packet boundaries in `production.md`, `evidence.md`, `runtimes.md`, `direction.md`, `delegating.md`, `walkthrough.md`, `manager/SKILL.md`, and `verifier.md` so blind scans run in a separate context from code review with only artifact paths, commit SHA, and raw authorities, while Stage 1 dispatches omit sender-authored IA outlines, control inventories, checklists, and templates
+- **UI clutter blocking criteria** Folded fabricated decorative micro-copy, pseudo-technical parameter tags, and stacked redundant subtitles into the existing `clutter/noise` `BELOW BAR` definition in `experience-design` and `qa/references/walkthrough.md` without adding extra process gates or style blacklists
+- **Interactive Stage 1 previews** Clarified `experience-design`, `review-presentation.md`, `production.md`, and `worker.md` so open directions involving multi-screen state transitions or micro-interaction damping/feel prefer a single-file, zero-dependency HTML interactive preview verified in a headless browser, skipping full-repo rebuilds
 
 ## [0.107.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.107.0...byworkflow-0.107.1) (2026-12-11)
 
