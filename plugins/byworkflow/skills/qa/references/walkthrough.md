@@ -1,16 +1,16 @@
 # Visual and first-time-user walkthrough
 
-A fresh independent observer—with **zero producer reasoning and without reading source code or the producer's brief first**—inspects every new or substantially redesigned human-facing feature, UI, dashboard, or flow on the real rendered build and returns grounded findings.
+A fresh independent observer—running in a **separate context isolated from code review** and receiving **only** the rendered target or artifact paths, exact commit SHA, and raw primary authorities (Vision, product intent)—inspects every new or substantially redesigned human-facing feature, UI, dashboard, or flow on the real rendered build and returns grounded findings (packet boundary in [Verifier dispatch](../../task-owner/references/evidence.md#verifier-dispatch); never pass source code, Locked Scope summaries, expected UI feature/screen names, known-defect lists, waiver dichotomies, or producer reasoning).
 
 ## 1. Five-second blind scan (first pass, visual-only)
 
 Open **full-page** renders across target viewports and themes with realistic live data before reading any implementation details or author notes:
 
 1. **Five-second verdict:** within five seconds of looking at the screen, can a cold person state what this surface is for, grasp its primary signal or focal point, and see what is interactive or actionable next?
-2. **Clarity and complexity audit:** check whether avoidable choices or host-duplicated controls are absorbed into smart defaults and whether the screen communicates cleanly without forcing prose walls, raw backend-field dumps, overcrowded competing elements, or disclaimer walls.
+2. **Clarity and complexity audit:** check whether avoidable choices or host-duplicated controls are absorbed into smart defaults and whether the screen communicates cleanly without clutter/noise (prose walls, raw backend-field dumps, overcrowded competing elements, fabricated decorative micro-copy, pseudo-technical parameter tags, stacked redundant subtitles, or disclaimer walls).
 3. **Craft and Vision fit:** check whether the overall screen (below the fold included, never hero-only) holds up as a leading finished product matched to the product's Vision and moment—without judging by rigid style formulas.
 
-Any screen that fails clarity (overcrowded noise, prose walls, raw field dumps, redundant controls) or clearly falls short of finished-product craft matched to its Vision scores **`BELOW BAR`** (blocking—never downgraded to minor polish).
+Any screen that fails this clarity and complexity audit—or clearly falls short of finished-product craft matched to its Vision—scores **`BELOW BAR`** (blocking—never downgraded to minor polish).
 
 ## 2. Live journey and hard states
 
