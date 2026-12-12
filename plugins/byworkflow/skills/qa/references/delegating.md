@@ -25,4 +25,4 @@ Every other item stays NOT RUN under [Verdicts](../SKILL.md#verdicts). A run tha
 
 ## Depth
 
-Delegated walks are fast and shallow: one to three minutes per persona, rules such as a persona's patience limit skipped, driver failures reported as user blocks. The first time a new executor runs a kind of check, compare it once with the owner's own run of the same build and items, and report the comparison.
+Match depth to the QA plan in [SKILL.md](../SKILL.md#steps): cover every planned item and hard state at the requested depth rather than capping by clock time, and report driver failures explicitly as harness blocks rather than product failures. The first time a new executor runs a kind of check, compare it once with the owner's own run of the same build and items, and report the comparison.

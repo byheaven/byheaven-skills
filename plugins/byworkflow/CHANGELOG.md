@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.110.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.111.0...HEAD)
+
+## [0.111.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.110.0...byworkflow-0.111.0) (2026-12-12)
+
+**Defaults, not ceilings, in execution** — Outside hard boundaries (user authority, write scope, safety/privacy, and project red lines), `task-owner` and `worker` now treat loaded methods and prompt details as defaults rather than ceilings, exercising full model capability and flagging any rule that actively degrades the outcome. Settled non-mechanical execution dispatches carry that brief reminder while keeping 4-slot open exploration packets, read-only/blind verification, and pure mechanical tasks untouched.
+
+### Improvements
+
+- **Settled-dispatch capability reminder** Added the safe full-capability reminder to `task-owner/references/production.md` for settled non-mechanical execution slices and linked it from `task-owner/references/direction.md` and `manager/SKILL.md`, with explicit exclusions for 4-slot open exploration/redesign packets, read-only/blind verification, and pure mechanical tasks
+- **Role-level anti-straitjacket posture** Updated `task-owner/SKILL.md` and `agents/worker.md` so both owners and workers hold the defaults-not-ceilings posture natively without adding prose to 4-slot exploration packets
+- **QA delegated depth without clock caps** Replaced the dated `fast and shallow` / `one to three minutes per persona` rule in `qa/references/delegating.md` with plan-matched depth and explicit harness-block reporting for driver failures
+- **Single-source pruning and flexible slice order** Removed duplicated Stage 1 prose from `production.md` and `manager/references/project.md`, collapsed duplicated `reframe` steps in `direction.md` into a concise pointer, and softened the 5-class vertical-slice table from a fixed standard sequence into a risk-adaptable default guide
 
 ## [0.110.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.109.0...byworkflow-0.110.0) (2026-12-12)
 
