@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.108.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.109.0...HEAD)
+
+## [0.109.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.108.0...byworkflow-0.109.0) (2026-12-12)
+
+**Prose-free 4-slot raw packets and routing-driven Stage 1/2 design parallelism** — Open exploration and redesign dispatches drop freeform prose briefs and restated rules in favor of a fixed 4-slot raw packet, while Stage 1 visual alignment fans out across every family in the deployment's design routing and Stage 2 production builds default to a single track with zero duration caps.
+
+### Improvements
+
+- **4-slot raw packet for open exploration & redesigns** Replaced sender-written prose briefs and anti-anchoring boilerplate across `production.md`, `review-presentation.md`, `direction.md`, `experience-design`, `worker.md`, and `manager/references/project.md` with a fixed 4-slot raw packet (`VerbatimUserWords`, `HardBounds` for write/permission/env boundaries only, bare `Stage 1`/`Stage 2` label with zero restated rules, and `ReturnTo`), letting receivers read repo rules, Vision, brand, and surrounding product directly
+- **Routing-driven multi-family Stage 1 & single-track Stage 2** Retired hardcoded two-family defaults across `review-presentation.md`, `production.md`, `experience-design`, and `manager/references/project.md` so Stage 1 dispatches every family declared by the deployment's design routing and Stage 2 production code runs single-track by default unless parallel code builds are explicitly requested
+- **Zero duration caps** Removed the residual `in minutes` duration phrase from `review-presentation.md` so Stage 1 never trades quality for an arbitrary clock cap
 
 ## [0.108.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.107.1...byworkflow-0.108.0) (2026-12-12)
 
