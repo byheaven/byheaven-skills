@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.107.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.107.1...HEAD)
+
+## [0.107.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.107.0...byworkflow-0.107.1) (2026-12-11)
+
+**Outcome-based design dispatches** — Stage 1 ends when the visual direction is settled. Stage 2 slices deliver one independently verifiable outcome. Neither stage prescribes a duration.
 
 ## [0.107.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.106.1...byworkflow-0.107.0) (2026-12-11)
 
