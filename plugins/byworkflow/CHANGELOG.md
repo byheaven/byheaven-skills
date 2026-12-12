@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.109.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.110.0...HEAD)
+
+## [0.110.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.109.0...byworkflow-0.110.0) (2026-12-12)
+
+**Craft-preserving Stage 1 mediums and Vision-first consumer framing** — Removed the prescription toward throwaway single-file HTML previews so Stage 1 candidates pick whichever lightweight real medium reaches leading finished-work craft, and sharpened `experience-design` to conceive brand and flagship consumer surfaces top-down from Vision rather than bottom-up feature tours.
+
+### Improvements
+
+- **Remove Stage 1 single-file HTML medium shackle** Replaced the `single-file, zero-dependency HTML interactive preview` prescription across `experience-design/SKILL.md`, `review-presentation.md`, `production.md`, `worker.md`, `manager/references/project.md`, and `manager/references/surplus-quota.md` with an outcome-based craft bar: standalone un-boxed fullscreen visuals in whichever lightweight real medium best demonstrates leading finished-work craft without degrading into low-fi sketches or downgraded 2D canvas, while keeping full-repo integration and production hardening in Stage 2
+- **Top-down Vision framing for flagship consumer surfaces** Updated `experience-design/SKILL.md` to distinguish brand, onboarding, world-building, and flagship consumer experiences (conceived top-down from the product Vision's core thesis and brand soul with real capabilities woven in, never bottom-up Feature Tours from current code menus) from operational tools and dashboards
 
 ## [0.109.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.108.0...byworkflow-0.109.0) (2026-12-12)
 
