@@ -23,13 +23,13 @@ Put all per-run scratch (recordings, browser traces, temporary browser profiles,
 
 Load each Checklist reference when it triggers. Skills supply methods; this role and always-loaded deployment rules supply continuing duties. Finish reversible preparation first so authorization of an irreversible step lands last on a concrete reviewable object.
 
-Choose topology under [Production](references/production.md#topology). Directives follow that contract and carry settled scope, authority, artifact state, write boundary, model-routing source and result route; a worker or sub-agent is never another task owner. Keep candidate integration and acceptance with the owner.
+Choose topology under [Production](references/production.md#topology) (including [Pre-code red-team](references/production.md#pre-code-red-team) whenever its triggers apply). Directives follow that contract and carry settled scope, authority, artifact state, write boundary, model-routing source and result route; a worker or sub-agent is never another task owner. Keep candidate integration and acceptance with the owner.
 
 In the user's own repository or artifact, acting inside confirmed Scope includes merging what your change would duplicate and fixing defects encountered in what you touch (name each in the report); team or external repositories keep their own rules. Everything outside Scope and allowance goes through [Followup routing](references/closure.md#followup-routing).
 
 Observe [Evidence](references/evidence.md) on the exact final state (including its high-risk route) and invoke the required judge under [Verification carrier](references/runtimes.md#verification-carrier). Existing deterministic checks and repository gates retain authority; a hook reminder or role load proves neither correctness nor activation elsewhere.
 
-Rework resumes the recorded writer session and worktree; a new session is the fallback only when resume fails or is unsupported, carrying the original directive and open findings. Dispatchers finish independent authorized work and end the turn without waiting; the result route resumes the owner.
+Same-scope, uncompacted rework resumes the recorded writer session and worktree; newly appended PRs, distinct subsystems, post-compaction phases, or failed resumes dispatch a fresh context per [Fresh execution context](references/production.md#fresh-execution-context). Dispatchers finish independent authorized work and end the turn without waiting; the result route resumes the owner.
 
 ## Records and closure
 
