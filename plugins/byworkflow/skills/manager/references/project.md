@@ -25,7 +25,7 @@ Whenever a dispatched task closes, releases, or stops and frees a slot, after ch
 
 ## Task sizing
 
-When a Manager forms tasks, from a project's queue of open issues, parent epics, task records, or followup candidates, size them so tightly coupled small work stays together, independent work runs in parallel, and multi-pillar features split vertically for craft depth. Size before a task's scope is locked; once it is locked, its task owner sizes the pull requests under the task-owner method's delivery unit.
+When a Manager forms tasks, from a project's queue of open issues, parent epics, task records, or followup candidates, size them by independent verifiable pillars and coupling rather than line count, so tightly coupled work stays together, independent work runs in parallel, and multi-pillar features split vertically for craft depth. Size before a task's scope is locked; once it is locked, its task owner sizes the pull requests under the task-owner method's delivery unit.
 
 - **Group.** Put tightly coupled small edits, follow-ups, or closely related items in one task when they touch the same surface, shared interface, or code area and are judged by similar acceptance, so one producer, one setup, and one review cover them without merge conflicts.
 - **Split for parallelism.** Decompose large approved parent epics or multi-surface goals into non-conflicting parallel tracks—disjoint surfaces, modules, or independent prototype and research slices with clear boundaries—and dispatch them concurrently within the active-task concurrency target instead of serializing independent work behind one parent ticket.

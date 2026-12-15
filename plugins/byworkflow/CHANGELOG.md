@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.112.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.113.0...HEAD)
+
+## [0.113.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.112.0...byworkflow-0.113.0) (2026-12-15)
+
+**Pillar-based task sizing and coupled state matrix** — Retired the static `3,000+` line-count heuristic in favor of sizing by independent verifiable pillars and state coupling, and added a single-source compact `state matrix` for coupled changes that surfaces missing combinations during planning, carries edge branches through Stage 2 dispatches, and feeds directly into real-runtime QA without adding approval gates or bureaucracy for isolated edits.
+
+### Improvements
+
+- **Pillar & coupling sizing (`production.md`, `manager/references/project.md`)** Retired the `3,000+` line-count heuristic and `small`-only grouping bias so self-contained single-surface changes stay cohesive at any size while multi-pillar or cross-layer work splits vertically by independently verifiable outcomes
+- **Single-source coupled state matrix (`production.md#state-matrix`, `direction.md`, `qa/SKILL.md`)** Defined one authoritative `#state-matrix` contract for changes crossing coupled entries, actors, themes/layouts, user/legacy states, or async/failure boundaries (skipping isolated single-surface edits, zero extra approval gates), wired via thin pointers from Acceptance (`direction.md`), Stage 2 production slices (`production.md`), and real-runtime hard-state QA (`qa/SKILL.md`)
+- **Structural link contract guard (`scripts/test_byworkflow_contracts.py`)** Extended relative markdown anchor validation to cover same-file `#fragment` links and added structural assertions verifying `3,000+` removal plus live `#state-matrix` links across `direction.md`, `production.md`, and `qa/SKILL.md`
 
 ## [0.112.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.111.0...byworkflow-0.112.0) (2026-12-12)
 
