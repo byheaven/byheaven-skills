@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.114.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.115.0...HEAD)
+
+## [0.115.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.114.0...byworkflow-0.115.0) (2026-12-15)
+
+**Event-driven high-signal friction routing and do-not-auto-merge draft guard** — Wired immediate high-signal delivery friction flagging into closure and Manager receipt handling with net-negative prompt length across both edited files and zero new human approval gates: closing tasks flag review storms (`critical >= 1` or `high >= 5`), post-delivery escapes, or multi-PR rework cascades on their terminal receipt so the owning Manager routes one deduplicated trigger into the deployment's autonomous improvement protocol (never recursing on self-improvement tasks), and Managers never auto-merge draft PRs marked `DO NOT AUTO-MERGE`.
+
+### Improvements
+
+- **Immediate high-signal friction flag (`task-owner/references/closure.md`)** Extended `Terminal micro-retro` to flag cross-family review storms (`critical >= 1` or `high >= 5`), post-delivery escapes, or multi-PR rework cascades on the terminal receipt for the owning Manager's autonomous improvement route (skipping self-improvement tasks) while tightening redundant wording for net-negative byte length
+- **Autonomous improvement routing & draft guard (`manager/SKILL.md`)** Routed flagged non-self-improvement receipts into the deployment's autonomous improvement protocol on receipt verification instead of passively closing, added an explicit ban on auto-merging draft PRs carrying `DO NOT AUTO-MERGE`, and removed duplicate freed-slot wording for net-negative byte length
+- **Contract guard (`scripts/test_byworkflow_contracts.py`)** Verified closure heading invariants, high-signal friction handoff seam across `closure.md` and `manager/SKILL.md`, and the `DO NOT AUTO-MERGE` draft guard
 
 ## [0.114.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.113.0...byworkflow-0.114.0) (2026-12-15)
 
