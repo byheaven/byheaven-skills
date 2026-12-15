@@ -120,6 +120,25 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"{src.relative_to(ROOT)} must link to {expected_target.relative_to(ROOT)}#{expected_anchor}",
             )
 
+    def test_high_signal_friction_and_draft_guard_contract(self) -> None:
+        closure = (BYWORKFLOW / "skills/task-owner/references/closure.md").read_text(encoding="utf-8")
+        manager = (BYWORKFLOW / "skills/manager/SKILL.md").read_text(encoding="utf-8")
+        self.assertTrue(closure.startswith("# Followup closure\n"))
+        self.assertEqual(closure.count("\n## Architecture impact\n"), 1)
+        self.assertEqual(closure.count("\n## Followup routing\n"), 1)
+
+        retro = closure.split("**Terminal micro-retro.**", 1)[1]
+        self.assertIn("high-signal friction", retro.lower())
+        self.assertIn("critical >= 1", retro)
+        self.assertIn("high >= 5", retro)
+        self.assertIn("self-improvement", retro.lower())
+
+        after_delivery = manager.split("\n## After delivery\n", 1)[1]
+        self.assertIn("high-signal friction", after_delivery.lower())
+        self.assertIn("non-self-improvement", after_delivery.lower())
+        self.assertIn("autonomous improvement", after_delivery.lower())
+        self.assertIn("DO NOT AUTO-MERGE", after_delivery)
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
