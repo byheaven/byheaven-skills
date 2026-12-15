@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.113.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.114.0...HEAD)
+
+## [0.114.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.113.0...byworkflow-0.114.0) (2026-12-15)
+
+**Fresh execution context, pre-code red-team, targeted Red-First, and decoupled UI slices** — Hardened delivery quality with net-negative prompt length (-7.3 KB across the four edited files) and zero new human approval gates: added fresh execution context boundaries across PR/subsystem/compaction milestones, an upfront cross-model pre-code red-team for new subsystems or costly-to-reverse schemas, dedicated UI/experience slices decoupled from backend rounds, targeted Red-First tests for trust boundaries and cross-layer state journeys, and cross-family journey review for personal plugins or scripts touching credentials, login, billing guardrails, irreversible deletion, or cross-host execution.
+
+### Improvements
+
+- **Fresh context, pre-code red-team, and decoupled UI slices (`production.md`, `experience-design/SKILL.md`)** Kept user dialogue continuous in one `task-owner` while dispatching newly appended PRs, distinct subsystems, or post-compaction phases to a fresh execution context; added a brief read-only cross-model pre-code red-team for new subsystems, cross-host/multi-tool architectures, or costly-to-reverse schemas; and separated human-facing UI, settings, and dashboard work into dedicated UI/experience slices closing with a real-render 5-second independent blind scan
+- **Close personal-plugin risk exemption and require journey tracing (`evidence.md`)** Classified tools, plugins, and scripts touching credentials, login/auth flows, billing/quota guardrails, irreversible deletion, or cross-host execution as high-risk even in personal or single-user repositories, and required cross-family reviews to trace full end-to-end user journeys and cross-layer seams rather than static diff scans alone
+- **Targeted Red-First for trust boundaries and state journeys (`code-production/SKILL.md`)** Required failing behavioral tests or real probes before implementing trust boundaries and cross-layer state journeys while keeping UI visuals, motion, and ordinary localized edits free from mechanical TDD and banning self-confirming mocks
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Added regression assertions covering fresh-context boundaries, pre-code red-team, decoupled UI slices, targeted Red-First, and personal-plugin high-risk journey review
 
 ## [0.113.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.112.0...byworkflow-0.113.0) (2026-12-15)
 

@@ -85,6 +85,26 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"{src.relative_to(ROOT)} must link to {expected_target.relative_to(ROOT)}#{expected_anchor}",
             )
 
+    def test_quality_guards_and_fresh_context_contracts(self) -> None:
+        production = (BYWORKFLOW / "skills/task-owner/references/production.md").read_text(encoding="utf-8")
+        evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8")
+        code_prod = (BYWORKFLOW / "skills/code-production/SKILL.md").read_text(encoding="utf-8")
+        exp_design = (BYWORKFLOW / "skills/experience-design/SKILL.md").read_text(encoding="utf-8")
+
+        self.assertIn("Fresh execution context", production)
+        self.assertIn("Pre-code red-team", production)
+        self.assertIn("dedicated UI/experience slice", production)
+
+        self.assertIn("even in a personal or single-user repo", evidence)
+        self.assertIn("complete end-to-end user journeys and cross-layer seams", evidence)
+
+        self.assertIn("Red-First (Acceptance-First)", code_prod)
+        self.assertIn("trust boundary", code_prod)
+        self.assertIn("cross-layer state journey", code_prod)
+
+        self.assertIn("dedicated UI/experience slice", exp_design)
+        self.assertIn("5-second blind scan", exp_design)
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
