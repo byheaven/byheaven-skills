@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BYWORKFLOW = ROOT / "plugins" / "byworkflow"
-MD_LINK = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#([^)]+))?\)")
+MD_LINK = re.compile(r"\[[^\]]+\]\(([^)#]*)(?:#([^)]+))?\)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.M)
 
 
@@ -60,6 +60,31 @@ class ByworkflowContractsTest(unittest.TestCase):
         project = (BYWORKFLOW / "skills/manager/references/project.md").read_text(encoding="utf-8")
         self.assertIn("skips upfront user Grill", project)
 
+    def test_pillar_sizing_and_state_matrix_contract(self) -> None:
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        production = production_path.read_text(encoding="utf-8")
+        self.assertNotIn("3,000+", production)
+        anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(production)}
+        self.assertIn("state-matrix", anchors, "production.md must define the #state-matrix anchor")
+
+        expected_links = (
+            (BYWORKFLOW / "skills/task-owner/references/direction.md", production_path.resolve(), "state-matrix"),
+            (production_path, production_path.resolve(), "state-matrix"),
+            (BYWORKFLOW / "skills/qa/SKILL.md", production_path.resolve(), "state-matrix"),
+        )
+        for src, expected_target, expected_anchor in expected_links:
+            body = src.read_text(encoding="utf-8")
+            resolved_links = {
+                ((src.parent / raw_target).resolve() if raw_target else src.resolve(), anchor)
+                for raw_target, anchor in MD_LINK.findall(body)
+                if not raw_target.startswith(("http://", "https://", "mailto:"))
+            }
+            self.assertIn(
+                (expected_target, expected_anchor),
+                resolved_links,
+                f"{src.relative_to(ROOT)} must link to {expected_target.relative_to(ROOT)}#{expected_anchor}",
+            )
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
@@ -77,7 +102,9 @@ class ByworkflowContractsTest(unittest.TestCase):
                 raw_target, anchor = match.group(1), match.group(2)
                 if raw_target.startswith(("http://", "https://", "mailto:")):
                     continue
-                resolved = (md.parent / raw_target).resolve()
+                if not raw_target and not anchor:
+                    continue
+                resolved = (md.parent / raw_target).resolve() if raw_target else md.resolve()
                 self.assertTrue(
                     resolved.exists(),
                     f"Broken link in {md.relative_to(ROOT)}: {raw_target}",
