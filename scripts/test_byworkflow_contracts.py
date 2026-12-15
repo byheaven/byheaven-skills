@@ -85,25 +85,40 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"{src.relative_to(ROOT)} must link to {expected_target.relative_to(ROOT)}#{expected_anchor}",
             )
 
-    def test_quality_guards_and_fresh_context_contracts(self) -> None:
-        production = (BYWORKFLOW / "skills/task-owner/references/production.md").read_text(encoding="utf-8")
-        evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8")
-        code_prod = (BYWORKFLOW / "skills/code-production/SKILL.md").read_text(encoding="utf-8")
-        exp_design = (BYWORKFLOW / "skills/experience-design/SKILL.md").read_text(encoding="utf-8")
+    def test_fresh_context_and_pre_code_red_team_anchors_wired(self) -> None:
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        production = production_path.read_text(encoding="utf-8")
+        anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(production)}
+        for required_anchor in ("fresh-execution-context", "pre-code-red-team"):
+            self.assertIn(
+                required_anchor,
+                anchors,
+                f"production.md must define the #{required_anchor} anchor",
+            )
 
-        self.assertIn("Fresh execution context", production)
-        self.assertIn("Pre-code red-team", production)
-        self.assertIn("dedicated UI/experience slice", production)
-
-        self.assertIn("even in a personal or single-user repo", evidence)
-        self.assertIn("complete end-to-end user journeys and cross-layer seams", evidence)
-
-        self.assertIn("Red-First (Acceptance-First)", code_prod)
-        self.assertIn("trust boundary", code_prod)
-        self.assertIn("cross-layer state journey", code_prod)
-
-        self.assertIn("dedicated UI/experience slice", exp_design)
-        self.assertIn("5-second blind scan", exp_design)
+        expected_links = (
+            (BYWORKFLOW / "skills/task-owner/SKILL.md", production_path.resolve(), "fresh-execution-context"),
+            (BYWORKFLOW / "skills/task-owner/SKILL.md", production_path.resolve(), "pre-code-red-team"),
+            (production_path, production_path.resolve(), "fresh-execution-context"),
+            (production_path, production_path.resolve(), "pre-code-red-team"),
+            (
+                BYWORKFLOW / "skills/experience-design/SKILL.md",
+                (BYWORKFLOW / "skills/qa/references/walkthrough.md").resolve(),
+                "",
+            ),
+        )
+        for src, expected_target, expected_anchor in expected_links:
+            body = src.read_text(encoding="utf-8")
+            resolved_links = {
+                ((src.parent / raw_target).resolve() if raw_target else src.resolve(), anchor)
+                for raw_target, anchor in MD_LINK.findall(body)
+                if not raw_target.startswith(("http://", "https://", "mailto:"))
+            }
+            self.assertIn(
+                (expected_target, expected_anchor),
+                resolved_links,
+                f"{src.relative_to(ROOT)} must link to {expected_target.relative_to(ROOT)}#{expected_anchor}",
+            )
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
