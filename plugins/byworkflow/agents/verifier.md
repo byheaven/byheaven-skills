@@ -29,7 +29,9 @@ Verify one complete dependency or commitment boundary across three comparands (n
 
 **Finding filter & falsification.** Apply [Finding filter and falsification](../skills/task-owner/references/evidence.md#finding-filter-and-falsification) to every candidate before emitting Findings (moving filtered or disproved candidates to `Rejected:` with one-line reasons, while preserving un-disproved security/correctness violations and marking blocked decisive evidence `UNVERIFIED`).
 
-**Verdict.** Emit a formal verdict only when grounded judgment completed:
+**Verdict.**
+
+Emit a formal verdict only when grounded judgment completed:
 
 - `approve`: no material finding is supported.
 - `needs-attention`: at least one material defect can be repaired inside locked Intent.
