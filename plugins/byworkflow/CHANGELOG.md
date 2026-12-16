@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.115.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.116.0...HEAD)
+
+## [0.116.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.115.0...byworkflow-0.116.0) (2026-12-16)
+
+**Cross-file rule deduplication, verifier compression, codebase-first pruning, and independent falsification filter** — Consolidated repeated formulations across 12 `byworkflow` skill and agent files into single-authority sections plus short pointers (-28.5 KB / -10.4% across non-changelog markdown bodies) with zero new human approval gates, compressed `verifier.md` (-38%) into a concise judgment contract preserving its no-verdict/calibration/safety-fact invariants, pruned generic textbook edge-case lists from `qa/SKILL.md`, hosted the shared `Finding filter and falsification` contract inside `evidence.md` (resolvable across skills-only installs), and added the codebase-first pruning check to `writing-for-agents/SKILL.md`.
+
+### Improvements
+
+- **Cross-file single-authority deduplication (`task-owner`, `worker`, `experience-design`, `code-production`, `manager`, `direction.md`, `production.md`, `review-presentation.md`, `evidence.md`)** Consolidated repeated formulations of methods-as-defaults, rewriting substandard foundations, Stage 1 craft-preserving mediums and 4-slot packets, 5-second visual blind scans, code/comment standards, and chat-telemetry hygiene into single authorities with short relative pointers
+- **Verifier compression & shared independent falsification filter (`agents/verifier.md`, `skills/qa/SKILL.md`, `evidence.md`)** Compressed `verifier.md` (-38%) while preserving no-verdict blocking semantics, supersession two-sided citations, test-calibration/mutant/reading-route criteria, and safety-fact local-patch checks; pruned generic textbook edge-case enumerations from `qa/SKILL.md` Step 3 while keeping coupled state-matrix, request-guard proof, redaction, and control invariants; defined single-authority `evidence.md#finding-filter-and-falsification` inside `skills/` so broad scans and multi-finding passes run independent falsification without silently dropping un-disproved security/correctness issues or blocked probes
+- **Codebase-first pruning (`skills/writing-for-agents/SKILL.md`)** Added a first-check principle under `Pruning` requiring codebase inspection before adding prose rules—preferring source cleanup or a deterministic CI/lint guard when living bad precedent or a reliably checkable gap exists—while tightening body exposition (-42%)
+- **Structural contract checks (`scripts/test_byworkflow_contracts.py`)** Enforced single-authority `#topology` pointers (removing duplicate-prose assertions from `worker.md`), `#pruning` and `#finding-filter-and-falsification` wiring, skills-only install link hygiene, and preserved `verifier.md` anchors
 
 ## [0.115.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.114.0...byworkflow-0.115.0) (2026-12-15)
 

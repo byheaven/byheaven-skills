@@ -49,13 +49,28 @@ class ByworkflowContractsTest(unittest.TestCase):
             self.assertIn("Goal: locked", text, f"{rel} missing locked-Goal dispatch tag")
 
     def test_stage1_blind_vs_post_grill_and_autonomous_prework_preserved(self) -> None:
-        production = (BYWORKFLOW / "skills/task-owner/references/production.md").read_text(encoding="utf-8")
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        production = production_path.read_text(encoding="utf-8")
         self.assertIn("4 raw slots", production)
         self.assertIn("1-page Grill direction summary", production)
 
-        worker = (BYWORKFLOW / "agents/worker.md").read_text(encoding="utf-8")
-        self.assertIn("4 raw slots", worker)
-        self.assertIn("1-page Grill direction summary", worker)
+        for consumer in (
+            BYWORKFLOW / "agents/worker.md",
+            BYWORKFLOW / "skills/task-owner/references/direction.md",
+            BYWORKFLOW / "skills/experience-design/SKILL.md",
+            BYWORKFLOW / "skills/task-owner/references/review-presentation.md",
+        ):
+            body = consumer.read_text(encoding="utf-8")
+            resolved_links = {
+                ((consumer.parent / raw_target).resolve() if raw_target else consumer.resolve(), anchor)
+                for raw_target, anchor in MD_LINK.findall(body)
+                if not raw_target.startswith(("http://", "https://", "mailto:"))
+            }
+            self.assertIn(
+                (production_path.resolve(), "topology"),
+                resolved_links,
+                f"{consumer.relative_to(ROOT)} must link to single-authority production.md#topology",
+            )
 
         project = (BYWORKFLOW / "skills/manager/references/project.md").read_text(encoding="utf-8")
         self.assertIn("skips upfront user Grill", project)
@@ -138,6 +153,54 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("non-self-improvement", after_delivery.lower())
         self.assertIn("autonomous improvement", after_delivery.lower())
         self.assertIn("DO NOT AUTO-MERGE", after_delivery)
+
+    def test_codebase_first_pruning_and_falsification_contracts(self) -> None:
+        wfa_path = BYWORKFLOW / "skills/writing-for-agents/SKILL.md"
+        wfa = wfa_path.read_text(encoding="utf-8")
+        wfa_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(wfa)}
+        self.assertIn("pruning", wfa_anchors)
+        self.assertIn("references/prompt-audit.md", wfa)
+
+        evidence_path = BYWORKFLOW / "skills/task-owner/references/evidence.md"
+        evidence = evidence_path.read_text(encoding="utf-8")
+        evidence_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(evidence)}
+        self.assertIn(
+            "finding-filter-and-falsification",
+            evidence_anchors,
+            "evidence.md must host single-authority #finding-filter-and-falsification inside skills/",
+        )
+
+        # Ensure skills-installed consumers (including skills-only hosts) resolve the shared
+        # falsification authority inside plugins/byworkflow/skills/ without escaping to agents/.
+        skills_root = (BYWORKFLOW / "skills").resolve()
+        for consumer in (
+            evidence_path,
+            BYWORKFLOW / "skills/qa/SKILL.md",
+            BYWORKFLOW / "agents/verifier.md",
+        ):
+            body = consumer.read_text(encoding="utf-8")
+            resolved_links = {
+                ((consumer.parent / raw_target).resolve() if raw_target else consumer.resolve(), anchor)
+                for raw_target, anchor in MD_LINK.findall(body)
+                if not raw_target.startswith(("http://", "https://", "mailto:"))
+            }
+            self.assertIn(
+                (evidence_path.resolve(), "finding-filter-and-falsification"),
+                resolved_links,
+                f"{consumer.relative_to(ROOT)} must link to evidence.md#finding-filter-and-falsification",
+            )
+            if skills_root in consumer.resolve().parents:
+                for target, _anchor in resolved_links:
+                    if target == (BYWORKFLOW / "agents/verifier.md").resolve():
+                        self.fail(
+                            f"{consumer.relative_to(ROOT)} must not link outside skills/ to agents/verifier.md"
+                        )
+
+        verifier = (BYWORKFLOW / "agents/verifier.md").read_text(encoding="utf-8")
+        verifier_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(verifier)}
+        self.assertIn("checklist", verifier_anchors)
+        self.assertIn("soundness--reality", verifier_anchors)
+        self.assertIn("**Git history lens.**", verifier)
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
