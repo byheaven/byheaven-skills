@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.116.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.116.1...HEAD)
+
+## [0.116.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.116.0...byworkflow-0.116.1) (2026-12-16)
+
+**Restore standalone Verdict heading in `agents/verifier.md`** — Placed `**Verdict.**` back on its own line so machine parsers reading the canonical verdict enumeration match cleanly, and added a contract check in `scripts/test_byworkflow_contracts.py`.
+
+### Bug Fixes
+
+- **Standalone verdict block (`agents/verifier.md`, `scripts/test_byworkflow_contracts.py`)** Restored standalone `**Verdict.**` line before the formal verdict bullets (`approve`, `needs-attention`, `recommend-cancel`) and enforced it in `test_byworkflow_contracts.py`
 
 ## [0.116.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.115.0...byworkflow-0.116.0) (2026-12-16)
 

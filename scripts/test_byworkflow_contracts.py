@@ -201,6 +201,14 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("checklist", verifier_anchors)
         self.assertIn("soundness--reality", verifier_anchors)
         self.assertIn("**Git history lens.**", verifier)
+        verdict_block = re.search(
+            r"^\*\*Verdict\.\*\*\n(.*?)(?=^#{1,6} |\Z)", verifier, re.MULTILINE | re.DOTALL
+        )
+        self.assertIsNotNone(verdict_block, "verifier.md must keep standalone **Verdict.** block")
+        self.assertEqual(
+            {"approve", "needs-attention", "recommend-cancel"},
+            set(re.findall(r"^- `([a-z-]+)`: ", verdict_block.group(1), re.MULTILINE)),
+        )
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
