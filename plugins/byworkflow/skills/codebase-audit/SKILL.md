@@ -11,7 +11,7 @@ Stay distinct from sibling skills: single-change implementation and local struct
 
 ## Leverage bar
 
-Technical debt is worth fixing when it actively taxes current or imminent work—measured by **churn × load** (high change frequency colliding with oversized modules, tangled boundaries, or duplicated state owners), **dead surface** (unused files, exports, dependencies, or retired paths), **broken invariants** (missing boundary validation, type-system escapes, or untested trust seams), or **guardrail blind spots** (workspaces or layers outside existing lint, typecheck, or ratchet checks).
+Technical debt is worth fixing when it actively taxes current or imminent work—measured by **churn × load** (high change frequency colliding with oversized modules, tangled boundaries, or duplicated state owners), **inner-quality entropy** hidden behind passing tests (duplicated complex logic re-implementing an existing owner, scattered conditionals missing a narrow waist, or undocumented regrettable tradeoffs), **dead surface** (unused files, exports, dependencies, or retired paths), **broken invariants** (missing boundary validation, type-system escapes, or untested trust seams), or **guardrail blind spots** (workspaces or layers outside existing lint, typecheck, or ratchet checks).
 
 **Boring code stays.** Stable, local, rarely touched code that works cleanly is explicitly excluded from cleanup; cosmetic sweeps and speculative abstractions create regression risk without compounding value. **A short or empty finding list is a valid outcome** when a repository is already well-guarded.
 
@@ -24,7 +24,7 @@ Technical debt is worth fixing when it actively taxes current or imminent work�
    - **Evolution hotspots:** recent git commit churn crossed with file or module size to locate oversized files on active paths.
    - **Dead and orphan surface:** existing static analyzers (unused files/exports/dependencies, dead scripts, unreachable tests, or superseded configs); run what the repository already ships or a zero-mutation read-only probe.
    - **Escape hatches and coverage gaps:** type-checker escapes, lint suppressions, disabled tests, and workspaces missing lint, typecheck, or boundary enforcement that sibling workspaces carry.
-   - **Boundary and coupling drift:** circular dependencies, cross-layer imports bypassing owning modules, duplicated schemas/helpers, and governance or CI sprawl.
+   - **Boundary and coupling drift:** circular dependencies, cross-layer imports bypassing owning modules, duplicated schemas/helpers or re-implemented complex logic, scattered conditionals lacking a narrow waist, regrettable local workarounds, and governance or CI sprawl.
    Record exact commands, scope, and observed counts. *Done when candidate targets are ranked from measured repository output.*
 
 3. **Inspect top candidates and filter ruthlessly.** Read the highest-leverage files and call paths directly, confirming raw probe hits against actual code, script definitions, and non-code consumers (runbooks, manifests, workflows) to drop false positives before reporting. Every candidate finding must clear this filter; drop anything that fails it:
@@ -43,7 +43,7 @@ Technical debt is worth fixing when it actively taxes current or imminent work�
 
 5. **Deliver a decision-ready audit report.** Write the report to the task record or scratch path (never committing scratch artifacts into a repository unless requested) containing:
    - **Baseline snapshot:** scope, commands run, existing guardrails, and headline metrics.
-   - **Ranked findings:** ordered by leverage (highest impact-to-risk first), each with `file:line`, observed evidence, concrete cost, blast radius, recommended root fix, and ratchet opportunity.
+   - **Ranked findings:** ordered by leverage (highest impact-to-risk first), each with `file:line`, observed evidence, concrete cost, blast radius, any regrettable tradeoff or missing narrow waist (with simpler alternative or why load-bearing), recommended root fix, and ratchet opportunity.
    - **Recommended wave plan:** Wave 0 (read-only guardrails and zero-behavior-change subtractions) before Wave 1+ (contract-pinned reshapes), explicitly separating work safe to execute now from work gated by team or governance approval.
    - **Intentional exclusions and unknowns:** boring code left alone, active teammate PRs avoided, and any layer not directly measured.
    *Done when a decision-maker can approve individual slices directly from the report without re-investigating.*

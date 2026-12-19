@@ -34,6 +34,10 @@ The deployment's QA overlay declares: runner, carriers, non-production environme
 6. **Close the ledger.** Delete intermediate frame dumps once final evidence is saved. Re-read baseline state to prove invariants (e.g., "nothing deducted") and record spent budgets. Restore environment (windows, builds, simulators, storage, processes, scratch), re-check signed-in sessions and report any lost one, and scan all evidence for secrets or unmasked identifiers before sharing (masking any hit and reporting it). Done when ledger, budgets, leftover data, and hygiene are recorded.
 7. **Report** per [report shape](references/report.md) via the result route, separating product defects, harness noise, and QA brief errors; return stale feature-map steps as corrected `action | command | observable` triples with evidence.
 
+## Codifying E2E journeys
+
+An implicit check that lives only in human memory does not exist for coding agents. Whenever QA exercises a critical user journey (high-impact flows and their failure paths) or catches an escaped or manual-only pre-release check, codify it into a deterministic one-command E2E test—or return it as a concrete codification candidate when QA is read-only. Keep automated journeys flake-free and hard to game: per-test seeded data, hermetic dependencies, user-facing semantic selectors, state-based waits (never fixed sleeps), multi-point outcome assertions, and a one-time fault-injection check proving the test fails when the feature breaks.
+
 ## Guardrails
 
 - Test identities and non-production environments only; any check needing production or a real person's account is BLOCKED.

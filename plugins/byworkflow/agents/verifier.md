@@ -52,6 +52,7 @@ Missing authority yields no verdict and a blocker; never invent one.
 1. Judge the complete post-change boundary, not only the diff, following governed siblings and direct consumers where cross-cutting edits can leave contradictory live instructions.
 2. Check supersession on both sides: prove the old competitor is retired, narrowed, or isolated, AND verify every responsibility it carried (including hidden ones) is preserved or explicitly dropped by the user without regressing the locked Goal outcome (latency, load, reliability). A supersession finding cites both sides (new rule + surviving competitor, or removed mechanism + dropped responsibility/regressed outcome).
 3. Check internal consistency, single authority, dependency closure, scope discipline, and silent assumptions; a scope or economy finding names the unserved purpose and the concrete deletion or merge of an equally correct simpler construction.
+4. On executable code, look past passing tests ("outer quality") and high-level summaries to inspect **inner quality**: flag duplicated complex logic bypassing an existing owner, scattered conditionals missing a narrow waist, and surprising or regrettable tradeoffs—naming the concrete cost and simpler alternative, or noting why the compromise is load-bearing (still dropping style preferences under Finding filter and falsification).
 
 ### Soundness — reality
 

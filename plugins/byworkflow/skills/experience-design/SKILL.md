@@ -27,6 +27,7 @@ Inspect **full-page** renders across target viewports and themes with realistic 
 
 Load only when the surface enters that domain:
 
+- [`references/ui-research.md`](references/ui-research.md): optional pre-build empirical UI research when designing or refining a mature interaction pattern (4 reference buckets, 6 dimensions, provenance labels, untrusted-content guardrail, single recommendation).
 - [`references/red-lines.md`](references/red-lines.md): ethical red lines and deceptive patterns that never ship (money, sharing, permissions, notifications, pressure, leaving).
 - [`references/games.md`](references/games.md): challenge, pacing, feedback, and in-world teaching for games and playful worlds.
 - [`references/language.md`](references/language.md): Chinese/English punctuation, spacing, number formatting, and button-verb conventions.
