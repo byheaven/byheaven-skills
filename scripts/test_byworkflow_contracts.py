@@ -210,6 +210,38 @@ class ByworkflowContractsTest(unittest.TestCase):
             set(re.findall(r"^- `([a-z-]+)`: ", verdict_block.group(1), re.MULTILINE)),
         )
 
+    def test_reader_upgrades_structural_links_and_sections(self) -> None:
+        exp_path = BYWORKFLOW / "skills/experience-design/SKILL.md"
+        ui_research_path = BYWORKFLOW / "skills/experience-design/references/ui-research.md"
+        self.assertTrue(ui_research_path.exists(), "experience-design/references/ui-research.md must exist")
+
+        exp_links = {
+            ((exp_path.parent / raw_target).resolve() if raw_target else exp_path.resolve(), anchor)
+            for raw_target, anchor in MD_LINK.findall(exp_path.read_text(encoding="utf-8"))
+            if not raw_target.startswith(("http://", "https://", "mailto:"))
+        }
+        self.assertIn(
+            (ui_research_path.resolve(), ""),
+            exp_links,
+            "experience-design/SKILL.md must link to references/ui-research.md",
+        )
+
+        qa_anchors = {
+            slugify_heading(m.group(1))
+            for m in HEADING.finditer((BYWORKFLOW / "skills/qa/SKILL.md").read_text(encoding="utf-8"))
+        }
+        self.assertIn("codifying-e2e-journeys", qa_anchors)
+
+        remediation_path = BYWORKFLOW / "skills/docs-audit/references/remediation.md"
+        wfa_path = (BYWORKFLOW / "skills/writing-for-agents/SKILL.md").resolve()
+        rem_links = {
+            ((remediation_path.parent / raw_target).resolve() if raw_target else remediation_path.resolve(), anchor)
+            for raw_target, anchor in MD_LINK.findall(remediation_path.read_text(encoding="utf-8"))
+            if not raw_target.startswith(("http://", "https://", "mailto:"))
+        }
+        self.assertIn((wfa_path, "pruning"), rem_links)
+        self.assertIn((wfa_path, "leading-words"), rem_links)
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

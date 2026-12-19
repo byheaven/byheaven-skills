@@ -40,7 +40,7 @@ Documentation debt is worth fixing when it **actively misleads current readers o
 
 3. **Inspect top candidates against ground truth and filter ruthlessly.** Read the highest-leverage files and their ground truth directly (live code, Git history, canonical owners, link targets) to discard false positives such as template placeholders, example paths, intentional historical quotes, or valid derived views. Every surviving finding must clear this filter:
    - Grounded in exact `file:line` (or path) and directly observed contradiction, break, or duplication.
-   - Names a concrete cost to current readers or agents—never cosmetic preference, bare file age, or invented taxonomy.
+   - Names a concrete cost to current readers or agents—never cosmetic preference, bare file age, raw length alone (where trimming would drop a factual condition, exception, ownership, or failure mode), or invented taxonomy.
    - Keeps verified facts, inferences, and unchecked areas explicitly distinct.
    - Maps to the simplest root fix and states blast radius (backlinks, manifests, CI contracts, derived dashboards, or sibling runtimes).
    *Done when every surviving finding is independently checkable and low-signal noise has been discarded.*

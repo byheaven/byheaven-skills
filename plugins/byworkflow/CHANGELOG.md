@@ -1,6 +1,18 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.116.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.117.0...HEAD)
+
+## [0.117.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.116.1...byworkflow-0.117.0) (2026-12-18)
+
+**Empirical UI Research and Quality Guards** — You can now run optional pre-build empirical UI research for mature interaction patterns, catch inner-quality decay and scope blow-ups earlier, pair property-based invariants with codified E2E journeys, and trim prose without dropping factual propositions.
+
+### Improvements
+
+- **Pre-build empirical UI research (`experience-design/SKILL.md`, `experience-design/references/ui-research.md`)** Added an on-demand research guide covering 4 reference buckets, 6 inspection dimensions (including what's missing), strict provenance labels, untrusted third-party content rules, and a single concrete recommendation
+- **Inner-quality checks and escalation flares (`codebase-audit/SKILL.md`, `agents/verifier.md`, `task-owner/SKILL.md`)** Surfaced duplicated complex logic, missing narrow waists, and regrettable tradeoffs beyond passing tests, and reinforced pausing to escalate requirement ambiguity, scope blow-ups, or forced architectural compromises
+- **Paired property invariants and E2E codification (`code-production/SKILL.md`, `qa/SKILL.md`)** Paired boundary/safety property checks with positive value, round-trip, idempotency, or reference-consistency checks to prevent degenerate passes, and added guidance to codify implicit manual pre-release checks into deterministic one-command E2E journeys
+- **Proposition-preserving prose, test comments, and diagnostics (`writing-for-agents/SKILL.md`, `docs-audit/SKILL.md`, `docs-audit/references/remediation.md`, `code-production/SKILL.md`)** Required preserving all factual propositions when trimming prose, checking abstract terms (`contract`, `boundary`, `shape`, `surface`, `seam`, `gate`, `vocabulary`) before use, limiting test comments to non-obvious design rationale, and writing three-part actionable diagnostics (failing subject/path, violated rule, non-obvious correction)
+- **Structural link and section checks (`scripts/test_byworkflow_contracts.py`)** Verified on-demand `ui-research.md` wiring, `qa` E2E codification heading, and `docs-audit` links into `writing-for-agents`
 
 ## [0.116.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.116.0...byworkflow-0.116.1) (2026-12-16)
 
