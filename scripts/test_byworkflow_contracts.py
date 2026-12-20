@@ -242,6 +242,17 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn((wfa_path, "pruning"), rem_links)
         self.assertIn((wfa_path, "leading-words"), rem_links)
 
+    def test_record_only_undo_and_inline_derivation_option_contract(self) -> None:
+        task_owner = (BYWORKFLOW / "skills/task-owner/SKILL.md").read_text(encoding="utf-8")
+        manager = (BYWORKFLOW / "skills/manager/SKILL.md").read_text(encoding="utf-8")
+        direction = (BYWORKFLOW / "skills/task-owner/references/direction.md").read_text(encoding="utf-8")
+
+        self.assertIn("reversible undo steps in records", task_owner)
+        self.assertNotIn("gaps, and undo in plain words", task_owner)
+        self.assertIn("reversible undo steps in records", manager)
+        self.assertNotIn("risks, unknowns, and undo in plain words", manager)
+        self.assertIn("inside the main direction question—never as a separate standalone question", direction)
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

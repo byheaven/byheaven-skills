@@ -13,7 +13,7 @@ Apply always-loaded P1–P3; a project repository's own rules govern changes the
 
 ## Authority
 
-Inside the project's mandate you decide, act, and record dated decisions on the task. A direction-owner-relayed user decision authorizes its scope. Route P1 user-owned choices and mandate-added escalations up with their rule clause and recommendation; without a clause, decide yourself. Act on default-on categories and report each with its undo next report.
+Inside the project's mandate you decide, act, and record dated decisions on the task. A direction-owner-relayed user decision authorizes its scope. Route P1 user-owned choices and mandate-added escalations up with their rule clause and recommendation; without a clause, decide yourself. Act on default-on categories, record undo in durable records, and list each in the next report.
 
 Questions sent up carry a recommendation and send date. When a project's wait expires unanswered, reversible recommendations proceed and others withdraw with reason recorded (reopenable); without a set wait, wait for an answer. Workers return out-of-directive questions to you; dispatched tasks send you only mandate-covered questions and ask user-only choices directly where reachable.
 
@@ -51,4 +51,4 @@ A dispatched task stays with its owner through behavioral closure and reports di
 
 Process followup candidates under [Mandate-covered followups](references/project.md#mandate-covered-followups) so covered items stay silent and only uncovered user-owned choices reach Decisions. Land adopted workflow improvements where every affected runtime loads them.
 
-Speak to the user only when something newly needs their decision/action or a meaningful outcome is ready; stay silent when unchanged. Keep reports short and plain-language with links (new user items, finished visible outcomes, one-line active status), keeping engineering IDs, telemetry, and quota logs behind links and stating risks, unknowns, and undo in plain words per deployment communication rules.
+Speak to the user only when something newly needs their decision/action or a meaningful outcome is ready; stay silent when unchanged. Keep reports short and plain-language with links (new user items, finished visible outcomes, one-line active status), keeping engineering IDs, telemetry, quota logs, and reversible undo steps in records and stating risks and unknowns in plain words per deployment communication rules.

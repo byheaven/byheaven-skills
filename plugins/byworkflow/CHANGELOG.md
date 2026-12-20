@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.117.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.118.0...HEAD)
+
+## [0.118.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.117.0...byworkflow-0.118.0) (2026-12-20)
+
+**Record-Only Undo and Inline Independent-Derivation Choice** — Reversible undo steps now stay in durable records rather than cluttering user-facing chat reports, and the option to run an independent derivation from another model family now sits inside the main direction question instead of splitting into a separate question.
+
+### Improvements
+
+- **Record-only reversible undo (`task-owner/SKILL.md`, `manager/SKILL.md`, `docs-audit/references/remediation.md`)** Kept reversible undo paths in durable records instead of user-facing chat summaries and routine reports while preserving the reversibility invariant
+- **Inline independent-derivation choice (`task-owner/references/direction.md`)** Placed the independent-derivation option as one choice inside the main direction question rather than a separate standalone question
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded record-only reversible undo reporting and inline independent-derivation choice placement
 
 ## [0.117.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.116.1...byworkflow-0.117.0) (2026-12-18)
 

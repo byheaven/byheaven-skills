@@ -4,7 +4,7 @@ Load before editing, moving, archiving, or deleting any file for an authorized s
 
 ## Authorization and reversibility
 
-- **Execute reversible cleanup directly once authorized.** In both personal knowledge bases and team Git repositories, apply reversible fixes directly under the target's own rules and report the exact undo path (Git revert / PR close, native move back, or sync-history restore). Reversible cleanup covers mechanical link and anchor repairs, archiving `archived`-staged notes or completed task records, syncing drifted current docs to verified live code or state, retiring confirmed dead task-period bundles in versioned repositories, updating indexes/manifests, and shrinking allowlists.
+- **Execute reversible cleanup directly once authorized.** In both personal knowledge bases and team Git repositories, apply reversible fixes directly under the target's own rules and record the exact undo path (Git revert / PR close, native move back, or sync-history restore) in durable records. Reversible cleanup covers mechanical link and anchor repairs, archiving `archived`-staged notes or completed task records, syncing drifted current docs to verified live code or state, retiring confirmed dead task-period bundles in versioned repositories, updating indexes/manifests, and shrinking allowlists.
 - **Pause for user confirmation only on irreversible or human-owned choices:**
   - Permanent deletion of unversioned personal notes, raw thoughts, or unique sources lacking reliable history recovery;
   - Changing durable human commitments (Vision mission/principles, strategy, external legal/policy wording) or resolving genuinely ambiguous competing content where live truth does not settle which version wins;
@@ -36,4 +36,4 @@ Follow the safety contract that matches the target surface:
 
 ## Handoff receipt
 
-Return: the slice cleaned, files edited/archived/retired, before-and-after probe counts and target check outputs, the exact undo path, any ratchet tightened, and items held for human confirmation or intentionally kept quiet.
+Return: the slice cleaned, files edited/archived/retired, before-and-after probe counts and target check outputs, links to recorded undo paths, any ratchet tightened, and items held for human confirmation or intentionally kept quiet.
