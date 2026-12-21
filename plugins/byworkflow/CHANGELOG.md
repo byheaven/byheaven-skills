@@ -1,6 +1,18 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.118.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.119.0...HEAD)
+
+## [0.119.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.118.0...byworkflow-0.119.0) (2026-12-21)
+
+**Tightened Post-Delivery Friction Triggers, Convergence-Driven QA, and Anti-Blanket-Cap Guard** — Autonomous improvement triggers now fire only on real post-delivery failures (escapes, human reverts, or confirmed cross-day rework) rather than pre-merge review storms, QA shifts from fixed round caps to convergence-based stop-loss (paired with immediate stop-loss when a single review round blows up), arbitrary prose length/line caps are relaxed across handoffs and research briefs, and unapproved static mechanical caps on rules or workflows are now blocked during governed-change reviews.
+
+### Improvements
+
+- **Post-delivery friction triggers (`task-owner/references/closure.md`, `manager/SKILL.md`)** Kept cleanly settled pre-merge review storms diagnostic-only and narrowed autonomous improvement triggers to post-delivery escapes, human reverts, and confirmed cross-day rework cascades
+- **Convergence-driven QA & Round-1 review blow-up stop-loss (`task-owner/references/evidence.md`, `qa/references/walkthrough.md`)** Replaced fixed QA round caps with convergence-based stop-loss and added immediate stop-loss (draft or user escalation) when a single cross-family review round exposes systemic architectural failure or scope blow-up
+- **Anti-blanket-cap guard (`writing-for-agents/SKILL.md`, `task-owner/references/governed-changes.md`, `agents/verifier.md`)** Required explicit user approval naming concrete risk and exit condition before adding new static mechanical caps (byte/word/line/paragraph/round limits, prose shrink-only gates, or blanket freezes), marking unapproved additions as blocking review findings while preserving real external platform, billing, and security limits
+- **Outcome-based handoff and research wording (`manager/SKILL.md`, `task-owner/references/production.md`, `task-owner/references/direction.md`, `experience-design/references/ui-research.md`, `roundtable/references/seat-routes.md`)** Relaxed fixed page, line, sentence, and row counts in Grill summaries, defaults ledgers, state matrices, roundtable links, and UI research outputs to outcome-based concision
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded tightened post-delivery friction triggers, anti-blanket-cap clauses across author and verifier rules, and convergence-driven QA wording
 
 ## [0.118.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.117.0...byworkflow-0.118.0) (2026-12-20)
 

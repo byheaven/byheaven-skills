@@ -22,4 +22,4 @@ After the blind scan, operate the real build end to end as a newcomer trying to 
 
 ## Findings
 
-Each finding names the exact screen/state, what breaks clarity, craft, or functionality, its severity (`critical`/`high` blocking vs `medium`/`low` optional polish), evidence path, and the simplest fix. Separate **product** defects from **harness noise**. Run the full blind scan and journey on Round 1; on Round 2, re-check only repaired paths and affected visuals within the bounded QA round cap in [Highest-standard bar](../../task-owner/references/evidence.md#highest-standard-bar).
+Each finding names the exact screen/state, what breaks clarity, craft, or functionality, its severity (`critical`/`high` blocking vs `medium`/`low` optional polish), evidence path, and the simplest fix. Separate **product** defects from **harness noise**. Run the full blind scan and journey on Round 1; on targeted follow-up passes, re-check repaired paths and affected visuals under the convergence-driven QA bar in [Highest-standard bar](../../task-owner/references/evidence.md#highest-standard-bar).
