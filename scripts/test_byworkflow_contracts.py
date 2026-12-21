@@ -52,7 +52,7 @@ class ByworkflowContractsTest(unittest.TestCase):
         production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
         production = production_path.read_text(encoding="utf-8")
         self.assertIn("4 raw slots", production)
-        self.assertIn("1-page Grill direction summary", production)
+        self.assertIn("concise Grill direction summary", production)
 
         for consumer in (
             BYWORKFLOW / "agents/worker.md",
@@ -143,16 +143,45 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertEqual(closure.count("\n## Followup routing\n"), 1)
 
         retro = closure.split("**Terminal micro-retro.**", 1)[1]
-        self.assertIn("high-signal friction", retro.lower())
-        self.assertIn("critical >= 1", retro)
-        self.assertIn("high >= 5", retro)
+        self.assertIn("high-signal post-delivery friction", retro.lower())
+        self.assertIn("post-delivery escape", retro.lower())
+        self.assertIn("human revert", retro.lower())
+        self.assertIn("confirmed cross-day rework", retro.lower())
+        self.assertIn("diagnostic-only", retro.lower())
+        self.assertNotIn("critical >= 1", retro)
+        self.assertNotIn("high >= 5", retro)
         self.assertIn("self-improvement", retro.lower())
 
         after_delivery = manager.split("\n## After delivery\n", 1)[1]
-        self.assertIn("high-signal friction", after_delivery.lower())
+        self.assertIn("high-signal post-delivery friction", after_delivery.lower())
+        self.assertIn("post-delivery escape", after_delivery.lower())
+        self.assertIn("human revert", after_delivery.lower())
+        self.assertIn("confirmed cross-day rework", after_delivery.lower())
+        self.assertNotIn("critical >= 1", after_delivery)
+        self.assertNotIn("high >= 5", after_delivery)
         self.assertIn("non-self-improvement", after_delivery.lower())
         self.assertIn("autonomous improvement", after_delivery.lower())
         self.assertIn("DO NOT AUTO-MERGE", after_delivery)
+
+    def test_anti_blanket_cap_and_convergence_qa_contract(self) -> None:
+        wfa = (BYWORKFLOW / "skills/writing-for-agents/SKILL.md").read_text(encoding="utf-8")
+        gov = (BYWORKFLOW / "skills/task-owner/references/governed-changes.md").read_text(encoding="utf-8")
+        verifier = (BYWORKFLOW / "agents/verifier.md").read_text(encoding="utf-8")
+        evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8")
+
+        for label, text in (("writing-for-agents", wfa), ("governed-changes", gov), ("verifier", verifier)):
+            self.assertIn("static mechanical cap", text.lower(), f"{label} must guard against unapproved static mechanical caps")
+            self.assertIn("shrink-only", text.lower(), f"{label} must cover prose shrink-only gates")
+            self.assertIn("explicit user approval", text.lower(), f"{label} must require explicit user approval for new caps")
+        self.assertIn("blocking finding", verifier.lower())
+
+        self.assertIn("convergence-driven", evidence.lower())
+        self.assertIn("stop-loss immediately", evidence.lower())
+        self.assertNotIn("hard cap: 3", evidence.lower())
+        self.assertNotIn("across two fixes", evidence.lower())
+        walkthrough = (BYWORKFLOW / "skills/qa/references/walkthrough.md").read_text(encoding="utf-8")
+        self.assertIn("convergence-driven", walkthrough.lower())
+        self.assertNotIn("round cap", walkthrough.lower())
 
     def test_codebase_first_pruning_and_falsification_contracts(self) -> None:
         wfa_path = BYWORKFLOW / "skills/writing-for-agents/SKILL.md"

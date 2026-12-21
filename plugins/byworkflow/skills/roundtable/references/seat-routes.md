@@ -29,8 +29,8 @@ Source mode: <packet-only | web search | X search>
 Read the paths in Original Sources and their direct references with read-only tools.
 Leave files, tasks, and agents untouched.
 This is a single-shot reply: state assumptions instead of asking questions.
-<web search Seat: Search the web, and list valuable links with one line each on why they matter.>
-<X search Seat: Search X, and list valuable X or public links found through X with one line each.>
+<web search Seat: Search the web, and list valuable links with a brief note on why each matters.>
+<X search Seat: Search X, and list valuable X or public links found through X with a brief note on each.>
 Report your source mode and source notes before your answer. Give your visible answer only.
 
 User Question: <verbatim>
@@ -41,7 +41,7 @@ Operational Constraints: <language, read-only, search surface, reporting>
 
 ## Required search Seats
 
-A Seat whose source mode requires search searches its surface on every run, reporting the surface used, valuable links with one line each, and any search limits. A Host answering natively for such a Seat uses its own search tool for that surface. A route that cannot search marks that Seat failed for the run; it never stands in as packet-only.
+A Seat whose source mode requires search searches its surface on every run, reporting the surface used, valuable links with a brief note on each, and any search limits. A Host answering natively for such a Seat uses its own search tool for that surface. A route that cannot search marks that Seat failed for the run; it never stands in as packet-only.
 
 ## Failure
 

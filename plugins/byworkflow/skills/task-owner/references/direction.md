@@ -38,9 +38,9 @@ Initial derivation and Grill are **one unified design-tree convergence loop**—
 
 When the user picks [Independent derivation](#independent-derivation) in a round, its divergences enter the next round as options.
 
-**Defaults ledger.** At round closure the direction owner lists each owner decision it closed by source, one line each with the source. Routine technical choices stay agent-owned under P1 and are not listed. The user may pull any line back into the frontier.
+**Defaults ledger.** At round closure the direction owner lists each owner decision it closed concisely with its source. Routine technical choices stay agent-owned under P1 and are not listed. The user may pull any line back into the frontier.
 
-**Completion.** Grill completes when the frontier is empty, the ledger is shown, and the user confirms shared understanding; a first round whose frontier is already empty completes at once by showing the ledger, the confirmation step being waived because nothing was asked. Choosing a process route or model (such as "use Model X for Stage 1") settles only the carrier, never an open product/goal frontier. Closure locks direction only; the handoff still needs the user's explicit action request unless one is already effective under [Delivery gate](#delivery-gate). When a multi-round Grill precedes Stage 1 visual exploration, attach the concise 1-page Grill direction summary per [Topology](production.md#topology).
+**Completion.** Grill completes when the frontier is empty, the ledger is shown, and the user confirms shared understanding; a first round whose frontier is already empty completes at once by showing the ledger, the confirmation step being waived because nothing was asked. Choosing a process route or model (such as "use Model X for Stage 1") settles only the carrier, never an open product/goal frontier. Closure locks direction only; the handoff still needs the user's explicit action request unless one is already effective under [Delivery gate](#delivery-gate). When a multi-round Grill precedes Stage 1 visual exploration, attach the concise Grill direction summary per [Topology](production.md#topology).
 
 ## Independent derivation
 

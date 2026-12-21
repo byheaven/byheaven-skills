@@ -20,7 +20,7 @@ Every QA pass and review closes with an explicit **Highest-standard verdict** un
 - `UNVERIFIED`: applicable dimension whose judging layer or prerequisite was blocked/unobserved, naming gap and next owner (never passes).
 - `N/A`: genuinely inapplicable, with a one-line reason.
 
-Never trade quality for speed: close substantive gaps in-pass. **Independent review** runs in **one round with no re-review** (the owner settles findings and diff-checks repairs in place). **QA** caps at **2 rounds**: Round 1 covers the full journey, the owner batches blocking fixes, and Round 2 re-checks repaired paths, affected dimensions, and minimal regression smoke. If a blocking defect persists after Round 2, escalate options to the user; only a real functional failure with a newly identified root cause permits one final targeted Round 3 (hard cap: 3).
+Never trade quality for speed: close substantive gaps in-pass. **Independent review** runs in **one round with no re-review**: the owner settles findings and diff-checks repairs in place; if Round 1 exposes systemic architectural failure or scope blow-up, stop-loss immediately (open a draft or escalate to the user) rather than stacking re-review rounds. **QA** is convergence-driven rather than fixed-round: Round 1 covers the full journey, the owner batches blocking fixes, and a targeted follow-up re-checks repaired paths and affected dimensions; continue only while fixes reduce root causes and converge cleanly, and stop to escalate options to the user when blocking defects fail to converge, require a direction or tradeoff decision, or exceed remaining risk or authority bounds.
 
 ## Owner acceptance
 
