@@ -282,6 +282,29 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertNotIn("risks, unknowns, and undo in plain words", manager)
         self.assertIn("inside the main direction question—never as a separate standalone question", direction)
 
+    def test_architecture_refactor_before_after_visual_contract(self) -> None:
+        review_path = BYWORKFLOW / "skills/task-owner/references/review-presentation.md"
+        audit_path = BYWORKFLOW / "skills/codebase-audit/SKILL.md"
+        review = review_path.read_text(encoding="utf-8")
+        audit = audit_path.read_text(encoding="utf-8")
+
+        self.assertIn("before-vs-after", review.lower())
+        self.assertIn("cross-module refactor", review.lower())
+        self.assertIn("not small fixes or routine edits", review.lower())
+        self.assertIn("raw `<svg>`", review.lower())
+
+        audit_links = {
+            ((audit_path.parent / raw_target).resolve() if raw_target else audit_path.resolve(), anchor)
+            for raw_target, anchor in MD_LINK.findall(audit)
+            if not raw_target.startswith(("http://", "https://", "mailto:"))
+        }
+        self.assertIn(
+            (review_path.resolve(), "presentation-contract"),
+            audit_links,
+            "codebase-audit/SKILL.md must link to review-presentation.md#presentation-contract",
+        )
+        self.assertIn("skip for small fixes or routine edits", audit.lower())
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

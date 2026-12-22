@@ -45,6 +45,7 @@ Technical debt is worth fixing when it actively taxes current or imminent workâ€
    - **Baseline snapshot:** scope, commands run, existing guardrails, and headline metrics.
    - **Ranked findings:** ordered by leverage (highest impact-to-risk first), each with `file:line`, observed evidence, concrete cost, blast radius, any regrettable tradeoff or missing narrow waist (with simpler alternative or why load-bearing), recommended root fix, and ratchet opportunity.
    - **Recommended wave plan:** Wave 0 (read-only guardrails and zero-behavior-change subtractions) before Wave 1+ (contract-pinned reshapes), explicitly separating work safe to execute now from work gated by team or governance approval.
+   - **Before-vs-after visual comparison (architecture cleanup & cross-module refactor proposals only):** include a low-text, large-visual before-vs-after diagram per [Presentation contract](../task-owner/references/review-presentation.md#presentation-contract) so the decision-maker grasps the structural change at a glance (skip for small fixes or routine edits).
    - **Intentional exclusions and unknowns:** boring code left alone, active teammate PRs avoided, and any layer not directly measured.
    *Done when a decision-maker can approve individual slices directly from the report without re-investigating.*
 
