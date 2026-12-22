@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.119.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.120.0...HEAD)
+
+## [0.120.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.119.0...byworkflow-0.120.0) (2026-12-22)
+
+**Before-vs-After Architecture Visuals** — Architecture cleanup and cross-module refactor proposals now include a low-text, large-visual before-vs-after comparison so you can evaluate structural changes at a glance without wading through prose walls or raw markup.
+
+### Improvements
+
+- **Architecture review presentation (`task-owner/references/review-presentation.md`)** Required a low-text, large-visual before-vs-after comparison (rendered SVG/PNG image preview or clean Markdown Mermaid matched to client rendering, never raw `<svg>` markup) strictly for architecture cleanup and cross-module refactor proposals while excluding small fixes and routine edits
+- **Audit report visuals (`codebase-audit/SKILL.md`)** Wired decision-ready audit reports to the before-vs-after visual comparison contract for architecture cleanup and cross-module refactor proposals
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded the scoped before-vs-after visual comparison rule and relative link from `codebase-audit/SKILL.md` to `review-presentation.md#presentation-contract`
 
 ## [0.119.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.118.0...byworkflow-0.119.0) (2026-12-21)
 
