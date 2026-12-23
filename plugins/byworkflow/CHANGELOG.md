@@ -1,6 +1,18 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.120.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.121.0...HEAD)
+
+## [0.121.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.120.0...byworkflow-0.121.0) (2026-12-23)
+
+**Risk-Graded Reviews, Parallel Verification, and Restrained Test Scope** — Narrowed cross-family reviews, pre-code red-teams, dedicated UI slices, and heavy isolated QA harnesses to genuine risk boundaries while keeping reversible edits fast, shifted optional `medium`/`low` review items to marginal cost-benefit judgment, removed per-finding post-review regression test sprawl, and focused Red-First and client tests on bugs, trust boundaries, and state machines.
+
+### Improvements
+
+- **Risk-graded reviews & marginal-value settlement (`task-owner/references/evidence.md`)** Narrowed personal plugin/script high-risk review triggers strictly to edits modifying credential, login/auth, billing/quota guardrail, irreversible-deletion, or cross-host execution control paths (exempting ordinary UI, display, cache, or local UX changes), shifted optional `medium`/`low` findings to marginal cost-benefit judgment, paired disjoint independent verification tracks in parallel, and stopped QA once blocking defects reach `MEETS BAR`
+- **Scoped pre-code red-teams, inline minor UI edits, and non-redundant checks (`task-owner/references/production.md`, `experience-design/SKILL.md`, `task-owner/references/repo-integration.md`)** Restricted pre-code red-teams to genuinely costly-to-reverse contracts and cross-host control architectures, kept localized minor UI edits inline, and avoided duplicating remote PR CI locally once targeted changed-predicate checks pass
+- **Restrained test boundaries (`code-production/SKILL.md`)** Narrowed Red-First to reproduced bug fixes, trust boundaries, and core cross-layer state journeys; verified UI visuals/layout/copy once at real runtime rather than writing redundant render/mock unit tests; omitted default boilerplate unit tests for straightforward features; and forbade 1-to-1 per-finding post-review regression test suites in favor of folding unguarded high-severity invariant gaps minimally into existing suites
+- **Risk-scaled QA carrier weight & convergence (`qa/SKILL.md`, `qa/references/walkthrough.md`)** Reserved heavy isolated daemon or multi-host test harnesses for changes that actually touch lifecycle, boot/IPC, or cross-host runtime behavior and stopped blind scans once blocking gaps reach `MEETS BAR`
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded risk-graded personal-plugin triggers, marginal-value `medium`/`low` settlement, narrowed Red-First/client test boundaries, and non-1-to-1 post-review regression discipline
 
 ## [0.120.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.119.0...byworkflow-0.120.0) (2026-12-22)
 

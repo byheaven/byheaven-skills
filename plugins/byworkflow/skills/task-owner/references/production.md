@@ -14,7 +14,7 @@ Keep user dialogue continuous in one owning `task-owner`, while dispatching each
 
 ### Pre-code red-team
 
-Before writing code for any **new subsystem**, **cross-host or multi-tool architecture**, or **costly-to-reverse schema, storage, or naming contract** (whether one module or many), run one brief read-only cross-model red-team checking concept separation, external CLI/runtime behavior assumptions against live docs/probes, the [state matrix](#state-matrix), and end-to-end user-journey Acceptance. Ordinary localized edits skip only when none of those triggers apply; adds no user approval gate.
+Before writing code for a genuinely **costly-to-reverse schema, persisted/wire storage, or naming contract**, or a **cross-host / multi-tool control architecture** (skip ordinary plugin features, UI simplifications, cache/performance work, and reversible localized changes), run one brief read-only cross-model red-team checking concept separation, external CLI/runtime behavior assumptions against live docs/probes, the [state matrix](#state-matrix), and end-to-end user-journey Acceptance; adds no user approval gate.
 
 **Directive.** Match each packet to its dispatch class—tagging task dispatches `Goal: open (Grill first)` or `Goal: locked` (process/model picks never lock an open Goal) after any runtime-required role opener:
 
@@ -32,7 +32,7 @@ Size by independent verifiable pillars and state coupling, never by line count: 
 
 1. **Upfront Grill (open goal, value, gameplay, or architecture):** user-initiated open tasks run [Grill](direction.md#grill) until the frontier empties before prototypes or code (blind visual compares and autonomous pre-work enter Stage 1 directly).
 2. **Stage 1 — Visual & spatial alignment (open visual/craft direction only):** align end-state craft per [Open-direction candidates](review-presentation.md#open-direction-candidates) before heavy integration.
-3. **Stage 2 — Production slices (settled work skips Grill and Stage 1):** run [Pre-code red-team](#pre-code-red-team) when triggered, then build in real production code through focused vertical slices (one independently verifiable outcome per round, verified on real runtime before advancing). Run human-facing UI, settings, and dashboards in a dedicated UI/experience slice per [`experience-design`](../../experience-design/SKILL.md). Report adjacent out-of-scope debt as follow-ups.
+3. **Stage 2 — Production slices (settled work skips Grill and Stage 1):** run [Pre-code red-team](#pre-code-red-team) when triggered, then build in real production code through focused vertical slices (one independently verifiable outcome per round, verified on real runtime before advancing). Run substantive human-facing UI, settings, and dashboards in a dedicated UI/experience slice per [`experience-design`](../../experience-design/SKILL.md) while keeping localized minor UI tweaks inline. Report adjacent out-of-scope debt as follow-ups.
 
 | Work class | Default vertical-slice order (adapt to retire highest risk first; verify on real runtime before advancing) |
 | --- | --- |
@@ -55,6 +55,6 @@ On any material result or authority/interface change, re-evaluate active and pen
 
 ## Integration
 
-Integrate slices into one candidate joined on distilled findings and raw-receipt refs. During production, run targeted checks mapped to changed predicates and concurrent deterministic closure (consumer audit, doc reachability, projection freshness, runtime smoke, test shards), broadening only when impact/uncertainty warrants it. [`qa`](../../qa/SKILL.md) selects executable carriers from any behavior-assertion registry; repair red carriers in-task. Capture an explicit candidate-state list only when drift makes state ambiguous.
+Integrate slices into one candidate joined on distilled findings and raw-receipt refs. During production, run targeted checks mapped to changed predicates and concurrent deterministic closure (consumer audit, doc reachability, projection freshness, runtime smoke, test shards), avoiding duplicate full-repo local CI runs immediately before imminent remote PR CI unless impact or uncertainty warrants it. [`qa`](../../qa/SKILL.md) selects executable carriers from any behavior-assertion registry; repair red carriers in-task. Capture an explicit candidate-state list only when drift makes state ambiguous.
 
 Evidence follows [evidence.md](evidence.md). For independent judgment, lock commitment identity and exact state, run one review round (parallel only by distinct capability, method, or model blind spot), and settle findings under [Verifier dispatch](evidence.md#verifier-dispatch). Rework follows [Fresh execution context](#fresh-execution-context) (never replay valid parts); a materially new commitment gets a fresh verifier-need check. Unknown stays open until settled, marked unjudgeable under [Predicate closure](evidence.md#predicate-closure), or returned to Direction.

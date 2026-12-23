@@ -305,6 +305,24 @@ class ByworkflowContractsTest(unittest.TestCase):
         )
         self.assertIn("skip for small fixes or routine edits", audit.lower())
 
+    def test_risk_graded_review_and_restrained_test_scope_contract(self) -> None:
+        evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8")
+        production = (BYWORKFLOW / "skills/task-owner/references/production.md").read_text(encoding="utf-8")
+        code_prod = (BYWORKFLOW / "skills/code-production/SKILL.md").read_text(encoding="utf-8")
+        qa = (BYWORKFLOW / "skills/qa/SKILL.md").read_text(encoding="utf-8")
+
+        self.assertIn("marginal cost-benefit", evidence.lower())
+        self.assertIn("ordinary ui, display, cache, or local ux edits", evidence.lower())
+        self.assertIn("1-to-1 per-finding regression", evidence.lower())
+        self.assertIn("in parallel rather than serially", evidence.lower())
+        self.assertIn("skip ordinary plugin features", production.lower())
+        self.assertIn("localized minor ui tweaks inline", production.lower())
+        self.assertIn("reproduced bug fixes", code_prod.lower())
+        self.assertNotIn("decided requirements", code_prod.lower())
+        self.assertIn("1-to-1 per-finding regression", code_prod.lower())
+        self.assertIn("pure client state machines", code_prod.lower())
+        self.assertIn("heavy isolated daemon", qa.lower())
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

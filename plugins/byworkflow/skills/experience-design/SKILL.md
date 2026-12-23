@@ -15,7 +15,7 @@ Every human-facing surface earns attention through clarity and finished craft ma
 
 ## Delivery route
 
-1. **Dedicated UI/experience slice.** Run human-facing surfaces—including operational settings, plugin UIs, and dashboards—in their own dedicated design/visual context rather than tacking them onto backend rounds.
+1. **Dedicated UI/experience slice.** Run substantive human-facing surfaces—including major operational settings, plugin UIs, and dashboards—in their own dedicated design/visual context rather than tacking them onto backend rounds; localized single-control or minor UI tweaks stay inline.
 2. **Settled direction — deliver directly.** Build localized improvements, extensions, or deterministic fixes straight in production code to finished craft without Grill or Stage 1 detours.
 3. **Open direction — Grill first, Stage 1 visual alignment, Stage 2 vertical slices.** User-initiated open tasks with unsettled goal, value, gameplay, or architecture premises run [Grill](../task-owner/references/direction.md#grill) before prototypes or code. Pure blind visual comparisons and autonomous pre-work enter Stage 1 directly per [Open-direction candidates](../task-owner/references/review-presentation.md#open-direction-candidates) and the [Stage 1 packet contract](../task-owner/references/production.md#topology). Once direction locks, build single-track in production code via [Multi-unit delivery](../task-owner/references/production.md#multi-unit-delivery) and update specs.
 
