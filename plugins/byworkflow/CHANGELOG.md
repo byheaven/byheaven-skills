@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.120.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.121.0...HEAD)
+
+## [0.121.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.120.0...byworkflow-0.121.0) (2026-12-23)
+
+**3-Tier Shift-Left Reviews, Parallel Verification, and Restrained Test Scope** — Adopted a 3-tier asymmetric shift-left split (simple reversible edits skip both red-team and post-code review; complex reversible stateful/cross-module features use a brief pre-code red-team + executable stateful tests instead of post-code cross-family review; true high-risk paths keep 1-round cross-family review), narrowed dedicated UI slices and heavy isolated QA harnesses, shifted optional `medium`/`low` review items to marginal cost-benefit judgment, removed per-finding post-review regression test sprawl, and focused Red-First and client tests on bugs, trust boundaries, and state machines.
+
+### Improvements
+
+- **3-tier shift-left reviews & marginal-value settlement (`task-owner/references/evidence.md`, `task-owner/references/production.md`)** Shifted complex reversible cross-module/stateful features to a brief pre-code red-team + stateful/runtime verification without post-code cross-family review, kept full tool/plugin/script coverage on protected control paths (credential, login/auth, billing/quota guardrail, irreversible-deletion, cross-host execution) while exempting ordinary UI, display, cache, or local UX edits outside those paths, kept simple reversible edits free of both red-team and review, shifted optional `medium`/`low` findings to marginal cost-benefit judgment, paired disjoint independent verification tracks in parallel, and stopped QA once blocking defects reach `MEETS BAR`
+- **Inline minor UI edits and non-redundant checks (`task-owner/references/production.md`, `experience-design/SKILL.md`, `code-production/SKILL.md`, `task-owner/references/repo-integration.md`)** Kept localized minor UI edits inline instead of forcing serial Design/UI child slices and avoided duplicating remote PR CI locally once targeted changed-predicate checks pass
+- **Restrained test boundaries (`code-production/SKILL.md`)** Narrowed Red-First to reproduced bug fixes, trust boundaries, and core cross-layer state journeys; verified UI visuals/layout/copy once at real runtime rather than writing redundant render/mock unit tests; omitted default boilerplate unit tests for straightforward features; and forbade 1-to-1 per-finding post-review regression test suites in favor of folding unguarded high-severity invariant gaps minimally into existing suites
+- **Risk-scaled QA carrier weight & convergence (`qa/SKILL.md`, `qa/references/walkthrough.md`)** Reserved heavy isolated daemon or multi-host test harnesses for lifecycle, boot/IPC, cross-host runtime, or safety-isolation needs where no lighter real layer suffices and stopped blind scans once blocking gaps reach `MEETS BAR`
 
 ## [0.120.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.119.0...byworkflow-0.120.0) (2026-12-22)
 
