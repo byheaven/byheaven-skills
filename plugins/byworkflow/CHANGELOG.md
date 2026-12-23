@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.121.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.122.0...HEAD)
+
+## [0.122.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.121.0...byworkflow-0.122.0) (2026-12-23)
+
+**Second-Order Costs During Direction and Grill** — Direction discussions and Grill frontier stress tests now surface consequential second-order costs and side effects alongside recommendations and untested user drafts so tradeoffs are weighed before locking a goal.
+
+### Improvements
+
+- **Second-order cost surfacing (`task-owner/references/direction.md`)** Updated Discussion to name consequential second-order costs (such as cache, latency, maintenance, privacy, or lock-in) alongside material tradeoffs on proposed routes, and updated Grill frontier admission to include material costs and side effects when stress-testing untested user solutions, rules, or design drafts
 
 ## [0.121.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.120.0...byworkflow-0.121.0) (2026-12-23)
 
