@@ -9,10 +9,10 @@ The project's own style guide or design system wins where it defines a conventio
 - A space between Chinese and Latin letters or digits (「3 个」「AI 伙伴」); no space before % or °.
 - Half-width Arabic digits for quantities, statistics, prices, dates, and times; words where the number is part of the vocabulary (星期一, 一起, 再来一局) stay in characters.
 - Buttons, titles, labels, tabs, and input placeholders carry no 句号; a toast or message of more than one sentence keeps its punctuation.
-- Buttons are verbs or verb phrases of two to four characters where the meaning allows (「保存」「再来一局」).
+- When a button needs text, use a short natural action verb or phrase rather than noun labels.
 - 抱歉 only when the system caused the problem.
 - Pick one ellipsis form per product (「……」 in running text by general Chinese typesetting; Ant Design uses 「…」 in compact UI), the dash 「——」 when needed, and one quotation style, either 「」 or “”.
-- Chinese text needs looser leading than Latin (about 1.6 to 1.8 for body text) and takes emphasis from weight or color, never italics or letter spacing.
+- Give Chinese body text comfortable vertical breathing room and emphasize through weight or color rather than italics.
 - Line breaks never start a line with closing punctuation (，。、」）.
 
 ## English
@@ -28,4 +28,4 @@ The project's own style guide or design system wins where it defines a conventio
 - Quantities as digits, with units the user reads every day; large numbers in the locale's own grouping (万/亿 in Chinese, K/M only where the audience uses them).
 - Write whole messages with reorderable variables; never assemble sentences from fragments.
 - Leave space for length change between languages instead of abbreviating early.
-- Color or punctuation never carries the message alone; an icon may, when its meaning is unambiguous to the audience and it has an accessible name.
+- Color or punctuation never carries critical status alone; icon-only controls are encouraged for visual-first clarity alongside accessible semantics (per [`experience-design`](../SKILL.md)).

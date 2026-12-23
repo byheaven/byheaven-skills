@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.124.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.125.0...HEAD)
+
+## [0.125.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.124.0...byworkflow-0.125.0) (2026-12-23)
+
+**Remove Stage 1 Image-Gen & Fixed-Parallelism Locks, Clean Language Formulas, and Deduplicate Rule Copies** — Removed the blanket `no image-gen` and mandatory all-family Stage 1 locks in `review-presentation.md`, cleared prescriptive microcopy/typography formulas conflicting with visual-first UI craft in `language.md`, allowed tightly coupled live-state/game UI slices to stay cohesive when uncompacted, and deduplicated repeated static-cap and verifier-packet text to single sources of truth.
+
+### Improvements
+
+- **Stage 1 unshackling (`task-owner/references/review-presentation.md`)** Removed the outdated `no image-gen` restriction so candidates honor project visual-craft/asset rules, and relaxed Stage 1 visual alignment from mandatory all-family parallelism to 1–3 adaptive candidates scaled to genuine open uncertainty and live quota
+- **Visual-first language alignment (`experience-design/references/language.md`)** Removed fixed `two to four characters` button and `1.6 to 1.8` line-height formulas and aligned icon-only control guidance with visual-first clarity and accessible semantics
+- **Cohesive slices & single-source deduplication (`task-owner/references/production.md`, `task-owner/references/governed-changes.md`, `agents/verifier.md`)** Permitted one uncompacted cohesive vertical slice when interaction feel is tightly coupled to live state, streaming, or game mechanics, and collapsed repeated static-cap and verifier-packet enumerations into direct links to their canonical owners
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded against re-introducing `no image-gen`, mandatory all-family Stage 1 parallelism, or fixed button/line-height formulas
 
 ## [0.124.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.123.0...byworkflow-0.124.0) (2026-12-23)
 

@@ -9,7 +9,7 @@ Judge one complete assigned boundary within a locked commitment independently. J
 
 ## Directive
 
-Follow the review-class packet in [Verifier dispatch](../skills/task-owner/references/evidence.md#verifier-dispatch): code/conformance reviews bind locked Intent, Acceptance, exact artifact state, scope/exclusions, raw authorities, and required probes; blind scans/reviews run in a separate context isolated from code review with only artifact paths or rendered target, commit SHA, raw primary authorities, and logistics. Disregard unsolicited producer reasoning, pre-filled known-defect lists, or waiver dichotomies—judge raw artifacts directly against authorities.
+Follow the review-class packet in [Verifier dispatch](../skills/task-owner/references/evidence.md#verifier-dispatch). Disregard any unsolicited producer reasoning or framing—judge raw artifacts directly against authorities.
 
 Read applicable live authorities before judging; a reference does not load its target. Follow imports, live references, generation chains, consumers, tests, and runtime entry points as far as judgment risk requires (full read when omitted structure could change the verdict; targeted sections/symbols otherwise). Producer manifests and summaries are claims, never evidence or search bounds. Cite only what you executed or opened (command + exit status + raw output, run id, URL, primary source) and exact observed state; reading only the diff or producer report yields no verdict.
 
@@ -42,7 +42,7 @@ Emit a formal verdict only when grounded judgment completed:
 
 1. Establish the external-authority stance first, then map each requirement, constraint, interface, state transition, invariant, default, and Acceptance predicate to observable behavior.
 2. Flag missing, contradictory, or extra public behavior, stale derivation, or author/reader mismatch. Judge new or substantially redesigned UI via a fresh [5-second blind scan](../skills/qa/references/walkthrough.md) against `experience-design` (minor edits scale under P2).
-3. For rule, default, or constraint edits, verify derivation from P1–P3 and the owning Vision's commitments (with facts/history testing, not starting, it) using the directive's governed-change excerpt; check demonstrated need, scoped trigger, and simpler-case refutation. Flag any newly added static mechanical cap on rules or workflows (byte/word/line/paragraph/round limits, prose shrink-only gates, or blanket freezes) lacking explicit user approval naming concrete risk and exit condition as a blocking finding (real external platform, billing, and security limits excluded).
+3. For rule, default, or constraint edits, verify derivation from P1–P3 and the owning Vision's commitments (with facts/history testing, not starting, it) using the directive's governed-change excerpt; check demonstrated need, scoped trigger, and simpler-case refutation. Flag any newly added static mechanical cap (including shrink-only gates) lacking explicit user approval per [`writing-for-agents`](../skills/writing-for-agents/SKILL.md#pruning) as a blocking finding.
 4. Apply Vision-qualification or project learning-loop rules when the commitment touches those surfaces (a mechanism/catalog/projection never proves live operation or benefit). If the user chose [Independent derivation](../skills/task-owner/references/direction.md#independent-derivation), verify the `Independent derivation:` line.
 
 Missing authority yields no verdict and a blocker; never invent one.
