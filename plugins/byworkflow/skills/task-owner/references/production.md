@@ -14,7 +14,7 @@ Keep user dialogue continuous in one owning `task-owner`, while dispatching each
 
 ### Pre-code red-team
 
-Before writing code for a genuinely **costly-to-reverse schema, persisted/wire storage, or naming contract**, or a **cross-host / multi-tool control architecture** (skip ordinary plugin features, UI simplifications, cache/performance work, and reversible localized changes), run one brief read-only cross-model red-team checking concept separation, external CLI/runtime behavior assumptions against live docs/probes, the [state matrix](#state-matrix), and end-to-end user-journey Acceptance; adds no user approval gate.
+Before writing code for (a) a **complex but reversible cross-module or stateful feature** (where brief upfront red-teaming + executable stateful/runtime tests replaces expensive post-code cross-family review), or (b) a high-risk change introducing a **costly-to-reverse schema or persisted/wire storage contract** (including naming only when it is part of such a contract) or a **cross-host / multi-tool control architecture**, run one brief read-only cross-model red-team checking concept separation, external CLI/runtime behavior assumptions against live docs/probes, state-machine exits / the [state matrix](#state-matrix), and end-to-end user-journey Acceptance; adds no user approval gate. Simple reversible edits, UI simplifications/tweaks, and localized fixes or cache/performance changes that do not alter persisted/wire contracts or cross-host control skip this step.
 
 **Directive.** Match each packet to its dispatch class—tagging task dispatches `Goal: open (Grill first)` or `Goal: locked` (process/model picks never lock an open Goal) after any runtime-required role opener:
 
