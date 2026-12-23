@@ -13,12 +13,11 @@ Set the task's highest-standard bar before producing, combining applicable dimen
 5. **Functional, edge-case & runtime soundness:** real-layer behavior, error paths, hard states, responsiveness, and migrations work end to end.
 6. **Locked intent & authorities:** settled decisions, scope bounds, rules, and owning product/architecture docs hold throughout.
 
-Every QA pass and review closes with an explicit **Highest-standard verdict** under [Finding filter and falsification](#finding-filter-and-falsification):
+Every QA pass and review closes with one concise **Highest-standard verdict** line under [Finding filter and falsification](#finding-filter-and-falsification), naming only blocking gaps or unverified dimensions rather than filling a mandatory per-dimension scorecard table:
 
 - `MEETS BAR`: observed at leading-finished-work quality on the exact candidate with no blocking defect (optional `medium`/`low` polish never blocks).
 - `BELOW BAR`: observed **blocking** gap (`critical`/`high`—broken premise/value, fabricated asset, core-journey failure, red-line/intent violation, broad visual breakdown, or failing `experience-design`/5-second blind scan), naming defect and impact.
 - `UNVERIFIED`: applicable dimension whose judging layer or prerequisite was blocked/unobserved, naming gap and next owner (never passes).
-- `N/A`: genuinely inapplicable, with a one-line reason.
 
 Never trade quality for speed: close substantive gaps in-pass. **Independent review** runs in **one round with no re-review**: the owner settles blocking (`critical`/`high`) findings and diff-checks repairs in place, and judges optional `medium`/`low` suggestions by marginal cost-benefit (taking trivial zero-risk cleanups on touched lines while skipping speculative edge-case hardening, defensive bloat, or separate test scaffolds—neither fixing every nit mechanically nor banning worthwhile small cleanups); if Round 1 exposes systemic architectural failure or scope blow-up, stop-loss immediately (open a draft or escalate to the user) rather than stacking re-review rounds. **QA** is convergence-driven rather than fixed-round: Round 1 covers the full journey, the owner batches blocking fixes, and a targeted follow-up re-checks repaired paths and affected dimensions; stop once blocking defects converge to `MEETS BAR` rather than running extra serial blind-scan rounds for cosmetic polish, and escalate options to the user when blocking defects fail to converge, require a direction or tradeoff decision, or exceed remaining risk or authority bounds.
 

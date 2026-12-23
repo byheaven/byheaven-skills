@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.125.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.126.0...HEAD)
+
+## [0.126.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.125.0...byworkflow-0.126.0) (2026-12-23)
+
+**Slim Review and QA Ceremony** — Replaced mandatory per-dimension review scorecard boilerplate with a single concise `Highest-standard verdict` line naming only blocking gaps or unverified dimensions, tightened `agents/verifier.md` to outcome-first verification with explicit duplicate-finding consolidation, and trimmed repetitive `Done when` scaffolding in `qa/SKILL.md`.
+
+### Improvements
+
+- **Lean outcome-first verifier (`agents/verifier.md`, `task-owner/references/evidence.md`)** Dropped mandatory multi-row per-dimension scorecard tables in favor of a concise verdict line naming only blocking gaps or unverified dimensions, added explicit consolidation of related root causes into single findings, and compressed sprawling checklist prose while preserving raw-authority checks, independent falsification, safety probes, git history checks, and 1-round settlement
+- **Trimmed QA step scaffolding (`qa/SKILL.md`)** Removed repetitive `Done when` ritual tails and merged closeout reporting without weakening request guards, test-identity isolation, controls, or real-layer evidence requirements
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded the no-boilerplate-scorecard rule in both `evidence.md` and `verifier.md`
 
 ## [0.125.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.124.0...byworkflow-0.125.0) (2026-12-23)
 
