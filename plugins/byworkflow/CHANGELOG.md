@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.122.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.123.0...HEAD)
+
+## [0.123.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.122.0...byworkflow-0.123.0) (2026-12-23)
+
+**Defer Completed Session Cleanup to Host Archive Policies** — Managers now defer routine archiving of finished dispatched sessions and workspaces to the host's automated archive policy when one is configured, instead of manually ending or sweeping every session on receipt.
+
+### Improvements
+
+- **Release lifecycle delegation (`manager/SKILL.md`)** Deferred routine session and workspace cleanup to the host's configured automated archive policy while preserving claim removal, task-created worktree cleanup, user-started session protection, and manual cleanup on hosts without automated archiving
 
 ## [0.122.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.121.0...byworkflow-0.122.0) (2026-12-23)
 

@@ -47,7 +47,7 @@ A dispatched task stays with its owner through behavioral closure and reports di
 - **QA failure:** pre-merge failures block merge; required live/deployed failures keep the task open until repaired and rechecked there. Later unrelated defects open new tasks.
 - **Red shared target** with no active repair gets repaired or reverted without waiting for blame.
 - **Satisfied, duplicate, or superseded** tasks close on their own Acceptance check with a replacement link; abandoning a direction stays with the user.
-- **Release:** whoever closes removes claims; releasing unfinished work records continuation state. End finished sessions needing no follow-up and confirm task-created worktrees are gone (preserving host-provided worktrees and committed local exploratory branches). Never end a user-started session.
+- **Release:** whoever closes removes claims; releasing unfinished work records continuation state. When the host runs an automated session or workspace archive policy, defer routine session/workspace cleanup to that mechanism; otherwise end finished sessions needing no follow-up. Confirm task-created worktrees are gone (preserving host-provided worktrees and committed local exploratory branches). Never end a user-started session.
 
 Process followup candidates under [Mandate-covered followups](references/project.md#mandate-covered-followups) so covered items stay silent and only uncovered user-owned choices reach Decisions. Land adopted workflow improvements where every affected runtime loads them.
 
