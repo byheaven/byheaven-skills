@@ -340,6 +340,16 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"{consumer.relative_to(ROOT)} must link to walkthrough.md#subtractive-critique",
             )
 
+    def test_stage1_unshackled_from_image_gen_ban_and_fixed_recipes(self) -> None:
+        review = (BYWORKFLOW / "skills/task-owner/references/review-presentation.md").read_text(encoding="utf-8")
+        language = (BYWORKFLOW / "skills/experience-design/references/language.md").read_text(encoding="utf-8")
+
+        self.assertNotIn("no image-gen", review.lower())
+        self.assertNotIn("across every family", review.lower())
+        self.assertIn("1–3 independent candidates", review)
+        self.assertNotIn("two to four characters", language.lower())
+        self.assertNotIn("1.6 to 1.8", language)
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
