@@ -10,7 +10,16 @@ Open **full-page** renders across target viewports and themes with realistic liv
 2. **Clarity and complexity audit:** check whether avoidable choices or host-duplicated controls are absorbed into smart defaults and whether the screen communicates cleanly without clutter/noise (prose walls, raw backend-field dumps, overcrowded competing elements, fabricated decorative micro-copy, pseudo-technical parameter tags, stacked redundant subtitles, or disclaimer walls).
 3. **Craft and Vision fit:** check whether the overall screen (below the fold included, never hero-only) holds up as a leading finished product matched to the product's Vision and moment—without judging by rigid style formulas.
 
-Any screen that fails this clarity and complexity audit—or clearly falls short of finished-product craft matched to its Vision—scores **`BELOW BAR`** (blocking—never downgraded to minor polish).
+## Subtractive critique
+
+In the same independent cold pass (and before coding on major flow/copy artboards per [`experience-design`](../../experience-design/SKILL.md)), challenge every visible step, modal, control, and line of copy against deletion—flagging any of the following as blocking **`BELOW BAR`** defects (never downgraded to minor polish):
+
+- **Main-flow privacy or disclaimer leakage:** privacy caveats, data-scope/retention notes, or "can disable anytime" footnotes printed inside routine chat bubbles, cards, popups, or beneath buttons instead of dedicated privacy/settings screens and policy pages.
+- **Avoidable steps, modals, or editors:** intermediate confirmation dialogs, extra text-entry/edit modals, or setup narration for work the system already captured or can handle via smart defaults and direct in-place manipulation.
+- **Tell-instead-of-show prose & generic AI copy:** explanatory subtitles, feature-list narration, or interchangeable AI-template phrasing ("logo-off": could belong to any app) where visual state, icon/motion affordance, or product-authentic speech belongs.
+- **Misused ephemeral feedback:** auto-dismissing hints carrying errors, recovery steps, irreversible consequences, or facts required to decide.
+
+Any screen or pre-code artboard that fails the blind scan, subtractive critique, or Vision craft bar scores **`BELOW BAR`** (blocking).
 
 ## 2. Live journey and hard states
 

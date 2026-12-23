@@ -305,6 +305,41 @@ class ByworkflowContractsTest(unittest.TestCase):
         )
         self.assertIn("skip for small fixes or routine edits", audit.lower())
 
+    def test_visual_first_subtractive_critique_and_precode_artboard_contracts(self) -> None:
+        exp_path = BYWORKFLOW / "skills/experience-design/SKILL.md"
+        red_lines_path = BYWORKFLOW / "skills/experience-design/references/red-lines.md"
+        walkthrough_path = BYWORKFLOW / "skills/qa/references/walkthrough.md"
+        review_path = BYWORKFLOW / "skills/task-owner/references/review-presentation.md"
+        direction_path = BYWORKFLOW / "skills/task-owner/references/direction.md"
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+
+        exp = exp_path.read_text(encoding="utf-8")
+        walkthrough = walkthrough_path.read_text(encoding="utf-8")
+        red_lines = red_lines_path.read_text(encoding="utf-8")
+        review = review_path.read_text(encoding="utf-8")
+        direction = direction_path.read_text(encoding="utf-8")
+        production = production_path.read_text(encoding="utf-8")
+
+        walkthrough_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(walkthrough)}
+        self.assertIn("subtractive-critique", walkthrough_anchors)
+        self.assertIn("never a bare text-only copy list", exp.lower())
+        self.assertIn("never a bare text-only copy list", review.lower())
+        self.assertIn("disclaimer footnotes", red_lines.lower())
+        self.assertIn("modals, button counts", direction.lower())
+        self.assertIn("never by injecting disclaimer copy", production.lower())
+
+        for consumer in (exp_path, review_path):
+            resolved_links = {
+                ((consumer.parent / raw_target).resolve() if raw_target else consumer.resolve(), anchor)
+                for raw_target, anchor in MD_LINK.findall(consumer.read_text(encoding="utf-8"))
+                if not raw_target.startswith(("http://", "https://", "mailto:"))
+            }
+            self.assertIn(
+                (walkthrough_path.resolve(), "subtractive-critique"),
+                resolved_links,
+                f"{consumer.relative_to(ROOT)} must link to walkthrough.md#subtractive-critique",
+            )
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
