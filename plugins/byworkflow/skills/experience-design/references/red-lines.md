@@ -58,3 +58,4 @@ A design that works against the person's own considered interest never ships, wh
 
 - Asking for permissions or personal data that the current step does not need, without the reason, or before the person has seen value when the step could work without it.
 - Privacy controls that are hidden, unclear, or harder to use than the sharing they control.
+- Honor privacy transparency through safe-by-default behavior, dedicated privacy settings, and policy pages—never by injecting disclaimer footnotes or prose walls into routine product flows; keep brief, persistent in-place facts strictly to irreversible actions, real charges, or pre-permission moments.

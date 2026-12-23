@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.123.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.124.0...HEAD)
+
+## [0.124.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.123.0...byworkflow-0.124.0) (2026-12-23)
+
+**Visual-First UI Standard, Layered Privacy Disclosure, Pre-Code Artboards, and Subtractive Critique** — Established a visual-, state-, and motion-first interface bar (with text as the last channel and layered disclosure keeping routine privacy disclaimers strictly in policy/settings screens), required rendered visual artboards carrying exact in-place copy plus independent subtractive critique before coding major flow or broad copy changes, prevented `Goal: locked` handoffs and pre-code red-teams from anchoring UI controls or injecting main-flow disclaimers, and wired deployment-configured multimodal UI pre-screens into QA.
+
+### Improvements
+
+- **Visual-first & layered disclosure bar (`experience-design/SKILL.md`, `experience-design/references/red-lines.md`)** Made visual, state, direct-manipulation, and motion communication primary (accepting higher icon learning curve over defensive prose labels while preserving brand voice, `Reduce Motion`, and accessibility semantics), held required UI text to Clear · Concise · Actionable · Human, and split disclosure cleanly across silent defaults/policy-settings screens, on-demand non-auto-dismissing detail, and persistent vs. harmless ephemeral feedback
+- **Independent subtractive critique & pre-screen wiring (`qa/references/walkthrough.md`, `qa/SKILL.md`)** Added a blocking `#subtractive-critique` gate catching main-flow privacy footnotes, avoidable steps/modals/editors, tell-instead-of-show prose, generic AI copy, and misused auto-dismissing feedback, and wired optional deployment-configured multimodal UI pre-screens ahead of full blind scans
+- **Pre-code visual artboards & anti-anchoring handoffs (`task-owner/references/review-presentation.md`, `task-owner/references/direction.md`, `task-owner/references/production.md`)** Required rendered visual design artboards carrying exact in-place copy (never bare text-only copy lists) after independent subtractive critique before coding new core journeys, major flow redesigns, or broad copy changes (skipping routine/localized edits), forbade locking upstream UI control inventories/modals/sample copy inside `Goal: locked` handoffs, and barred pre-code red-teams from injecting main-flow disclaimer copy
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded `#subtractive-critique` anchor wiring, layered privacy disclosure, pre-code visual artboard presentation, and red-team non-disclaimer boundaries
 
 ## [0.123.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.122.0...byworkflow-0.123.0) (2026-12-23)
 
