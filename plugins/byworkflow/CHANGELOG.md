@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.126.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.126.1...HEAD)
+
+## [0.126.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.126.0...byworkflow-0.126.1) (2026-12-24)
+
+**Expiring Surplus Quota Up to 98%** — Background surplus expansion stops at 95% weekly usage during normal windows to preserve a 5% buffer for urgent user conversations, and continues up to 98% (more than 2% remaining) inside expiring windows (48 hours or less before weekly reset with shorter session windows unthrottled) while staying strictly on subscription-only slots with zero extra-credit burn.
+
+### Improvements
+
+- **Two-tier surplus stop (`manager/references/surplus-quota.md`)** Keeps the 95% stop during normal windows, raises the expiring-window stop to 98% (<= 48 h to reset and > 2% remaining), requires checking both weekly and shorter session windows on subscription-only slots, and binds surplus sessions against automatic extra-credit rerouting or failover
 
 ## [0.126.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.125.0...byworkflow-0.126.0) (2026-12-23)
 

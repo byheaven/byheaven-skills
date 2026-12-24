@@ -3,7 +3,7 @@
   "name": "byheaven-skills",
   "owner": {
     "name": "Yubai",
-    "email": "byheaven0912@gmail.com"
+    "email": "30173023+byheaven@users.noreply.github.com"
   },
   "description": "A collection of agent skills for code and productive work, built to help you set up faster, automate repetitive tasks, and get real work done with less friction.",
   "plugins": [
@@ -31,7 +31,7 @@
     },
     {
       "name": "byworkflow",
-      "version": "0.126.0",
+      "version": "0.126.1",
       "category": "productivity",
       "tags": [
         "project-management",
