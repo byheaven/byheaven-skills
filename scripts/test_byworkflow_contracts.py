@@ -364,6 +364,8 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertNotIn("2–3 concurrent tracks", surplus.lower())
         self.assertNotIn("4–5 concurrent tracks", surplus.lower())
         self.assertIn("confirmed quota rebound", surplus.lower())
+        self.assertIn("expiring free bonus credits", surplus.lower())
+        self.assertIn("idle expiring-surplus wakeup", surplus.lower())
         self.assertIn("offline isolated high-compute pools", surplus.lower())
         self.assertIn("95% or more", surplus.lower())
         self.assertIn("98% or more", surplus.lower())

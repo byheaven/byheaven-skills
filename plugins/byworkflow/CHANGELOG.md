@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.2...HEAD)
+
+## [0.127.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.1...byworkflow-0.127.2) (2026-12-25)
+
+**Allow Authorized Expiring Free Bonus Credits & Idle Expiring-Surplus Wakeups** — Clarified that explicitly authorized expiring free promotional/bonus credits may be actively utilized by surplus expansion and idle expiring-surplus wakeups before they lapse, while keeping unconfigured and self-paid extra credits strictly blocked, and documented zero-new-timer idle expiring-surplus wakeups with persistent adaptive no-work backoff.
+
+### Improvements
+
+- **Expiring free bonus credits vs. paid extra credits (`manager/SKILL.md`, `manager/references/surplus-quota.md`)** Distinguished user-authorized expiring free bonus credits (attested, account-bound, unexpired, fresh positive balance) from unconfigured or self-paid extra credits so expiring gifted balances are consumed before expiration while paid overage remains hard-blocked
+- **Idle expiring-surplus wakeup guidance (`manager/SKILL.md`, `manager/references/surplus-quota.md`)** Added zero-new-timer idle expiring-surplus wakeup semantics (reusing existing periodic refreshes under objective hardware/idle/brake guards with persistent adaptive backoff when no qualified work starts)
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded the distinction between authorized expiring free bonus credits and blocked paid extra credits plus idle expiring-surplus wakeup wording
 
 ## [0.127.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.0...byworkflow-0.127.1) (2026-12-24)
 
