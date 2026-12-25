@@ -62,9 +62,8 @@ class CheckFrontmatterTest(unittest.TestCase):
 
         non_git = self.check()
         self.git("init", "--quiet")
-        self.git("config", "core.quotePath", "false")
         self.git("add", "--force", ".")
-        selected = self.git("ls-files", "--", *PATHSPECS).splitlines()
+        selected = self.git("ls-files", "-z", "--", *PATHSPECS).split("\0")[:-1]
         tracked = self.check()
 
         self.assertEqual(non_git.returncode, 1, non_git.stderr)
@@ -75,6 +74,31 @@ class CheckFrontmatterTest(unittest.TestCase):
             + '\n\nQuote a value that contains ": " or starts with a YAML indicator.\n')
         self.assertEqual(non_git.stdout, tracked.stdout)
         self.assertEqual(non_git.stderr, tracked.stderr)
+
+    def test_frontmatter_requires_a_mapping_with_both_fields(self):
+        blocks = ("# comment only", "null", "false", "0", '""', "[]", "foo: bar",
+                  "name: valid\ndescription: '  '", "name: false\ndescription: valid")
+        for index, block in enumerate(blocks):
+            self.write(f"plugins/a/agents/{index}.md", f"---\n{block}\n---\n")
+        self.write("plugins/a/skills/s/SKILL.md")
+
+        result = self.check()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        for index, block in enumerate(blocks):
+            with self.subTest(block=block):
+                self.assertIn(f"plugins/a/agents/{index}.md:", result.stderr)
+        self.assertNotIn("SKILL.md", result.stderr)
+
+    def test_git_reads_quoted_paths_literally(self):
+        self.git("init", "--quiet")
+        self.git("config", "core.quotePath", "true")
+        self.write("plugins/a/agents/\u6d4b\u8bd5.md")
+        self.write('plugins/a/skills/line\nbreak "quoted"/SKILL.md')
+        self.git("add", ".")
+
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "check-frontmatter: 2 files parse as strict YAML\n")
 
     def test_git_ignores_untracked_bad_frontmatter(self):
         self.write("plugins/a/skills/s/SKILL.md")

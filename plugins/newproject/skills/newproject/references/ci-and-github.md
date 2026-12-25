@@ -85,7 +85,8 @@ REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh api \
   --method PUT \
   "repos/${REPO}/branches/main/protection" \
-  --field required_status_checks='{"strict":true,"contexts":[]}' \
+  --field 'required_status_checks[strict]=true' \
+  --field 'required_status_checks[contexts][]' \
   --field enforce_admins=false \
   --field required_pull_request_reviews=null \
   --field restrictions=null \

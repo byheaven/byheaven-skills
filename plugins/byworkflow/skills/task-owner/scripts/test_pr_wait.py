@@ -461,11 +461,34 @@ class MainTests(unittest.TestCase):
                 self.assertEqual((result["verdict"], result["exit"]), ("READY", 0))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class BoundaryRegressionTests(unittest.TestCase):
+    def test_once_rejects_malformed_check_contexts(self):
+        run = {"__typename": "CheckRun", "status": "COMPLETED"}
+        status = {"__typename": "StatusContext"}
+        cases = (
+            ({**run, "conclusion": "SUCCESS"}, "name"),
+            ({**run, "name": "  ", "conclusion": "SUCCESS"}, "name"),
+            ({**run, "name": 42, "conclusion": "SUCCESS"}, "name"),
+            ({**run, "name": "build"}, "conclusion"),
+            ({**run, "name": "build", "conclusion": None}, "conclusion"),
+            ({**run, "name": "build", "conclusion": "UNRECOGNIZED"}, "conclusion"),
+            ({**run, "name": "build", "conclusion": []}, "conclusion"),
+            ({**run, "name": "build", "conclusion": "SUCCESS", "startedAt": 123}, "startedAt"),
+            ({**status, "context": ["external"], "state": "SUCCESS"}, "context"),
+            ({**status, "context": "external", "state": "UNKNOWN"}, "state"),
+        )
+        for check, key in cases:
+            pr = make_pr(check_runs=({},))
+            rollup = pr["commits"]["nodes"][0]["commit"]["statusCheckRollup"]
+            rollup["contexts"]["nodes"].append(check)
+            raw = json.dumps({"data": {"repository": {"pullRequest": pr}}})
+            with self.subTest(check=check), patch("pr_wait._gh", return_value=raw), \
+                    patch("sys.stdout", new_callable=io.StringIO) as stdout:
+                code = pr_wait.main(["o/r#42", "--once"])
+                result = json.loads(stdout.getvalue())
+                self.assertEqual((result["verdict"], result["exit"], code), ("QUERY_FAILED", 7, 7))
+                self.assertIn(key, result["reasons"][0])
+
     def test_no_query_after_the_deadline(self):
         clock = FakeClock()
         fetch = Mock(side_effect=[make_pr(mergeable="UNKNOWN"), make_pr()])
@@ -497,10 +520,19 @@ class BoundaryRegressionTests(unittest.TestCase):
                 with self.assertRaises(pr_wait.QueryError):
                     pr_wait.fetch_pr(pr_wait.PrRef("o", "r", 1))
 
-    def test_complete_pull_request_passes_the_boundary(self):
-        raw = json.dumps({"data": {"repository": {"pullRequest": make_pr(check_runs=({},))}}})
-        with patch("pr_wait._gh", return_value=raw):
-            self.assertEqual(pr_wait.classify(pr_wait.fetch_pr(pr_wait.PrRef("o", "r", 1))).name, "READY")
+    def test_valid_check_runs_pass_the_boundary(self):
+        for check, expected in (
+            ({}, "READY"),
+            ({"conclusion": "SKIPPED"}, "READY"),
+            ({"conclusion": "NEUTRAL"}, "READY"),
+            ({"conclusion": "FAILURE"}, "CHECKS_FAILED"),
+            ({"status": "QUEUED", "conclusion": None}, "PENDING"),
+        ):
+            pr = make_pr(check_runs=(check,), status_contexts=({},))
+            raw = json.dumps({"data": {"repository": {"pullRequest": pr}}})
+            with self.subTest(check=check), patch("pr_wait._gh", return_value=raw):
+                pr = pr_wait.fetch_pr(pr_wait.PrRef("o", "r", 1))
+                self.assertEqual(pr_wait.classify(pr).name, expected)
 
 
 class SupersededRunTests(unittest.TestCase):
@@ -524,3 +556,7 @@ class SupersededRunTests(unittest.TestCase):
             {"name": "build", "status": "QUEUED", "conclusion": None, "startedAt": None},
         ))
         self.assertEqual(pr_wait.classify(pr).name, "PENDING")
+
+
+if __name__ == "__main__":
+    unittest.main()

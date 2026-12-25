@@ -1,6 +1,13 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.128.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.128.1...HEAD)
+
+## [0.128.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.128.0...byworkflow-0.128.1) (2026-12-25)
+
+### Bug Fixes
+
+- **Pull requests** The wait command reports `QUERY_FAILED` when a check has no usable name or a completed check has a missing or unrecognized result
+- **Documentation audits** Broken wiki paths now surface even when another folder contains a note or attachment with the same name
 
 ## [0.128.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.3...byworkflow-0.128.0) (2026-12-25)
 

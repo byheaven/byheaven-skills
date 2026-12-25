@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/newproject-0.5.6...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/newproject-0.5.7...HEAD)
+
+## [0.5.7](https://github.com/byheaven/byheaven-skills/compare/newproject-0.5.6...newproject-0.5.7) (2026-12-25)
+
+### Bug Fixes
+
+- **Branch protection** Both setup commands now send GitHub the required status checks as an object with strict mode enabled and an empty list of checks
 
 ## [0.5.6](https://github.com/byheaven/byheaven-skills/compare/newproject-0.5.5...newproject-0.5.6) (2026-12-02)
 

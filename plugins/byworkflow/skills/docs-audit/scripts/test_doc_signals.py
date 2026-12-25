@@ -25,6 +25,23 @@ def _wiki(target: str) -> str:
 
 
 class DocSignalsKnowledgeBaseTests(unittest.TestCase):
+    def test_qualified_wikilinks_require_the_correct_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(root / "docs/guide.md", "# Setup\n")
+            _write(root / "assets/Plan.pdf", "")
+            missing = {"wrong/guide", "wrong/guide.md", "wrong/plan.pdf"}
+            valid = ("docs/guide.md#Setup", "docs/guide", "guide.md", "guide",
+                     "assets/Plan.pdf", "ASSETS/plan.pdf", "plan.pdf")
+            _write(root / "index.md", "\n".join(_wiki(t) for t in (*valid, *sorted(missing))))
+
+            result = scan_tree(root, scopes=[], extra_excludes=[], stale_draft_days=30, min_pin_lag=50, use_git=False)
+            self.assertCountEqual(
+                [(link["kind"], link["target"]) for link in result["signals"]["broken_links"]],
+                [("wikilink-missing", target) for target in missing],
+            )
+            self.assertEqual(result["inventory"]["uncreated_bare_wikilinks"], 0)
+
     def test_detects_mismatches_broken_links_and_skips_compat_stubs_and_bare_topic_nodes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -59,8 +59,10 @@ EXIT_CODES = {
     "PENDING": 9,
 }
 FAILED_CHECK_RUN = {"FAILURE", "TIMED_OUT", "CANCELLED", "ACTION_REQUIRED", "STARTUP_FAILURE", "STALE"}
+CHECK_RUN_CONCLUSIONS = FAILED_CHECK_RUN | {"SUCCESS", "NEUTRAL", "SKIPPED"}
 FAILED_STATUS = {"FAILURE", "ERROR"}
 PENDING_STATUS = {"PENDING", "EXPECTED"}
+STATUS_STATES = FAILED_STATUS | PENDING_STATUS | {"SUCCESS"}
 GATE_STATES = {"BLOCKED", "BEHIND", "DRAFT"}
 # Right after a push GitHub can report BLOCKED before any check has registered, so a
 # BLOCKED PR with no checks yet is polled for this long before the block is trusted.
@@ -108,7 +110,7 @@ def _check_contexts(pr: dict) -> tuple[list[dict], bool]:
 
 
 def _check_name(check: dict) -> str:
-    return check.get("name") or check.get("context") or "unnamed check"
+    return check["name"] if check["__typename"] == "CheckRun" else check["context"]
 
 
 def _latest_runs(checks: list[dict]) -> list[dict]:
@@ -294,9 +296,22 @@ def _require_shape(pr: object) -> None:
         for check in contexts["nodes"]:
             kind = check.get("__typename") if isinstance(check, dict) else None
             if kind == "CheckRun":
+                name = check.get("name")
+                need(isinstance(name, str) and bool(name.strip()), "CheckRun name missing or blank")
                 need(isinstance(check.get("status"), str), "CheckRun status missing")
+                need(check.get("startedAt") is None or isinstance(check["startedAt"], str),
+                     "CheckRun startedAt malformed")
+                if check["status"] == "COMPLETED":
+                    conclusion = check.get("conclusion")
+                    need(isinstance(conclusion, str) and conclusion in CHECK_RUN_CONCLUSIONS,
+                         f"completed CheckRun {name!r} has a missing or unknown conclusion")
             else:
-                need(kind == "StatusContext" and isinstance(check.get("state"), str), "check context malformed")
+                need(kind == "StatusContext", "check context malformed")
+                context = check.get("context")
+                need(isinstance(context, str) and bool(context.strip()), "StatusContext context missing or blank")
+                state = check.get("state")
+                need(isinstance(state, str) and state in STATUS_STATES,
+                     f"StatusContext {context!r} has a missing or unknown state")
 
 
 def _seconds(allow_zero: bool) -> Callable[[str], float]:

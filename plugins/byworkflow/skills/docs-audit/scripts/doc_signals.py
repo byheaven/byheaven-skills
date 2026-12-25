@@ -287,9 +287,8 @@ def scan_tree(
     passive_dirs = set(DEFAULT_PASSIVE_DIRS) | {e.strip("/").lower() for e in extra_excludes if e.strip("/")}
     is_git = use_git and (root / ".git").exists()
 
-    all_files: set[str] = set()
-    all_files_lower: dict[str, list[str]] = defaultdict(list)
-    md_by_stem: dict[str, list[str]] = defaultdict(list)
+    file_targets: set[str] = set()
+    md_stems: set[str] = set()
     md_by_rel_no_ext: set[str] = set()
     records: list[DocRecord] = []
     dir_counts: dict[str, int] = defaultdict(int)
@@ -311,8 +310,7 @@ def scan_tree(
                 continue
             full = Path(dirpath) / fname
             rel = full.relative_to(root).as_posix()
-            all_files.add(rel)
-            all_files_lower[fname.lower()].append(rel)
+            file_targets.update((rel.lower(), fname.lower()))
 
             if not fname.lower().endswith(".md"):
                 continue
@@ -320,7 +318,7 @@ def scan_tree(
             rel_parts = full.relative_to(root).parts
             top_bucket = rel_parts[0] if len(rel_parts) > 1 else "(root)"
             dir_counts[top_bucket] += 1
-            md_by_stem[full.stem.lower()].append(rel)
+            md_stems.add(full.stem.lower())
             md_by_rel_no_ext.add(rel[:-3].lower())
 
             if full.is_symlink():
@@ -513,9 +511,8 @@ def scan_tree(
 
                 target_exists = (
                     norm_low in md_by_rel_no_ext
-                    or file_part in all_files
-                    or norm_low in md_by_stem
-                    or Path(file_part).name.lower() in all_files_lower
+                    or norm_low in md_stems
+                    or file_part.lower() in file_targets
                 )
                 if not target_exists:
                     # Bare single-token wikilinks without `/` are commonly intentional PKM topic stubs.
