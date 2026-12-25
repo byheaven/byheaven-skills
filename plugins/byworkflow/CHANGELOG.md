@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.126.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.0...HEAD)
+
+## [0.127.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.126.1...byworkflow-0.127.0) (2026-12-24)
+
+**Dynamic Backpressure, Quota-Rebound Surplus Pools, and Internal Kill Gate** — Replaced static Manager concurrency slot caps with three objective physical and engineering backpressures (live host headroom, zero path/resource conflict, and per-pool short-window starvation guards), added mid-cycle quota-rebound intake and four offline-isolated high-compute surplus pools (rule ablation/replay, repro-gated adversarial bug hunting, unreviewed-PR escape calibration, and read-only inverse falsification), and decoupled background idea exploration from foreground user attention via a cross-family Internal Kill Gate and low-frequency batched review.
+
+### Improvements
+
+- **Objective backpressure instead of static slot caps (`manager/SKILL.md`, `manager/references/surplus-quota.md`, `manager/references/project.md`)** Removed hardcoded five-task and `2–3` / `4–5` concurrency caps in favor of live host CPU/memory headroom, file/path and shared-resource conflict serialization, and per-pool short-window starvation guards while preserving subscription-only execution and `95%` / `98%` stop thresholds
+- **Quota-rebound intake & offline high-compute surplus pools (`manager/references/surplus-quota.md`)** Added confirmed early-reset/rebound surplus activation (waking paused authorized work first, then deduplicated urgency-gated Manager intake), self-healing quota cooldown guardrails, and four offline-isolated self-filtering surplus pools that never mutate live rules or truncate active observation windows
+- **Cross-family Internal Kill Gate & thin batching (`manager/references/project.md`, `manager/SKILL.md`)** Allowed direct closure of authorized debt/backlog while routing unapproved product, reference-conversion, and Vision-derived local prototypes through a blind cross-family kill gate and low-frequency batched user review with a consecutive-discard brake
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded removal of static Manager concurrency caps, objective backpressure rules, offline surplus pools, and the cross-family Internal Kill Gate
 
 ## [0.126.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.126.0...byworkflow-0.126.1) (2026-12-24)
 

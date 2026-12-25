@@ -354,6 +354,22 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("rather than filling a mandatory per-dimension scorecard table", evidence.lower())
         self.assertIn("skip multi-row boilerplate scorecards", verifier.lower())
 
+    def test_dynamic_backpressure_rebound_surplus_and_kill_gate_contracts(self) -> None:
+        manager = (BYWORKFLOW / "skills/manager/SKILL.md").read_text(encoding="utf-8")
+        surplus = (BYWORKFLOW / "skills/manager/references/surplus-quota.md").read_text(encoding="utf-8")
+        project = (BYWORKFLOW / "skills/manager/references/project.md").read_text(encoding="utf-8")
+
+        self.assertNotIn("at most five active tasks", manager.lower())
+        self.assertIn("objective physical and engineering backpressure", manager.lower())
+        self.assertNotIn("2–3 concurrent tracks", surplus.lower())
+        self.assertNotIn("4–5 concurrent tracks", surplus.lower())
+        self.assertIn("confirmed quota rebound", surplus.lower())
+        self.assertIn("offline isolated high-compute pools", surplus.lower())
+        self.assertIn("95% or more", surplus.lower())
+        self.assertIn("98% or more", surplus.lower())
+        self.assertIn("internal kill gate", project.lower())
+        self.assertIn("low-frequency thin batching", project.lower())
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
