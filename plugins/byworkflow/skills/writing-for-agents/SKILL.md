@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing a skill, agent definition, rule, the project instruction file, or when writing a directive or brief another agent will execute.
+description: "Write or prune agent docs. Use when creating/editing skills, agent definitions, rules, project instructions, or directives."
 ---
 
 Reference for writing any document an agent consumes (skill, project instruction file, pointer-reached doc, directive, or brief). Tell the agent the outcome, why it matters, who judges it, and non-discoverable facts; leave method, tools, format, and depth to the agent. Keep a constraint only while it carries a user decision or guards a concrete risk.

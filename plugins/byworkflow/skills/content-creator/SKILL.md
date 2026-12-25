@@ -1,6 +1,6 @@
 ---
 name: content-creator
-description: "Writing brief and drafting method for human-read prose (posts, articles, introductions, documents written to be read such as a Vision or a PRD, messages sent on the user's behalf). Use before drafting or revising any of them, and whenever the user writes something to publish under their own name."
+description: "Writing brief and draft for human-read prose (posts, articles, Vision/PRD, user messages). Use before drafting, revising, or publishing as the user."
 ---
 
 # Content Creator

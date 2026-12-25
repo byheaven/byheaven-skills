@@ -1,6 +1,6 @@
 ---
 name: manager
-description: "Hold one project's outcome: judge what moves it most under its mandate, keep the thread idle by dispatching settled work and multi-step investigation, take over stuck work, report and recommend. Use only when the deployment names this session a project's Manager."
+description: "Hold one project's outcome under mandate: dispatch settled work/probes, take over stuck work, report. Use only when deployed as a Manager."
 ---
 
 # Manager

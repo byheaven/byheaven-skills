@@ -1,6 +1,6 @@
 ---
 name: qa
-description: "Method for QA of a change (new feature, page, flow, fix or dependency bump) at the earliest real layer that exhibits the behavior: PR head or local build before merge, or the deployed/distributed build when the behavior depends on deployed env, live bindings/secrets, external vendors, or release-candidate QA. Use before planning or running a QA pass, a regression check of touched features, or a first-time-user walkthrough; a project overlay supplies environments, carriers, test identities and secret rules."
+description: "Real-layer QA of changes at PR/local or deployed/distributed builds (env, bindings, vendors, release candidates). Use for QA passes, regressions, or walkthroughs."
 ---
 
 # QA

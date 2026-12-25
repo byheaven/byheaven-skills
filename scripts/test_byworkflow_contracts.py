@@ -435,6 +435,14 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"surplus-quota/SKILL.md must link to {ref_path.relative_to(ROOT)}",
             )
 
+    def test_layered_readonly_reuse_preserves_verifier_isolation(self) -> None:
+        production = (BYWORKFLOW / "skills/task-owner/references/production.md").read_text(encoding="utf-8")
+        evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8")
+        self.assertIn("clean read-only baseline parent", production.lower())
+        self.assertIn("same target object and same evidence boundary", production.lower())
+        self.assertIn("never relaxes", production.lower())
+        self.assertIn("prompt-cache reuse never waives fresh-context isolation", evidence.lower())
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

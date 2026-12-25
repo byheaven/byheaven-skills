@@ -1,6 +1,6 @@
 ---
 name: roundtable
-description: "Ask several real model families the same question independently and synthesize their answers in one saved file. Use only when the user, a routine, or a Manager explicitly invokes a roundtable or multi-family independent run."
+description: "Independent multi-family model answers synthesized in one file. Use only when the user, routine, or Manager explicitly invokes a roundtable."
 ---
 
 # Roundtable

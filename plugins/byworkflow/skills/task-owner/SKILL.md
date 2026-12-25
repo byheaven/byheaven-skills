@@ -1,6 +1,6 @@
 ---
 name: task-owner
-description: "Own one task's result from its first substantive message until acceptance closes: discuss, challenge, Grill, confirm the Goal, deliver. Use for work this session may deliver; load the action reference before producing, dispatching, judging or integrating."
+description: "Own one task from first message through acceptance: discuss, Grill, lock Goal, deliver. Load action references before acting or closing."
 ---
 
 # Task owner

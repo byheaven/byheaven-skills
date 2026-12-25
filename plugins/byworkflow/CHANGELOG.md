@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.128.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.129.0...HEAD)
+
+## [0.129.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.128.1...byworkflow-0.129.0) (2026-12-25)
+
+**Tighter Skill Context Pointers & Cache-Aware Read-Only Baseline Reuse** — Pruned always-loaded `SKILL.md` frontmatter descriptions across all 15 `byworkflow` skills per `writing-for-agents#context-pointers` while preserving every auto-trigger branch, and added strict-isolation guidance for layered read-only subagent fan-out and same-object sequential reuse.
+
+### Improvements
+
+- **Always-loaded skill descriptions (`plugins/byworkflow/skills/*/SKILL.md`)** Front-loaded trigger keywords and removed redundant prose across all 15 skill frontmatter descriptions (-57% always-loaded prompt-prefix characters) without dropping any trigger branch
+- **Layered read-only reuse with non-waivable isolation bounds (`skills/task-owner/references/{production.md,evidence.md}`, `scripts/test_byworkflow_contracts.py`)** Allowed native child/forked read-only fan-out from a clean read-only baseline parent and sequential read-only reuse on the same object and evidence boundary within cache retention, while explicitly barring cache-TTL exemptions for blind scans, cross-family independent judges across distinct commitments, and cross-task boundaries
 
 ## [0.128.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.128.0...byworkflow-0.128.1) (2026-12-25)
 
