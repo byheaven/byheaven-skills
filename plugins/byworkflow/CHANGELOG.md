@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.1...HEAD)
+
+## [0.127.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.0...byworkflow-0.127.1) (2026-12-24)
+
+**Paired-Outcome Verification for Filtering, Cleanup, Archiving, and Blocking** — Added paired-outcome acceptance guidance to `task-owner/references/evidence.md` so filtering, cleanup, archiving, and blocking mechanisms verify both safety (zero false drops) and in-kind inspection of retained items rather than relying on aggregate skip counts alone.
+
+### Improvements
+
+- **Paired-outcome verification (`task-owner/references/evidence.md`)** Required checking both zero false drops and actual remaining/retained items against real or read-only host data before closing filtering, cleanup, archiving, or blocking changes so silent false blocks do not hide behind aggregate skip totals
 
 ## [0.127.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.126.1...byworkflow-0.127.0) (2026-12-24)
 
