@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.2...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.3...HEAD)
+
+## [0.127.3](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.2...byworkflow-0.127.3) (2026-12-25)
+
+**Rolling-Weekly Pool Natural Ignition & No-Dummy-Ping Guardrail** — Documented zero-new-timer deduplicated Manager wakeups for rolling-weekly subscription pools awaiting their first real session after reset, explicitly forbidding dummy ping sessions and prioritizing secondary hosted-family pools for cross-family reviews and bug hunting while preserving primary main-line carriers.
+
+### Improvements
+
+- **Rolling-weekly natural ignition (`manager/references/surplus-quota.md`)** Added rolling-weekly pool ignition guidance (hardware headroom, open quality brake, zero active same-pool work across hosts, persistent adaptive backoff, and strict ban on dummy ping / "hello" sessions) alongside preferring secondary hosted-family pools for cross-family reviews, pre-code red-teams, and repro-gated bug hunting
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Guarded rolling-weekly natural ignition and the no-dummy-ping rule
 
 ## [0.127.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.1...byworkflow-0.127.2) (2026-12-25)
 
