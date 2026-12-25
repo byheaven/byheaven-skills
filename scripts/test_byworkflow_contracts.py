@@ -355,23 +355,78 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("skip multi-row boilerplate scorecards", verifier.lower())
 
     def test_dynamic_backpressure_rebound_surplus_and_kill_gate_contracts(self) -> None:
-        manager = (BYWORKFLOW / "skills/manager/SKILL.md").read_text(encoding="utf-8")
-        surplus = (BYWORKFLOW / "skills/manager/references/surplus-quota.md").read_text(encoding="utf-8")
-        project = (BYWORKFLOW / "skills/manager/references/project.md").read_text(encoding="utf-8")
+        manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
+        project_path = BYWORKFLOW / "skills/manager/references/project.md"
+        retired_surplus_path = BYWORKFLOW / "skills/manager/references/surplus-quota.md"
+        surplus_path = BYWORKFLOW / "skills/surplus-quota/SKILL.md"
+        surplus_openai_path = BYWORKFLOW / "skills/surplus-quota/agents/openai.yaml"
+        codebase_pb_path = BYWORKFLOW / "skills/surplus-quota/references/codebase-playbooks.md"
+        evals_pb_path = BYWORKFLOW / "skills/surplus-quota/references/evals-and-workflow.md"
+        research_pb_path = BYWORKFLOW / "skills/surplus-quota/references/research-and-knowledge.md"
 
+        self.assertFalse(
+            retired_surplus_path.exists(),
+            "manager/references/surplus-quota.md must stay retired in favor of single-authority skills/surplus-quota/SKILL.md",
+        )
+        for required in (
+            surplus_path,
+            surplus_openai_path,
+            codebase_pb_path,
+            evals_pb_path,
+            research_pb_path,
+        ):
+            self.assertTrue(required.exists(), f"missing surplus-quota file: {required.relative_to(ROOT)}")
+
+        manager = manager_path.read_text(encoding="utf-8")
+        surplus = surplus_path.read_text(encoding="utf-8")
+        project = project_path.read_text(encoding="utf-8")
+        openai_yaml = surplus_openai_path.read_text(encoding="utf-8")
+
+        self.assertIn("allow_implicit_invocation: true", openai_yaml)
         self.assertNotIn("at most five active tasks", manager.lower())
         self.assertIn("objective physical and engineering backpressure", manager.lower())
         self.assertNotIn("2–3 concurrent tracks", surplus.lower())
         self.assertNotIn("4–5 concurrent tracks", surplus.lower())
         self.assertIn("confirmed quota rebound", surplus.lower())
         self.assertIn("expiring free bonus credits", surplus.lower())
+        self.assertIn("pool-affinity verification", surplus.lower())
         self.assertIn("rolling-weekly pool", surplus.lower())
         self.assertIn("never send dummy ping", surplus.lower())
-        self.assertIn("offline isolated high-compute pools", surplus.lower())
         self.assertIn("95% or more", surplus.lower())
         self.assertIn("98% or more", surplus.lower())
+        self.assertIn("zone 1", surplus.lower())
+        self.assertIn("zone 2", surplus.lower())
+        self.assertIn("zone 3", surplus.lower())
+        self.assertIn("automatic regression circuit breaker", surplus.lower())
+        self.assertIn("caller-prover", surplus.lower())
+        self.assertIn("source-backed reference briefs", surplus.lower())
         self.assertIn("internal kill gate", project.lower())
         self.assertIn("low-frequency thin batching", project.lower())
+        self.assertIn("source-backed reference briefs", project.lower())
+
+        for consumer in (manager_path, project_path):
+            resolved_links = {
+                ((consumer.parent / raw_target).resolve() if raw_target else consumer.resolve(), anchor)
+                for raw_target, anchor in MD_LINK.findall(consumer.read_text(encoding="utf-8"))
+                if not raw_target.startswith(("http://", "https://", "mailto:"))
+            }
+            self.assertIn(
+                (surplus_path.resolve(), ""),
+                resolved_links,
+                f"{consumer.relative_to(ROOT)} must link to single-authority skills/surplus-quota/SKILL.md",
+            )
+
+        surplus_links = {
+            ((surplus_path.parent / raw_target).resolve() if raw_target else surplus_path.resolve(), anchor)
+            for raw_target, anchor in MD_LINK.findall(surplus)
+            if not raw_target.startswith(("http://", "https://", "mailto:"))
+        }
+        for ref_path in (codebase_pb_path, evals_pb_path, research_pb_path):
+            self.assertIn(
+                (ref_path.resolve(), ""),
+                surplus_links,
+                f"surplus-quota/SKILL.md must link to {ref_path.relative_to(ROOT)}",
+            )
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}

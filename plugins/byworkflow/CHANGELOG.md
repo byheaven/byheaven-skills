@@ -1,6 +1,20 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.3...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.128.0...HEAD)
+
+## [0.128.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.3...byworkflow-0.128.0) (2026-12-25)
+
+**Single-Authority `surplus-quota` Skill, Three-Zone Autonomy & Domain Playbooks** — Promoted `manager/references/surplus-quota.md` into a standalone, model-invoked `surplus-quota` skill usable across standing Managers and standalone sessions in any runtime, adding pool-affinity verification, time-window backfill sizing and checkpointing, three-zone autonomy with objective proof/disprover gates and an automatic regression circuit breaker, progressive domain playbooks across codebases/evals/research, and Kill-Gate-filtered source-backed reference briefs for unapproved product inspirations.
+
+### New
+
+- **Standalone `surplus-quota` skill (`skills/surplus-quota/SKILL.md`, `agents/openai.yaml`)** Replaces `manager/references/surplus-quota.md` as the single source of truth for expiring/surplus subscription allowance, authorized expiring free bonus credits, quota rebounds, and rolling-weekly natural ignition (preserving `95%`/`98%` stops, objective backpressure, and the no-dummy-ping rule), while adding pool-affinity checks, backfill window sizing and checkpointing, three-zone autonomy (Zone 1 objectively gated auto PR/merge including shipped-surface pure motion/craft polish and user-owned merged-PR Issue/obsolete-PR cleanup; Zone 2 offline/sandbox prep; Zone 3 hard red lines), anti-slop empty-hand filtering, and an automatic regression circuit breaker
+- **Progressive domain playbooks (`skills/surplus-quota/references/`)** Added `codebase-playbooks.md` (CI/tooling acceleration, two-stage caller-prover slop subtraction, flaky/useless test purge and mutation hardening, repro-gated bug hunting, disprover-gated runtime perf wins, shipped-surface craft polish, user-owned Issue/PR hygiene), `evals-and-workflow.md` (history-to-eval flywheel, single-variable offline rule ablation, unreviewed-PR escape calibration and repo-native benchmarks, harness hygiene), and `research-and-knowledge.md` (primary-source semantic redline and inverse falsification, truth-drift reconciliation, Kill-Gate-filtered source-backed inspiration briefs)
+
+### Improvements
+
+- **Single-authority manager pointers & source-backed inspiration briefs (`skills/manager/SKILL.md`, `skills/manager/references/project.md`, `README.md`)** Retired the duplicate `manager/references/surplus-quota.md` file in favor of relative pointers to `skills/surplus-quota/SKILL.md`, and updated `Exploratory pre-work` so unapproved product/gameplay/reference inspirations produce concise source-backed reference briefs (leaving concrete product proposals to the user) while keeping local-only pre-work for waiting approved or goal-anchored decisions
+- **Contract checks (`scripts/test_byworkflow_contracts.py`)** Verified retirement of `manager/references/surplus-quota.md`, single-authority links from `manager` to `surplus-quota`, implicit invocation metadata, domain playbook links, three-zone autonomy, adversarial disprover, circuit breaker, and source-backed inspiration briefs
 
 ## [0.127.3](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.127.2...byworkflow-0.127.3) (2026-12-25)
 

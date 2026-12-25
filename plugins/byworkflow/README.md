@@ -44,6 +44,10 @@ skills/reframe            4-step domain reframing: ranked verified expert
                           unmentioned dimensions, and rewritten brief
 skills/roundtable         One question to several model families, compared
                           in one saved file (interactive or unattended)
+skills/surplus-quota      Single-authority auto-triggered backfill skill for
+                          expiring/surplus quota, authorized expiring free
+                          credits, rebounds, and rolling-weekly ignition across
+                          codebases, evals, docs, and read-only research
 skills/writing-for-agents How to write skills, rules, and directives agents
                           follow
 agents/worker             Bounded sub-agent slice: code, design, or knowledge
