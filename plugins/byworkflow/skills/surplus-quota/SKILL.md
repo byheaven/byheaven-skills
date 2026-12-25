@@ -1,6 +1,6 @@
 ---
 name: surplus-quota
-description: "Convert expiring or abundant subscription allowance, authorized expiring free bonus credits, quota rebounds, or reset rolling-weekly pools into objectively verified compounding work across codebases, agent evals, documentation, and read-only research without PR spam or paid-credit spillover. Use whenever unused quota approaches reset, a surplus, rebound, or rolling-ignition wakeup fires, or the user asks to put leftover allowance to work."
+description: "Turn expiring/abundant subscription quota, authorized expiring bonus credits, rebounds, or reset rolling pools into verified work. Use on surplus wakeups or user request."
 ---
 
 # Surplus quota

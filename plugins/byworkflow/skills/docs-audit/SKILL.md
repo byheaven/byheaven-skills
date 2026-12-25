@@ -1,6 +1,6 @@
 ---
 name: docs-audit
-description: "Evidence-driven documentation and knowledge-base audit, drift reconciliation, deduplication, and safe cleanup. Use when asked to audit, clean up, tidy, deduplicate, or reorganize repository documentation or a personal Markdown/wikilink knowledge base, check documentation drift against live code or state, or tighten doc hygiene into shrink-only checks."
+description: "Evidence-driven docs and knowledge-base audit, drift reconciliation, dedup, and safe cleanup. Use to audit, tidy, reorganize, or check doc drift."
 ---
 
 # Documentation audit

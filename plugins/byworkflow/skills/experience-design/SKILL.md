@@ -1,6 +1,6 @@
 ---
 name: experience-design
-description: Method for designing human-facing features, UIs, dashboards, and flows that deliver real clarity, finished craft, smart defaults, and ethical red lines matched to the product's Vision and moment. Use when creating, redesigning, or reviewing any interface.
+description: "Human-facing UI, dashboard, and flow craft with smart defaults and ethical red lines. Use when creating, redesigning, or reviewing UI."
 ---
 
 # Experience design

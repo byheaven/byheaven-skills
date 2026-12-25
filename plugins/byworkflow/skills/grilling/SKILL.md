@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or open-stage task. Use automatically whenever an open-ended task has unsettled goal, value, gameplay, or architecture premises, when the user wants to stress-test their thinking, uses any 'grill' trigger phrases, or when a direction owner's rule calls for convergence rounds.
+description: "Relentless design-tree grilling on unsettled plans or open tasks. Use for open goal/value/gameplay/architecture premises, stress-testing, or 'grill'."
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it. In a direction owner's workflow, initial derivation and Grill are one unified convergence loop—simple tasks empty the frontier in one round, while open-ended tasks continue across rounds until no product, value, gameplay, or architecture premise remains silently assumed (never treating a process-route or model choice as clearing the design tree).

@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Build a feedback loop for a hard or performance bug, and classify every bug already observed by a user or production. Use when a defect resists the first obvious fix, reproduces intermittently, spans component boundaries, or has escaped to a user or production; reach for it early, so the loop decides where to look.
+description: "Feedback-loop diagnosis for hard/perf bugs and escape classification. Use for stubborn, intermittent, cross-boundary, or user/production bugs."
 ---
 
 # Diagnosing Bugs

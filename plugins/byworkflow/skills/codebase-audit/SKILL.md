@@ -1,6 +1,6 @@
 ---
 name: codebase-audit
-description: "Evidence-driven codebase health audit and targeted technical-debt removal. Use when asked to review a repository or subsystem for technical debt, architectural drift, dead code, hotspots, or best-practice gaps, or when executing an authorized structural cleanup and encoding its guardrail into repository checks."
+description: "Evidence-driven codebase health audit and targeted tech-debt removal. Use to review debt, drift, dead code, or hotspots, or run structural cleanup."
 ---
 
 # Codebase audit

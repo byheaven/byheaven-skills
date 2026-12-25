@@ -1,6 +1,6 @@
 ---
 name: ai-evals
-description: "Method for building, auditing, and iteratively improving AI/LLM evaluation suites without overfitting or grader drift. Use when creating an eval for a model-powered flow, auditing an existing benchmark before trusting its scores, or hillclimbing prompts, tools, models, or parameters against measured quality, cost, or latency."
+description: "Build, audit, or hillclimb AI/LLM eval suites without overfitting or grader drift. Use when creating, auditing, or optimizing model-powered evals."
 ---
 
 # AI Evals
