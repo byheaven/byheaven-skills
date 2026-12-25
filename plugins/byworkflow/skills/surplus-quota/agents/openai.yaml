@@ -1,0 +1,6 @@
+interface:
+  display_name: "Surplus Quota"
+  short_description: "Convert expiring or surplus quota into objectively verified compounding work across codebases, evals, docs, and research"
+
+policy:
+  allow_implicit_invocation: true
