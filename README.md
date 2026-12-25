@@ -26,6 +26,7 @@ Pi, and Grok Bot all run them; `cache-timer` is the one Claude Code-only extensi
   - **ai-evals** — Build, audit, and iteratively improve AI/LLM evaluation suites without overfitting or grader drift
   - **reframe** — Teach expert domain terms with verified citations, test neighboring-field analogies and break points, surface unmentioned dimensions, and rewrite your description
   - **roundtable** — Ask several model families the same question and compare their answers (interactive or unattended when invoked by you, a routine, or a Manager)
+  - **surplus-quota** — Convert expiring or abundant subscription quota, authorized expiring free bonus credits, quota rebounds, or reset rolling-weekly pools into objectively verified compounding work without PR spam or paid-credit spillover
 - **cache-timer** (Claude Code only) — Claude Code mod: prompt-cache countdown in a status line under the prompt, with Claude Code's own idle compaction, its threshold, and the expiry notification set from `/cache-timer`
 - **newproject** — Self-contained full project setup: scaffolding, CI, linting, release automation, GitHub repo config, dependency management, and security scanning
 

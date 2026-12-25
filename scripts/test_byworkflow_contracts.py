@@ -398,6 +398,8 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("zone 2", surplus.lower())
         self.assertIn("zone 3", surplus.lower())
         self.assertIn("automatic regression circuit breaker", surplus.lower())
+        self.assertIn("durable record", surplus.lower())
+        self.assertIn("act-first, report-after limits", surplus.lower())
         self.assertIn("caller-prover", surplus.lower())
         self.assertIn("source-backed reference briefs", surplus.lower())
         self.assertIn("internal kill gate", project.lower())
@@ -421,6 +423,11 @@ class ByworkflowContractsTest(unittest.TestCase):
             for raw_target, anchor in MD_LINK.findall(surplus)
             if not raw_target.startswith(("http://", "https://", "mailto:"))
         }
+        self.assertIn(
+            ((BYWORKFLOW / "skills/task-owner/references/repo-integration.md").resolve(), "merge-authorization"),
+            surplus_links,
+            "surplus-quota/SKILL.md must link Zone 1 merges to repo-integration.md#merge-authorization",
+        )
         for ref_path in (codebase_pb_path, evals_pb_path, research_pb_path):
             self.assertIn(
                 (ref_path.resolve(), ""),

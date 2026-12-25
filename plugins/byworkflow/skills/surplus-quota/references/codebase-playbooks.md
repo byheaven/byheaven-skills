@@ -41,10 +41,10 @@ Load when spending surplus or expiring quota on a Git code repository. Always wo
 
 ## 6. Shipped-surface pure motion and visual craft polish
 
-- **Signal:** Noticeable animation jank, layout shift, inconsistent spacing/contrast, or rough tactile feedback on **already-shipped** screens.
-- **Method:** Polish pure micro-motion, physics, visual rhythm, and obvious visual defects without altering feature scope, user flows, or information architecture. Verify on the real running app or browser via [`qa`](../../qa/SKILL.md) (5-second blind scan on full renders across themes/viewports, reduced-motion respect, smooth frame pacing, zero blocking of primary actions, zero regret/anxiety triggers).
-- **Zone & gates:** Zone 1 when strictly confined to shipped-surface visual/motion polish verified at the real runtime. Any flow, copy-system, or new-feature change belongs in Zone 2.
-- **Discard when:** Real-runtime blind verification does not show a clear craft improvement or introduces layout/interaction regression.
+- **Signal:** Noticeable animation jank, rough tactile feedback, or demonstrable visual defects (layout shift, clipping, overlap, broken contrast) on **already-shipped** screens.
+- **Method:** Polish pure micro-motion, physics, tactile feel, and demonstrable visual defects without altering feature scope, user flows, information architecture, or subjective aesthetic restyling. Verify on the real running app or browser via [`qa`](../../qa/SKILL.md) (5-second blind scan on full renders across themes/viewports, reduced-motion respect, smooth frame pacing, zero blocking of primary actions, zero regret/anxiety triggers).
+- **Zone & gates:** Zone 1 when strictly confined to shipped-surface motion, tactile feel, and demonstrable visual defect fixes verified at the real runtime. Subjective restyling, flow, copy-system, or new-feature changes belong in Zone 2.
+- **Discard when:** Real-runtime blind verification does not show a clear improvement or introduces layout/interaction regression.
 
 ## 7. User-owned obsolete Issue and PR hygiene
 
