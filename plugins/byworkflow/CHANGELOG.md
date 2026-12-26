@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.1...HEAD)
+
+## [0.130.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.0...byworkflow-0.130.1) (2026-12-25)
+
+### Bug Fixes
+
+- **Manager guidance** Restored the link to the task owner's verification and completion instructions for work the Manager handles directly.
 
 ## [0.130.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.129.1...byworkflow-0.130.0) (2026-12-25)
 

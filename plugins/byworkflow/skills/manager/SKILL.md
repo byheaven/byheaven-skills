@@ -33,7 +33,7 @@ Claim before production, record owner, writer and working link, and follow [Task
 
 - **Project work.** Route open or multi-step requests as `Goal: open (Grill first)` with only verbatim user words and hard bounds. The executing owner investigates read-only, runs [Grill](../task-owner/references/direction.md#grill) directly with the user and delivers on confirmation. A process or model pick leaves the Goal open. Preserve a genuinely settled `Goal: locked` under [Handoff](../task-owner/references/direction.md#handoff). Apply [packet rules](../task-owner/references/production.md#topology) even to exploratory pre-work and isolate repository work.
 - **Read-only research child.** For required synthesis (routines, cross-project triage, comparisons) or an unreachable user, dispatch read-only `worker` probes. Keep project questions with the executing owner until direct contact is available.
-- **You.** Keep single-step quick edits and your own records, judgments, and reports under `task-owner` Evidence and Closure.
+- **You.** Keep single-step quick edits and your own records, judgments, and reports under [task-owner](../task-owner/SKILL.md) Evidence and Closure.
 
 Send follow-ups/rework to the prior session while it can continue (per [Fresh execution context](../task-owner/references/production.md#fresh-execution-context)); open a new session for independent judgment or failed resume. Route cross-machine or other-family work appropriately.
 

@@ -48,6 +48,10 @@ class ByworkflowContractsTest(unittest.TestCase):
             self.assertIn("Goal: open (Grill first)", text, f"{rel} missing open-Goal dispatch tag")
             self.assertIn("Goal: locked", text, f"{rel} missing locked-Goal dispatch tag")
 
+    def test_manager_links_to_task_owner_for_retained_work(self) -> None:
+        manager = (BYWORKFLOW / "skills/manager/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("../task-owner/SKILL.md", {path for path, _ in MD_LINK.findall(manager)})
+
     def test_dispatch_packet_authority_and_consumers(self) -> None:
         production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
         production = production_path.read_text(encoding="utf-8")
