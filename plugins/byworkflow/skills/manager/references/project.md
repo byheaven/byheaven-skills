@@ -4,7 +4,7 @@ These are the project-driving methods of a Manager.
 
 ## Handoff receipt
 
-The direction owner hands a project's work to its Manager. Receive the handoff as the task-owner skill's direction reference says: check it against live authority with safe read-only investigation rather than re-confirming it with the user, then open Delivery at its Delivery gate, sending one precise question for a gap, a contradiction with live state, or an open owner decision. A park or queue request in the handoff creates only that record in the project's task store, as [Taking work](../SKILL.md#taking-work) says.
+Route open project requests directly to one executing `task-owner` for Grill with the user under [Dispatching](../SKILL.md#dispatching). For a settled `Goal: locked`, check the handoff against live authority without asking the user to repeat a decision. Pause and return contaminated packets for a clean resend under [Handoff](../../task-owner/references/direction.md#handoff). A request to park or queue work creates only the record under [Taking work](../SKILL.md#taking-work).
 
 ## Standing delivery mandate
 

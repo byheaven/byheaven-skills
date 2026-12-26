@@ -1,10 +1,9 @@
 # byworkflow
 
 `byworkflow` packages one project-collaboration method for any agent host that
-loads skills. The `task-owner` role and checklist are the delivery method of any session that
-owns a task: it locks the task's Intent, or takes one the direction owner (the
-conversation where you settle project direction) hands over with your explicit
-authorization, and delivers evidence through its [completion boundary](skills/task-owner/SKILL.md#records-and-closure).
+loads skills. The executing `task-owner` settles open project questions directly
+with you, preserves decisions you have already authorized, and delivers evidence
+through its [completion boundary](skills/task-owner/SKILL.md#records-and-closure).
 The `manager` skill adds the duties of a project's
 Manager, which exists only where your deployment's own instructions name one.
 
@@ -19,8 +18,8 @@ skills/task-owner         The task owner role and its checklist: Intake,
                           integration, and the capabilities a host
                           provides
 skills/manager            A project's Manager: holds the project's outcome,
-                          judges what moves it most, dispatches settled
-                          work to task owners, does only quick work itself,
+                          judges what moves it most, routes project work
+                          to task owners, does only quick work itself,
                           takes over stuck work and recommends; handoff
                           receipt, mandate, sizing, peers
 skills/code-production    Code editing and checking method
@@ -135,7 +134,7 @@ under the Apache-2.0 license, stripped of host and SDK coupling for cross-runtim
 ## Usage
 
 Each role has one definition. `skills/task-owner` owns one task, `skills/manager`
-drives a project and dispatches settled work to task owners under that skill's dispatch rules,
+drives a project and routes work to task owners under its [dispatch rules](skills/manager/SKILL.md#dispatching),
 `agents/worker` produces one bounded slice,
 and `agents/verifier` judges it. Roles a session holds for its whole life are
 skills so every host can load them; worker and verifier are agents because they

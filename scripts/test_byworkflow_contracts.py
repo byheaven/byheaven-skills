@@ -48,14 +48,16 @@ class ByworkflowContractsTest(unittest.TestCase):
             self.assertIn("Goal: open (Grill first)", text, f"{rel} missing open-Goal dispatch tag")
             self.assertIn("Goal: locked", text, f"{rel} missing locked-Goal dispatch tag")
 
-    def test_stage1_blind_vs_post_grill_and_autonomous_prework_preserved(self) -> None:
+    def test_dispatch_packet_authority_and_consumers(self) -> None:
         production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
         production = production_path.read_text(encoding="utf-8")
         self.assertIn("4 raw slots", production)
-        self.assertIn("concise Grill direction summary", production)
+        self.assertNotIn("GrillSummary", production)
+        self.assertIn("### Dispatch packets", production)
 
         for consumer in (
             BYWORKFLOW / "agents/worker.md",
+            BYWORKFLOW / "skills/manager/SKILL.md",
             BYWORKFLOW / "skills/task-owner/references/direction.md",
             BYWORKFLOW / "skills/experience-design/SKILL.md",
             BYWORKFLOW / "skills/task-owner/references/review-presentation.md",

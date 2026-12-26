@@ -73,8 +73,10 @@ A **leading word** is a compact concept already in pretraining (_lesson_, _fog o
 
 ## Pruning
 
-- **Check the codebase before adding prose.** Agents imitate patterns in the repository—stale workarounds, copy-pasted hacks, and suppression comments teach stronger lessons than any rule file. Before adding prose to curb a recurring mistake, inspect the codebase first; when living bad precedent or a reliably checkable deterministic gap exists, clean the source or add a CI/lint guard instead of patching with prose.
-- **Single source of truth:** keep each meaning in one authoritative place stating only current truth; link from elsewhere without competing summaries (unlike a leading word, which repeats a token, never a definition).
+On substantive rule edits or pruning, grow the deployment's persistent rule-regression dataset with sanitized cases covering the change. Run it against the prior and proposed rules. Compare actual behavior, retain counterexamples and report regressions or missing evidence before landing.
+
+- **Check the codebase first.** Remove bad precedents and close deterministic gaps in code or CI before adding prose.
+- **Single source of truth:** state each rule once and link to it. A leading word may recur without repeating the definition.
 - **Leave the environment uncached:** do not copy cheap one-file or one-command lookups (`package.json`, directory layout, `--help`). Cache only what the agent cannot find by looking: unwritten conventions, rationale, and hidden gotchas.
 - **Cut sediment while preserving complete propositions:** check every line for active relevance; remove mere exposition, stale rules, and branches that belong behind a pointer before sediment buries live rules. Smaller word count alone is not an improvement—before trimming any passage, identify every factual proposition (actor/action, condition/timing/ordering, modality `must`/`may`/`never`, negative guarantees and exceptions, ownership, side effects, failure modes, and consequences) and cut only when every load-bearing clause survives.
 - **No unapproved static mechanical caps:** never add static mechanical caps on rules or workflows—byte, word, line, paragraph, or fixed-round limits, prose shrink-only gates, or blanket rule/repo freezes—without explicit user approval naming the concrete risk and exit condition (real external platform, billing, and security limits are separate). Judge rules by effectiveness, harm, and real-world usage rather than total prose length.

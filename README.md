@@ -13,7 +13,7 @@ Pi, and Grok Bot all run them; `cache-timer` is the one Claude Code-only extensi
 
 ## Skills
 
-- **byworkflow** — Project delivery role: take a locked, authorized Intent from the direction owner, deliver, verify independently with sub-agents. Also bundles:
+- **byworkflow** — The task owner settles open project questions directly with you, delivers the work and uses sub-agents for independent verification. Also bundles:
   - **grilling** — Question rounds that stress-test a plan or idea until it converges
   - **writing-for-agents** — How to write skills, rules, and directives that agents follow
   - **experience-design** — Design what a person experiences, from the job and journey down to screens and their words

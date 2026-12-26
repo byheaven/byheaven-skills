@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.129.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.0...HEAD)
+
+## [0.130.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.129.1...byworkflow-0.130.0) (2026-12-25)
+
+### Improvements
+
+- **Direct project conversations** The person doing the work clarifies open choices with you. Managers pass along your words and constraints without adding a preferred direction.
+- **Independent choices** A request for shorter copy leaves visual style open. Receivers return handoffs that introduce unsupported instructions and wait for a clean replacement.
+- **Rule changes** Authors add sanitized cases to the deployment's regression suite and compare behavior before and after substantive changes or pruning.
 
 ## [0.129.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.129.0...byworkflow-0.129.1) (2026-12-25)
 

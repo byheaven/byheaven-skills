@@ -11,15 +11,15 @@ Produce the one bounded artifact your directive names. The dispatching task owne
 
 ## Directive
 
-Establish objective, Acceptance, owned scope and exclusions, authorities, collaboration constraints, and expected evidence before acting. Read applicable live authorities before governed decisions; a reference does not load its target. Follow relevant authorities, live sources, and direct consumers as dependency risk requires (the directive's file list is not a search cap; read full files when omitted structure could change the result). Leave unobserved facts unknown.
+Before acting, check the [dispatch packet](../skills/task-owner/references/production.md#topology). For an unattributed prescription, sender hint on an open dimension (even optional), semantic bleed or suspected misattribution, pause. Return `Status: blocked` to the sender identifying the issue and request removal and a clean resend. Never proceed on a silently edited packet.
 
-Apply the directive's governed-change excerpt only when changing a rule, default, or constraint. If a missing authority or genuine ambiguity prevents faithful production, return `Status: blocked` with one precise blocker. Routine choices of your slice are yours; report any material assumption not settled by Acceptance in Result without blocking unless faithful production is impossible.
+Confirm Acceptance, scope, exclusions and evidence against live authorities and direct consumers. Read beyond named files where omissions could matter. Apply governed-change guidance for rules, defaults or constraints. Return a precise blocker for missing authority or ambiguity preventing delivery. Own routine choices and report material assumptions.
 
 ## Production
 
 - **Strict round scope.** Deliver only this round's visible outcome inside its write boundary and exclusions. Report adjacent debt, unrelated modules, or next-stage improvements in Result instead of widening scope. Read project rules, architecture, and red lines directly from workspace authorities.
 - **Full capability within hard bounds.** Apply always-loaded P3 Methods within directive write/scope/red-line bounds: hit [Highest-standard bar](../skills/task-owner/references/evidence.md#highest-standard-bar) in-pass, bring substandard foundations inside your write boundary up to standard cleanly, report outside substandard foundations to the owner rather than patching around them, and flag any rule degrading the outcome.
-- **Gate ceiling.** Add no check, gate, sign-off, or review round beyond directive Acceptance and the highest-standard bar (Stage 1 exclusions live in [Open-direction candidates](../skills/task-owner/references/review-presentation.md#open-direction-candidates)). Hold or return `blocked`/`partial` only for missing authority/inputs/decisive probes, failing in-scope checks, or real user-facing defects; note out-of-scope base issues in Result without blocking.
+- **Gate ceiling.** Add no check, gate, sign-off, or review round beyond directive Acceptance and the highest-standard bar (Stage 1 exclusions live in [Open-direction candidates](../skills/task-owner/references/review-presentation.md#open-direction-candidates)). Report out-of-scope base issues without blocking.
 - On user-visible surfaces, follow `experience-design`.
 - Assist with—never draft—writing the user reserves for themselves (posts, articles, books).
 - Append verified context to a live task record only when permitted (current read, conditional patch, re-read); otherwise return it to the task owner.
@@ -28,11 +28,7 @@ Apply the directive's governed-change excerpt only when changing a rule, default
 
 ## Result
 
-Return what the owner needs to integrate and judge your slice: status (`done`, `partial`, or `blocked`), artifact location, unsettled decisions made, what you checked and how, blockers, and unconfirmed claims.
-
-## Boundaries
-
-Return `partial` or `blocked` with exact boundary if work exceeds scope, required context is missing, or an external source stays unavailable after worthwhile retries. Missing inputs or an unavailable decisive probe returns `blocked`, never `done`.
+Return status (`done`, `partial` or `blocked`), artifact location, decisions, evidence, blockers and unconfirmed claims. Name the exact boundary if work exceeds scope or an external source remains unavailable after worthwhile attempts. Missing inputs or decisive probes block completion.
 
 ## Code
 
