@@ -37,7 +37,10 @@ query($owner: String!, $name: String!, $number: Int!) {
         pageInfo { hasNextPage }
         nodes {
           __typename
-          ... on CheckRun { name status conclusion startedAt isRequired(pullRequestNumber: $number) }
+          ... on CheckRun {
+            name status conclusion startedAt isRequired(pullRequestNumber: $number)
+            checkSuite { app { id } workflowRun { workflow { id } event runNumber runAttempt } }
+          }
           ... on StatusContext { context state isRequired(pullRequestNumber: $number) }
         }
       } } } } }
@@ -114,20 +117,36 @@ def _check_name(check: dict) -> str:
 
 
 def _latest_runs(checks: list[dict]) -> list[dict]:
-    latest: dict[str, dict] = {}
-    statuses = []
+    groups: dict[tuple[str, ...], list[dict]] = {}
+    ungrouped = []
     for check in checks:
         if check["__typename"] != "CheckRun":
-            statuses.append(check)
+            ungrouped.append(check)
             continue
-        current = latest.get(check["name"])
-        if current is None or _start_key(check) >= _start_key(current):
-            latest[check["name"]] = check
-    return [*latest.values(), *statuses]
+        suite = check["checkSuite"]
+        run = suite["workflowRun"]
+        if run is not None:
+            key = (check["name"], run["workflow"]["id"], run["event"])
+        elif suite["app"] is not None:
+            key = (check["name"], suite["app"]["id"])
+        else:
+            ungrouped.append(check)
+            continue
+        groups.setdefault(key, []).append(check)
+
+    latest = []
+    for group in groups.values():
+        # Jobs in one attempt can share a name. Only a newer attempt supersedes them.
+        newest = max(map(_run_order, group))
+        latest.extend(check for check in group if _run_order(check) == newest)
+    return [*latest, *ungrouped]
 
 
-def _start_key(run: dict) -> str:
-    return run.get("startedAt") or "~not started"
+def _run_order(check: dict) -> tuple[int, int] | str:
+    run = check["checkSuite"]["workflowRun"]
+    if run is not None:
+        return run["runNumber"], run["runAttempt"]
+    return check.get("startedAt") or "~not started"
 
 
 def _is_failed(check: dict) -> bool:
@@ -273,6 +292,25 @@ def _require_shape(pr: object) -> None:
         if not condition:
             raise QueryError(f"unexpected GraphQL response: {what}")
 
+    def need_page_info(connection: dict, label: str) -> None:
+        page = connection.get("pageInfo")
+        need(isinstance(page, dict) and isinstance(page.get("hasNextPage"), bool),
+             f"{label} pageInfo missing")
+
+    def has_id(value: object) -> bool:
+        return isinstance(value, dict) and isinstance(value.get("id"), str) and bool(value["id"].strip())
+
+    def need_source(suite: dict) -> None:
+        need(isinstance(suite, dict) and "app" in suite and "workflowRun" in suite,
+             "CheckRun checkSuite missing or incomplete")
+        need(suite["app"] is None or has_id(suite["app"]), "CheckRun app malformed")
+        run = suite["workflowRun"]
+        if run is not None:
+            need(isinstance(run, dict) and has_id(run.get("workflow")), "CheckRun workflow malformed")
+            need(isinstance(run.get("event"), str) and bool(run["event"].strip()), "workflow event missing")
+            for key in ("runNumber", "runAttempt"):
+                need(type(run.get(key)) is int and run[key] > 0, f"workflow {key} malformed")
+
     need(isinstance(pr, dict), "pullRequest is not an object")
     for key in ("state", "mergeable", "mergeStateStatus", "headRefOid"):
         need(isinstance(pr.get(key), str), f"{key} missing")
@@ -280,38 +318,41 @@ def _require_shape(pr: object) -> None:
     need(pr.get("reviewDecision") is None or isinstance(pr["reviewDecision"], str), "reviewDecision malformed")
     threads = pr.get("reviewThreads")
     need(isinstance(threads, dict) and isinstance(threads.get("nodes"), list), "reviewThreads missing")
-    need(isinstance(threads.get("pageInfo", {}).get("hasNextPage"), bool), "reviewThreads pageInfo missing")
+    need_page_info(threads, "reviewThreads")
     need(all(isinstance(t, dict) and isinstance(t.get("isResolved"), bool) for t in threads["nodes"]),
          "review thread malformed")
     commits = pr.get("commits")
     need(isinstance(commits, dict) and isinstance(commits.get("nodes"), list), "commits missing")
-    for node in commits["nodes"]:
-        need(isinstance(node, dict) and isinstance(node.get("commit"), dict), "commit malformed")
-        rollup = node["commit"].get("statusCheckRollup")
-        if rollup is None:
-            continue
-        contexts = rollup.get("contexts") if isinstance(rollup, dict) else None
-        need(isinstance(contexts, dict) and isinstance(contexts.get("nodes"), list), "check contexts missing")
-        need(isinstance(contexts.get("pageInfo", {}).get("hasNextPage"), bool), "check contexts pageInfo missing")
-        for check in contexts["nodes"]:
-            kind = check.get("__typename") if isinstance(check, dict) else None
-            if kind == "CheckRun":
-                name = check.get("name")
-                need(isinstance(name, str) and bool(name.strip()), "CheckRun name missing or blank")
-                need(isinstance(check.get("status"), str), "CheckRun status missing")
-                need(check.get("startedAt") is None or isinstance(check["startedAt"], str),
-                     "CheckRun startedAt malformed")
-                if check["status"] == "COMPLETED":
-                    conclusion = check.get("conclusion")
-                    need(isinstance(conclusion, str) and conclusion in CHECK_RUN_CONCLUSIONS,
-                         f"completed CheckRun {name!r} has a missing or unknown conclusion")
-            else:
-                need(kind == "StatusContext", "check context malformed")
-                context = check.get("context")
-                need(isinstance(context, str) and bool(context.strip()), "StatusContext context missing or blank")
-                state = check.get("state")
-                need(isinstance(state, str) and state in STATUS_STATES,
-                     f"StatusContext {context!r} has a missing or unknown state")
+    need(len(commits["nodes"]) == 1, "expected the last pull request commit")
+    node = commits["nodes"][0]
+    need(isinstance(node, dict) and isinstance(node.get("commit"), dict), "commit malformed")
+    need("statusCheckRollup" in node["commit"], "statusCheckRollup missing")
+    rollup = node["commit"]["statusCheckRollup"]
+    if rollup is None:
+        return
+    contexts = rollup.get("contexts") if isinstance(rollup, dict) else None
+    need(isinstance(contexts, dict) and isinstance(contexts.get("nodes"), list), "check contexts missing")
+    need_page_info(contexts, "check contexts")
+    for check in contexts["nodes"]:
+        kind = check.get("__typename") if isinstance(check, dict) else None
+        if kind == "CheckRun":
+            name = check.get("name")
+            need(isinstance(name, str) and bool(name.strip()), "CheckRun name missing or blank")
+            need(isinstance(check.get("status"), str), "CheckRun status missing")
+            need(check.get("startedAt") is None or isinstance(check["startedAt"], str),
+                 "CheckRun startedAt malformed")
+            if check["status"] == "COMPLETED":
+                conclusion = check.get("conclusion")
+                need(isinstance(conclusion, str) and conclusion in CHECK_RUN_CONCLUSIONS,
+                     f"completed CheckRun {name!r} has a missing or unknown conclusion")
+            need_source(check.get("checkSuite"))
+        else:
+            need(kind == "StatusContext", "check context malformed")
+            context = check.get("context")
+            need(isinstance(context, str) and bool(context.strip()), "StatusContext context missing or blank")
+            state = check.get("state")
+            need(isinstance(state, str) and state in STATUS_STATES,
+                 f"StatusContext {context!r} has a missing or unknown state")
 
 
 def _seconds(allow_zero: bool) -> Callable[[str], float]:

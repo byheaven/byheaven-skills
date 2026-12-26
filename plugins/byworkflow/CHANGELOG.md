@@ -1,6 +1,13 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.129.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.129.1...HEAD)
+
+## [0.129.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.129.0...byworkflow-0.129.1) (2026-12-25)
+
+### Bug Fixes
+
+- **Pull request checks** A passing job can no longer hide a failed or pending job of the same name from another workflow, event, or app. The wait command uses the latest workflow run and attempt even when an older job starts late.
+- **Incomplete check data** The wait command returns `QUERY_FAILED` for missing commit, pagination, or check source data. A pull request with no registered checks can still be ready.
 
 ## [0.129.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.128.1...byworkflow-0.129.0) (2026-12-25)
 

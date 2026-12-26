@@ -5,12 +5,23 @@ import sys
 import tempfile
 import time
 import unittest
+from itertools import product
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 # `python3 -I` leaves the script's directory off sys.path; add it for the sibling module.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pr_wait  # noqa: E402
+
+
+def workflow_suite(workflow="ci", event="pull_request", number=1, attempt=1):
+    return {
+        "app": {"id": "actions"},
+        "workflowRun": {
+            "workflow": {"id": workflow}, "event": event,
+            "runNumber": number, "runAttempt": attempt,
+        },
+    }
 
 
 def make_pr(
@@ -29,6 +40,7 @@ def make_pr(
             "name": "build",
             "status": "COMPLETED",
             "conclusion": "SUCCESS",
+            "checkSuite": {"app": {"id": "ci"}, "workflowRun": None},
             "isRequired": True,
             **check,
         }
@@ -287,10 +299,11 @@ class WaitTests(unittest.TestCase):
         fetch.assert_not_called()
 
     def test_deadline_precedes_a_late_query_result(self):
-        for result in (make_pr(), make_pr(state="MERGED"), pr_wait.QueryError("query failed")):
-            with self.subTest(result=result):
+        results = (make_pr(), make_pr(state="MERGED"), pr_wait.QueryError("query failed"))
+        for elapsed, result in product((1, 2), results):
+            with self.subTest(elapsed=elapsed, result=result):
                 def fetch(*args):
-                    self.clock.sleep(2)
+                    self.clock.sleep(elapsed)
                     if isinstance(result, Exception):
                         raise result
                     return result
@@ -462,6 +475,33 @@ class MainTests(unittest.TestCase):
 
 
 class BoundaryRegressionTests(unittest.TestCase):
+    def replay_once(self, pr):
+        raw = json.dumps({"data": {"repository": {"pullRequest": pr}}})
+        with patch("pr_wait._gh", return_value=raw), patch("sys.stdout", new_callable=io.StringIO) as stdout:
+            code = pr_wait.main(["o/r#42", "--once"])
+        result = json.loads(stdout.getvalue())
+        self.assertEqual(result["exit"], code)
+        return result
+
+    def test_partial_rollup_cannot_report_ready_or_break_json_output(self):
+        threads = make_pr()
+        threads["reviewThreads"]["pageInfo"] = None
+        checks = make_pr()
+        checks["commits"]["nodes"][0]["commit"]["statusCheckRollup"]["contexts"]["pageInfo"] = None
+        for pr in (threads, checks, make_pr(commits={"nodes": []}), make_pr(commits={"nodes": [{"commit": {}}]})):
+            with self.subTest(pr=pr):
+                result = self.replay_once(pr)
+                self.assertEqual((result["verdict"], result["exit"]), ("QUERY_FAILED", 7))
+        self.assertEqual(self.replay_once(make_pr(no_rollup=True))["verdict"], "READY")
+
+    def test_malformed_check_source_is_a_query_error(self):
+        for suite in (None, {}, {"app": {"id": []}, "workflowRun": None},
+                      workflow_suite(workflow=None), workflow_suite(event=""),
+                      workflow_suite(number=None), workflow_suite(attempt=True)):
+            with self.subTest(suite=suite):
+                result = self.replay_once(make_pr(check_runs=({"checkSuite": suite},)))
+                self.assertEqual((result["verdict"], result["exit"]), ("QUERY_FAILED", 7))
+
     def test_once_rejects_malformed_check_contexts(self):
         run = {"__typename": "CheckRun", "status": "COMPLETED"}
         status = {"__typename": "StatusContext"}
@@ -523,6 +563,7 @@ class BoundaryRegressionTests(unittest.TestCase):
     def test_valid_check_runs_pass_the_boundary(self):
         for check, expected in (
             ({}, "READY"),
+            ({"checkSuite": workflow_suite()}, "READY"),
             ({"conclusion": "SKIPPED"}, "READY"),
             ({"conclusion": "NEUTRAL"}, "READY"),
             ({"conclusion": "FAILURE"}, "CHECKS_FAILED"),
@@ -536,6 +577,36 @@ class BoundaryRegressionTests(unittest.TestCase):
 
 
 class SupersededRunTests(unittest.TestCase):
+    def test_same_name_is_not_proof_of_a_rerun(self):
+        failed = {"conclusion": "FAILURE", "startedAt": "2026-01-01T00:00:01Z"}
+        passed = {"startedAt": "2026-01-01T00:00:02Z"}
+        for first, second, expected in (
+            (workflow_suite(), workflow_suite(event="push", number=2), "CHECKS_FAILED"),
+            (workflow_suite(), workflow_suite(workflow="deploy", number=2), "CHECKS_FAILED"),
+            (workflow_suite(), workflow_suite(), "CHECKS_FAILED"),
+            ({"app": None, "workflowRun": None}, {"app": None, "workflowRun": None}, "CHECKS_FAILED"),
+            (workflow_suite(), workflow_suite(attempt=2), "READY"),
+            (workflow_suite(), workflow_suite(number=2), "READY"),
+            ({"app": {"id": "a"}, "workflowRun": None},
+             {"app": {"id": "b"}, "workflowRun": None}, "CHECKS_FAILED"),
+        ):
+            runs = ({**failed, "checkSuite": first}, {**passed, "checkSuite": second})
+            for order in (runs, runs[::-1]):
+                with self.subTest(runs=order):
+                    pr = make_pr(check_runs=order, mergeStateStatus="UNSTABLE")
+                    self.assertEqual(pr_wait.classify(pr).name, expected)
+
+    def test_superseded_run_starting_late_cannot_hide_current_work(self):
+        old = {"checkSuite": workflow_suite(), "startedAt": "2026-01-01T00:00:02Z"}
+        current = {"checkSuite": workflow_suite(number=2), "startedAt": "2026-01-01T00:00:01Z"}
+        for result, expected in (
+            ({"conclusion": "FAILURE"}, "CHECKS_FAILED"),
+            ({"status": "IN_PROGRESS", "conclusion": None}, "PENDING"),
+        ):
+            with self.subTest(result=result):
+                pr = make_pr(check_runs=(old, {**current, **result}))
+                self.assertEqual(pr_wait.classify(pr).name, expected)
+
     def test_a_cancelled_run_superseded_by_a_later_success_is_not_a_failure(self):
         pr = make_pr(check_runs=(
             {"name": "Judge line", "conclusion": "CANCELLED", "startedAt": "2026-10-17T02:37:48Z"},

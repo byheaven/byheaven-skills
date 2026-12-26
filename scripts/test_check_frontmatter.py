@@ -77,6 +77,7 @@ class CheckFrontmatterTest(unittest.TestCase):
 
     def test_frontmatter_requires_a_mapping_with_both_fields(self):
         blocks = ("# comment only", "null", "false", "0", '""', "[]", "foo: bar",
+                  "name: first\nname: second\ndescription: valid",
                   "name: valid\ndescription: '  '", "name: false\ndescription: valid")
         for index, block in enumerate(blocks):
             self.write(f"plugins/a/agents/{index}.md", f"---\n{block}\n---\n")
