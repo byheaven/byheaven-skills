@@ -54,9 +54,10 @@ def scan(root):
         if b"\0" in data:
             continue  # binary asset
         rel = path.relative_to(root)
-        shared = (rel.parts[2] in ("skills", "agents") and path not in adapter
+        section = rel.parts[2] if len(rel.parts) > 2 else None
+        shared = (section in ("skills", "agents") and path not in adapter
                   and not LICENSE.match(path.name))
-        role = rel.parts[2] == "agents" and len(rel.parts) == 4
+        role = section == "agents" and len(rel.parts) == 4
         lines = data.decode("utf-8", "replace").splitlines()
         frontmatter = 0
         if role and lines and lines[0] == "---":

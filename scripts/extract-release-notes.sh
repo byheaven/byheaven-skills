@@ -19,12 +19,12 @@ if [[ -z "$VERSION_TAG" ]]; then
   exit 1
 fi
 
-# Extract semver from tag: handles 'newproject-1.2.0', 'v1.2.0', '1.2.0'
-VERSION=$(echo "$VERSION_TAG" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
-if [[ -z "$VERSION" ]]; then
-  echo "❌ Could not extract semver from tag: $VERSION_TAG" >&2
+# Match the same version suffix as the release workflow.
+if [[ ! "$VERSION_TAG" =~ ([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+  echo "❌ Release tag must end in x.y.z: $VERSION_TAG" >&2
   exit 1
 fi
+VERSION=${BASH_REMATCH[1]}
 
 CHANGELOG_FILE="${CHANGELOG_FILE:-CHANGELOG.md}"
 OUTPUT_FILE="${OUTPUT_FILE:-RELEASE_NOTES.md}"
@@ -97,14 +97,9 @@ fi
 
 echo "✅ Extracted release notes for ${VERSION} → ${OUTPUT_FILE}"
 
-# Extract the first bold line (**...**) as the release title
-BOLD_LINE=$(grep -m 1 '^\*\*[^*]' "$OUTPUT_FILE" || true)
-if [[ -n "$BOLD_LINE" ]]; then
-  # Strip leading/trailing ** markers
-  TITLE=$(echo "$BOLD_LINE" | sed 's/^\*\*//; s/\*\*.*//')
-  echo "$TITLE" > "$TITLE_FILE"
+if [[ -s "$TITLE_FILE" ]]; then
+  IFS= read -r TITLE < "$TITLE_FILE"
   echo "✅ Extracted release title → ${TITLE_FILE}: ${TITLE}"
 else
-  : > "$TITLE_FILE"
   echo "ℹ️  No bold headline found; ${TITLE_FILE} left empty (release will use tag name)"
 fi

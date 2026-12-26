@@ -36,7 +36,7 @@ try {
 
 const failures = [];
 for (const file of files) {
-  const match = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  const match = readFileSync(file, 'utf8').match(/^---\r?\n((?:[^\n]*\n)*?)---\r?\n/);
   if (!match) {
     failures.push(`${file}: no frontmatter block`);
     continue;

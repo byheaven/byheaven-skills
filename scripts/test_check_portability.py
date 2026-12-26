@@ -38,7 +38,17 @@ class CheckPortabilityTest(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertTrue(scan({ADAPTER: line}))
 
+    def test_deployment_scan_includes_plugin_index_and_shared_files(self):
+        self.assertEqual(scan({
+            "plugins/README.md": "See [[Internal/Index]].",
+            SHARED: "See [[Internal/Rules]].",
+        }), [
+            "plugins/README.md:1: deployment `[[Internal/Index]]`",
+            f"{SHARED}:1: deployment `[[Internal/Rules]]`",
+        ])
+
     def test_flags_shared_files_with_any_extension_or_license_like_name(self):
+        self.assertTrue(scan({"plugins/demo/skills/demo/agents/other.yaml": "model: codex"}))
         self.assertTrue(scan({"plugins/demo/skills/demo/run.mjs": "codex"}))
         self.assertTrue(scan({"plugins/demo/skills/demo/LICENSE-routing.md": "codex"}))
         self.assertTrue(scan({"plugins/demo/skills/demo/LICENSE-routing": "4fe92719-bf44-4dfd-8423-4e78476761f0"}))
@@ -47,6 +57,14 @@ class CheckPortabilityTest(unittest.TestCase):
         role = "plugins/demo/agents/worker.md"
         self.assertEqual(scan({role: "---\nname: worker\nmodel: claude-sonnet-4-6\n---\n\nWork.\n"}), [])
         self.assertTrue(scan({role: "---\nname: worker\n---\n\nUse spawn_agent.\n"}))
+
+    def test_role_exemption_covers_only_host_names_in_the_header(self):
+        role = "plugins/demo/agents/worker.md"
+        text = "---\nname: worker\ndescription: See [[Private]]\n---\nUse spawn_agent.\n"
+        self.assertEqual(scan({role: text}), [
+            f"{role}:3: deployment `[[Private]]`",
+            f"{role}:5: host `spawn_agent`",
+        ])
 
     def test_accepts_capabilities_placeholder_and_adapters(self):
         self.assertEqual(scan({

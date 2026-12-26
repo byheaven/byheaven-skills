@@ -77,11 +77,13 @@ class CheckFrontmatterTest(unittest.TestCase):
 
     def test_frontmatter_requires_a_mapping_with_both_fields(self):
         blocks = ("# comment only", "null", "false", "0", '""', "[]", "foo: bar",
+                  "---\nname: in-body\ndescription: After an empty header",
+                  "name: !unknown example\ndescription: valid",
                   "name: first\nname: second\ndescription: valid",
                   "name: valid\ndescription: '  '", "name: false\ndescription: valid")
         for index, block in enumerate(blocks):
             self.write(f"plugins/a/agents/{index}.md", f"---\n{block}\n---\n")
-        self.write("plugins/a/skills/s/SKILL.md")
+        self.write("plugins/a/skills/s/SKILL.md", VALID.replace("\n", "\r\n"))
 
         result = self.check()
         self.assertEqual(result.returncode, 1, result.stderr)
@@ -90,26 +92,18 @@ class CheckFrontmatterTest(unittest.TestCase):
                 self.assertIn(f"plugins/a/agents/{index}.md:", result.stderr)
         self.assertNotIn("SKILL.md", result.stderr)
 
-    def test_git_reads_quoted_paths_literally(self):
+    def test_git_reads_quoted_tracked_paths_and_ignores_untracked_files(self):
         self.git("init", "--quiet")
         self.git("config", "core.quotePath", "true")
         self.write("plugins/a/agents/\u6d4b\u8bd5.md")
         self.write('plugins/a/skills/line\nbreak "quoted"/SKILL.md')
-        self.git("add", ".")
-
-        result = self.check()
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout, "check-frontmatter: 2 files parse as strict YAML\n")
-
-    def test_git_ignores_untracked_bad_frontmatter(self):
         self.write("plugins/a/skills/s/SKILL.md")
-        self.git("init", "--quiet")
         self.git("add", ".")
         self.write("plugins/a/agents/untracked.md", "bad frontmatter\n")
 
         result = self.check()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout, "check-frontmatter: 1 files parse as strict YAML\n")
+        self.assertEqual(result.stdout, "check-frontmatter: 3 files parse as strict YAML\n")
         self.assertEqual(result.stderr, "")
 
     def test_other_git_failure_does_not_fall_back(self):
