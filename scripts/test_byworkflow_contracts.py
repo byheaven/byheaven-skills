@@ -360,6 +360,42 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("rather than filling a mandatory per-dimension scorecard table", evidence.lower())
         self.assertIn("skip multi-row boilerplate scorecards", verifier.lower())
 
+    def test_qa_report_aligned_with_three_state_single_line_verdict(self) -> None:
+        evidence_path = BYWORKFLOW / "skills/task-owner/references/evidence.md"
+        verifier_path = BYWORKFLOW / "agents/verifier.md"
+        report_path = BYWORKFLOW / "skills/qa/references/report.md"
+
+        evidence = evidence_path.read_text(encoding="utf-8")
+        verifier = verifier_path.read_text(encoding="utf-8")
+        report = report_path.read_text(encoding="utf-8")
+
+        for state in ("`MEETS BAR`", "`BELOW BAR`", "`UNVERIFIED`"):
+            self.assertIn(state, evidence)
+            self.assertIn(state, verifier)
+            self.assertIn(state, report)
+        self.assertNotIn("- `N/A`:", evidence)
+
+        report_links = {
+            ((report_path.parent / raw_target).resolve() if raw_target else report_path.resolve(), anchor)
+            for raw_target, anchor in MD_LINK.findall(report)
+            if not raw_target.startswith(("http://", "https://", "mailto:"))
+        }
+        self.assertIn(
+            (evidence_path.resolve(), "highest-standard-bar"),
+            report_links,
+            "qa/references/report.md must link to evidence.md#highest-standard-bar",
+        )
+
+        self.assertIn("one concise **highest-standard verdict** line", report.lower())
+        self.assertIn("blocking gaps or unverified dimensions", report.lower())
+        self.assertIn("skip per-dimension scorecard tables", report.lower())
+        self.assertNotIn("four verdict states", report.lower())
+        self.assertNotIn("scoring every applicable dimension", report.lower())
+        self.assertNotIn("highest-standard judgment", report.lower())
+        self.assertNotIn("`N/A`", report)
+        self.assertIn("2 FAIL, 1 BLOCKED, 14 PASS", report)
+        self.assertIn("2. **Items**:", report)
+
     def test_dynamic_backpressure_rebound_surplus_and_kill_gate_contracts(self) -> None:
         manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
         project_path = BYWORKFLOW / "skills/manager/references/project.md"
