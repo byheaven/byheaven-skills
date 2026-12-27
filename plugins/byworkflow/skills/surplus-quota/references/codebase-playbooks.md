@@ -1,6 +1,6 @@
 # Codebase surplus playbooks
 
-Load when spending surplus or expiring quota on a Git code repository. Apply the [barbell allocation and adversarial kill gate](../SKILL.md#barbell-allocation-and-adversarial-kill-gate): lead with high-convexity offensive stress-testing and repro-gated P0/P1 risk hunting, and admit defensive engineering playbooks only on explicit objective signals or measurable hard gains—never as low-leverage filler patrols. Always work in an isolated worktree per [Repository integration](../../task-owner/references/repo-integration.md), honor the repository's own governance rules (`AGENTS.md`, CI, review gates), and stop immediately if a candidate fails its proof or kill gate.
+For surplus work in a code repository, follow the [barbell allocation and adversarial kill gate](../SKILL.md#barbell-allocation-and-adversarial-kill-gate) and [three zones](../SKILL.md#three-zone-autonomy-and-quality-brakes). Lead with high-upside exploration. Engineering maintenance needs an objective signal or measurable gain. Use an [isolated worktree](../../task-owner/references/repo-integration.md) under repository governance and stop when a proof or review gate fails.
 
 ## 1. Multi-persona cold-stranger retention adversarial stress-testing (Offensive · Zone 2)
 
@@ -9,12 +9,21 @@ Load when spending surplus or expiring quota on a Git code repository. Apply the
 - **Zone & gates:** Strictly Zone 2—deliver concise, evidence-backed retention findings or source-backed product-borrowing briefs without building unsolicited product prototypes or opening shared feature PRs. Producing `0` survivors is a valid outcome; record killed items silently with decisive kill reasons and explicit re-open criteria.
 - **Discard when:** Friction is synthetic, contradicts real runtime state, duplicates an already-tracked decision, or fails the cross-family kill gate.
 
-## 2. Repro-gated adversarial P0/P1 bug and security hunting
+## 2. Invariant-first verification
 
-- **Signal:** Recent commits, unreviewed paths, or high-risk seams (authentication, authorization, moderation/review, concurrency, deletion/logout, cross-client or cross-host boundaries).
-- **Method:** Run cross-family read-only audits alongside targeted fuzzing or property-based tests (using [`diagnosing-bugs`](../../diagnosing-bugs/SKILL.md) for hard or intermittent races). Write a **minimal reproducible failing test case** proving the bug on the current branch before proposing any fix or opening an issue.
-- **Zone & gates:** Zone 1 for reproducible fixes inside repository authority; fixes touching protected security, auth, billing/quota, deletion, or cross-host control paths require one independent cross-family review before merge.
-- **Discard when:** A suspicion cannot be reproduced deterministically or is disproved by an existing guard (silently drop without creating noise tickets).
+Start with a real failure or a high-risk change in behavior. Establish the baseline on the same revision using the repository's existing tests, strict types and contract checks. If they already catch the fault, use that evidence and skip duplicate coverage.
+
+**Specify.** The model derives executable business invariants from requirements independently of the implementation. Use a truth table for permission or billing decisions, or a state machine for transitions and error recovery. Pair safety with a positive outcome. For example, a successful export creates a file and retrying the same job returns that file without creating another. Dropping every job must fail.
+
+**Run locally.** Local deterministic engines check real code in isolation. Reuse the repository's tools and pin the inputs, versions and relevant scheduling choices for replay without a model.
+
+- Enumerate small finite domains. For larger spaces the model writes a property-based generator with the repository's existing library, such as `fast-check`. Let the runner shrink failures to a minimal counterexample. Record the seed and actual bounds. Sampling and partial runs cannot establish exhaustive coverage.
+- If sequential cases miss an ordering risk, try a controlled interleaving. Map each modeled transition to real reads, waits and writes. An `await` between a read and a write can let another operation run. Pause at that point with an existing test barrier, run the competing operation, then resume and check the observable result. Discard traces the implementation cannot execute.
+- Reuse existing static analysis and redacted secret scanning where applicable. Live secrets stay in Zone 3. Check a new assertion against an unfixed revision or use targeted mutation testing. If only the mutant violates the property, strengthen the test alone. Discard equivalent mutants.
+
+**Replay and repair.** The model checks the failing assertion or deterministic diagnostic against the requirement. Propose a product fix or file an issue only when a minimal check fails on the unmodified revision. For intermittent behavior use [diagnosing-bugs](../../diagnosing-bugs/SKILL.md). Within [Zone 1](../SKILL.md#three-zone-autonomy-and-quality-brakes), use [code-production](../../code-production/SKILL.md) to fix the cause and rerun the check from red to green. Add coverage only when the existing suite passes on the faulty implementation, the new check reliably fails there and the normal case passes. Keep the shortest stable case in CI with a safe fixture and replay command. Exploration stays in Zone 2 even after the cross-family kill gate.
+
+**When to reconsider tooling.** Revisit broader analysis or simulation only if the same failure escapes across pull requests despite focused checks. Consider a separate formal model only if direct tests leave a new irreversible protocol ambiguous. Map its steps back to actual waits and reproduce any counterexample in real code before acting.
 
 ## 3. Signal-gated CI, build, and agent-tooling acceleration
 
@@ -23,26 +32,24 @@ Load when spending surplus or expiring quota on a Git code repository. Apply the
 - **Zone & gates:** Zone 1 when zero test coverage or safety checks are weakened and before/after improvement is measured; governance, workflow, and CI config edits require full CI and one independent cross-family review. Evaluating paid external runners or weakening checks drops to Zone 2 (benchmark ledger only).
 - **Discard when:** Wall time or resource footprint does not measurably improve, or the change introduces flakiness.
 
-## 4. Two-stage adversarial slop and dead-code subtraction (signal-backed only)
+## 4. Signal-backed dead-code removal
 
 - **Signal:** Concrete hotspot or bloat evidence—accumulated dead files, orphan exports, unused dependencies, retired feature flags, no-op wrappers, or triplicated helpers blocking active maintenance (never run as speculative filler patrols).
 - **Method:** Run deterministic dead-code and hotspot signals via [`codebase-audit`](../../codebase-audit/SKILL.md) against an explicit slop catalog. Before editing a single line, dispatch a **second independent caller-prover agent** whose sole job is to prove each candidate *is* needed—checking configs, dynamic imports, reflection, build scripts, manifests, CLI entry points, and downstream consumers. Deduplicate overlapping findings so each line is counted once.
 - **Zone & gates:** Zone 1 for surviving zero-behavior-change subtractions and type-escape cleanups that pass full build, typecheck, and tests; speculative structural rewrites or cross-module architecture reshapes stay in Zone 2.
 - **Discard when:** The caller-prover finds a plausible live or dynamic caller, or removing the code changes observable behavior.
 
-## 5. Test suite health: flaky/useless purge and mutation hardening
+## 5. Test reliability and coverage
 
-- **Signal:** Concrete slow, flaky, or low-signal test suites alongside unguarded high-risk seams.
-- **Method:**
-  1. **Purge pass:** Measure total test runtime, CI wall time, and flake rate across repeated runs (e.g., 10 runs on suspect files). Mine recent CI and local agent failure history (e.g., last 30 days) to tag **good tests** that actually caught real regressions and protect them. Inspect remaining tests for cases that cannot fail, merely repeat what the type system proves, test third-party frameworks instead of repository logic, or assert removed features. Fix root causes of flakes before deleting anything.
-  2. **Hardening pass:** On high-risk seams (state transitions, parsers, auth/permission checks, serialization, concurrency), apply an assured filter pipeline—**build → pass → kill an injected mutant or fail on unfixed code**—using property-based or mutation-guided tests.
-- **Zone & gates:** Zone 1 once the full suite passes cleanly with zero protected bug-catching tests lost and either measurable runtime/stability gain (purge) or verified mutant/repro kill (hardening). Deleting slow end-to-end or integration safety nets drops to Zone 2.
-- **Discard when:** Wall time and flake rate do not improve, or a newly generated test cannot fail when the guarded invariant is broken.
+- **Signal:** Measured slowness, flaky or ineffective tests, or a real failure or high-risk behavior change that existing checks miss.
+- **Method:** Measure suite time, CI wall time and flake rate across comparable runs. Protect tests that caught real regressions in CI or local history. Fix the cause of flakes before removing anything. Check whether redundant tests merely repeat type checks, exercise third-party behavior or target retired features. For coverage gaps, use [invariant-first verification](#2-invariant-first-verification).
+- **Zone & gates:** Zone 1 requires a successful build and clean full suite with regression coverage intact. Removal must measurably improve runtime or stability. Removing slow integration or end-to-end safety nets stays in Zone 2.
+- **Discard when:** The improvement is indistinguishable from noise or a broken invariant passes.
 
 ## 6. Disprover-gated runtime performance and resource wins
 
 - **Signal:** Concrete repeated database or network round-trips, over-fetching queries, missing caches, oversized payloads, noisy production logs, redundant background jobs, or sluggish startup/rendering.
-- **Method:** Measure current behavior first—**no number, no theory**. Before writing code, dispatch a **separate disprover agent** to attack each proposed win (checking stale-cache bugs, concurrency races, memory blowup, or altered edge semantics). Implement only surviving ideas in small, isolated worktree slices and measure before and after across normal and adverse conditions (large accounts/datasets, slow networks, dropped connections). Stop after two consecutive rounds yield no shippable win.
+- **Method:** Measure current behavior first—**no number, no theory**. Before writing code, dispatch a **separate disprover agent** to test each proposed win (checking stale-cache bugs, concurrency races, memory blowup, or altered edge semantics). Implement only surviving ideas in small, isolated worktree slices and measure before and after across normal and adverse conditions (large accounts/datasets, slow networks, dropped connections). Stop when measurements support no further improvement.
 - **Zone & gates:** Zone 1 for small, reversible, zero-behavior-change wins with verified before/after benchmarks. Anything touching billing, auth, destructive migrations, data retention, or user-visible behavior tradeoffs drops to Zone 2 or Zone 3.
 - **Discard when:** The disprover refutes the optimization, benchmarks show noise-level gain, or adverse-condition tests regress.
 
@@ -56,7 +63,7 @@ Load when spending surplus or expiring quota on a Git code repository. Apply the
 ## 8. User-owned obsolete Issue and PR hygiene (signal-backed only)
 
 - **Signal:** Confirmed open user-owned Issues already fixed on `main`, or old user-owned PRs already merged, superseded, or hopelessly conflicted.
-- **Method:** Verify every candidate against current `main`, recent commits, and linked PRs, checking both safety (zero false closes) and retained items in kind (paired-outcome verification). Skip any item touched by a maintainer recently (e.g., last 7 days) and **never touch another teammate's Issues, PRs, or active branches**.
+- **Method:** Verify every candidate against current `main`, recent commits, and linked PRs, checking both safety (zero false closes) and retained items in kind (paired-outcome verification). Skip any item touched by a maintainer recently and **never touch another teammate's Issues, PRs, or active branches**.
 - **Zone & gates:**
   - **Zone 1:** Auto-close only the **user's own** Issues backed by a verified merged commit/PR (leaving a concise link to the fixing PR) and the **user's own** merged, superseded, or conflicted obsolete PRs with zero recent activity.
   - **Zone 2:** For stale, duplicate, or out-of-scope Issues lacking a verified merged fix, emit a grouped read-only summary (totals, uncertain edge examples, and sample closing reasons) for one-pass user sign-off before closing anything.

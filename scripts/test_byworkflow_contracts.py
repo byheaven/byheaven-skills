@@ -547,6 +547,43 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("decisive kill reason", research_pb.lower())
         self.assertIn("re-open criteria", research_pb.lower())
 
+    def test_surplus_code_verification_starts_with_an_invariant(self) -> None:
+        skill = BYWORKFLOW / "skills/surplus-quota"
+        playbook = "references/codebase-playbooks.md"
+        anchor = "2-invariant-first-verification"
+        entry = (skill / "SKILL.md").read_text(encoding="utf-8")
+        sections = {}
+        for section in re.split(r"^## ", (skill / playbook).read_text(encoding="utf-8"), flags=re.M)[1:]:
+            heading, _, body = section.partition("\n")
+            sections[slugify_heading(heading)] = body.lower()
+
+        with self.subTest(route=playbook):
+            self.assertIn((playbook, anchor), MD_LINK.findall(entry))
+            self.assertIn("local deterministic", entry.lower())
+        with self.subTest(section=anchor):
+            self.assertIn(anchor, sections, f"missing {playbook}#{anchor}")
+            verification = sections[anchor]
+            self.assertRegex(
+                verification,
+                r"(?s)\bmodel\b.*?\binvariants\b.*?\blocal deterministic engines\b"
+                r".*?\breplay\b.*?\bred to green\b.*?\bci\b",
+            )
+            for term in (
+                "state machine", "truth table", "recovery", "property-based",
+                "sampling", "exhaustive", "mutation testing", "static analysis",
+                "secret scanning", "counterexample", "seed", "strict types",
+                "controlled interleaving", "await", "existing suite", "normal case",
+            ):
+                self.assertRegex(verification, rf"\b{term}\b")
+
+        legacy = re.compile(
+            r"\b(?:bugs?|security|risk|bypass|fault[- ]injection)[ -]+hunt(?:s|ing|ers?)?\b", re.I
+        )
+        for path in sorted(skill.rglob("*.md")):
+            with self.subTest(path=path.relative_to(ROOT)):
+                body = " ".join(path.read_text(encoding="utf-8").split())
+                self.assertEqual(legacy.findall(body), [], "use invariant-first verification")
+
     def test_surplus_quota_frontmatter_includes_chinese_trigger_alias(self) -> None:
         surplus_text = (BYWORKFLOW / "skills/surplus-quota/SKILL.md").read_text(encoding="utf-8")
         frontmatter = re.match(r"^---\r?\n((?:[^\n]*\n)*?)---\r?\n", surplus_text)

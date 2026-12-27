@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.134.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.135.0...HEAD)
+
+## [0.135.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.134.0...byworkflow-0.135.0) (2026-12-27)
+
+**Reproducible checks for surplus work** — Your agent turns a reported failure or high-risk change into an executable property. Local tools check the real code and capture a minimal case your CI can replay without a model.
+
+### Improvements
+
+- **Timing and coverage** The codebase playbook shows how to pause at a real wait point to reproduce an ordering problem and when a new test catches something the existing suite misses
 
 ## [0.134.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.133.0...byworkflow-0.134.0) (2026-12-27)
 
