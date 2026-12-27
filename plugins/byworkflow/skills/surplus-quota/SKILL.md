@@ -1,6 +1,6 @@
 ---
 name: surplus-quota
-description: "Turn expiring/abundant subscription quota, authorized expiring bonus credits, rebounds, or reset rolling pools into verified work. Use on surplus wakeups or user request."
+description: "Turn expiring/abundant subscription quota, authorized expiring bonus credits, rebounds, or reset rolling pools into verified work. Use on surplus wakeups or user request (alias: 余量冲刺)."
 ---
 
 # Surplus quota

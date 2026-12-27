@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.132.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.133.0...HEAD)
+
+## [0.133.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.132.0...byworkflow-0.133.0) (2026-12-27)
+
+**Chinese Surplus Alias & Motion Gate** — You can now trigger `surplus-quota` naturally in Chinese with `余量冲刺`, and `experience-design` now draws a clear line on shipped products between structure changes that must solve real user friction and pure motion or tactile polish judged directly on live surfaces.
+
+### Improvements
+
+- **Surplus quota** Added `(alias: 余量冲刺)` to the `surplus-quota` skill description for native cross-platform auto-triggering
+- **Experience design** Clarified that policy rules stay in dedicated privacy/settings screens and `/privacy` alongside privacy invariants, and added the shipped-product gate separating friction-backed structural changes from live-gated pure motion, physics, and tactile micro-interaction craft (`reduced-motion`, zero jank/blocking, zero regret/anxiety)
 
 ## [0.132.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.131.0...byworkflow-0.132.0) (2026-12-27)
 

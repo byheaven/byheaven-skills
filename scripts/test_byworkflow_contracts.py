@@ -547,6 +547,42 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("decisive kill reason", research_pb.lower())
         self.assertIn("re-open criteria", research_pb.lower())
 
+    def test_surplus_quota_frontmatter_includes_chinese_trigger_alias(self) -> None:
+        surplus_text = (BYWORKFLOW / "skills/surplus-quota/SKILL.md").read_text(encoding="utf-8")
+        frontmatter = re.match(r"^---\r?\n((?:[^\n]*\n)*?)---\r?\n", surplus_text)
+        self.assertIsNotNone(frontmatter, "surplus-quota/SKILL.md must carry YAML frontmatter")
+        desc_line = next(
+            (line for line in frontmatter.group(1).splitlines() if line.startswith("description:")),
+            "",
+        )
+        self.assertIn("(alias: 余量冲刺)", desc_line)
+
+    def test_experience_design_c9_privacy_layering_and_motion_gate_contracts(self) -> None:
+        exp = (BYWORKFLOW / "skills/experience-design/SKILL.md").read_text(encoding="utf-8").lower()
+        red_lines = (BYWORKFLOW / "skills/experience-design/references/red-lines.md").read_text(encoding="utf-8").lower()
+        walkthrough = (BYWORKFLOW / "skills/qa/references/walkthrough.md").read_text(encoding="utf-8").lower()
+
+        # C9 three-tier privacy/explanation layering & persistent error/irreversible facts
+        self.assertIn("policy rules", exp)
+        self.assertIn("dedicated privacy/settings screens, and `/privacy`", exp)
+        self.assertIn("never in main-flow bubbles, card subtitles, popups, or button footnotes", exp)
+        self.assertIn("hidden by default and appear in place on explicit tap/expand without auto-dismissing", exp)
+        self.assertIn("auto-dismissing hints are strictly limited to harmless, zero-consequence confirmations", exp)
+        self.assertIn("error recovery, irreversible deletion, real charges, and pre-permission facts stay brief and persistent in place", exp)
+
+        # Shipped-product friction-backed structure vs live-gated pure motion/tactile polish
+        self.assertIn("concrete user friction", exp)
+        self.assertIn("never novelty for its own sake", exp)
+        self.assertIn("no upfront utilitarian proof", exp)
+        self.assertIn("real device or live rendered surface", exp)
+        self.assertIn("`reduced-motion`", exp)
+        self.assertIn("zero regret or anxiety", exp)
+
+        # Backing enforcement in red-lines and QA walkthrough
+        self.assertIn("dedicated privacy settings, and policy pages", red_lines)
+        self.assertIn("main-flow privacy or disclaimer leakage", walkthrough)
+        self.assertIn("misused ephemeral feedback", walkthrough)
+
     def test_layered_readonly_reuse_preserves_verifier_isolation(self) -> None:
         production = (BYWORKFLOW / "skills/task-owner/references/production.md").read_text(encoding="utf-8")
         evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8")
