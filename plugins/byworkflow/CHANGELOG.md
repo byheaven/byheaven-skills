@@ -1,6 +1,20 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.2...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.131.0...HEAD)
+
+## [0.131.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.2...byworkflow-0.131.0) (2026-12-27)
+
+**Offensive-First Surplus & Kill Gate** — Surplus quota now follows an asymmetric barbell: prioritize high-convexity offensive research, stress-testing, and sandbox benchmarks while reserving routine defensive maintenance for concrete signals. Every exploratory research, screening, stress-test, and constraint-audit candidate now passes an independent cross-family devil's-advocate kill gate, keeping rejected noise silently logged and out of your attention.
+
+### Improvements
+
+- **Barbell surplus allocation** Prioritizes high-convexity offensive work (primary-source blind screening, multi-persona cold-stranger retention stress-testing, global product-borrowing briefs, offline eval flywheels, hard-task economics benchmarks, and cross-document constraint audits) while narrowing defensive maintenance to concrete signals, P0/P1 defects, deterministic hard gains, and verified truth-drift root fixes without loosening Zone 2 or Zone 3 boundaries
+- **Mandatory adversarial cross-family kill gate** Extends independent cross-family devil's-advocate falsification across all exploratory research, blind screening, stress-testing, constraint audits, and high-leverage offline outputs, treating `0` survivors as a valid high-signal outcome and recording decisive kill reasons with re-open criteria silently
+
+### Bug Fixes
+
+- **Per-pool idle surplus pumping** Fixes idle expiring-surplus wakeups to check whether the target account and model pool is idle across shared peers rather than requiring the entire host to be idle, while retaining hardware headroom, quality-brake, short-window, unknown-mapping, and rolling-weekly ignition guards
+- **Independent short-window stop cutoff** Documents the independent 95% shorter session-window hard cutoff alongside the 95% normal weekly and 98% expiring weekly surplus stop thresholds
 
 ## [0.130.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.1...byworkflow-0.130.2) (2026-12-27)
 
