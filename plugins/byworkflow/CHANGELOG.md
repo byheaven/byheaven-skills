@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.2...HEAD)
+
+## [0.130.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.1...byworkflow-0.130.2) (2026-12-27)
+
+### Bug Fixes
+
+- **QA report** Aligned the QA report template with the concise single-line, three-state `Highest-standard verdict` (`MEETS BAR`, `BELOW BAR`, or `UNVERIFIED`) instead of scoring every dimension in a four-state block
 
 ## [0.130.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.0...byworkflow-0.130.1) (2026-12-25)
 
