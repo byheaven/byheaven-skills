@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.135.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.136.0...HEAD)
+
+## [0.136.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.135.0...byworkflow-0.136.0) (2026-12-27)
+
+**Cross-Scenario Exploration & Semantic Rule Coherence** — Exploration now lives under one shared authority across open tasks, managers, periodic reviews, and surplus work: upstream discovery starts from first principles rather than existing queues, and quality filtering separates ready-to-execute work from promising sparks that only need a cheap proof experiment—without penalizing creative ideas the user chooses not to adopt. Rule governance also adds cross-file semantic coherence review to catch silent contradictions between principles before they ship.
+
+### Improvements
+
+- **Unified exploration authority** Added `task-owner/references/exploration.md` as the single cross-scenario authority for clean-room upstream discovery, a 4-class hard-garbage two-track quality gate (`Verified / Ready` vs. `Spark / Buy-Evidence`), domain-scoped boldness, and a noise-only throttle with zero penalty on unadopted sparks—removing duplicated kill-gate and discard-breaker prose from `surplus-quota` and `manager`
+- **Cross-file semantic coherence review** Extended `writing-for-agents` and `task-owner/references/governed-changes.md` to require cross-file semantic coherence review (duplicate definitions, unscoped polarity tensions across L0/L1/L2, and equivalent revivals) plus behavioral replay cases on real polarity dilemmas rather than brittle regex phrase blacklists
 
 ## [0.135.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.134.0...byworkflow-0.135.0) (2026-12-27)
 

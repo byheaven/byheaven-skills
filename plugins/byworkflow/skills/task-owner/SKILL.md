@@ -47,7 +47,7 @@ Continue authorized work until completion, a user choice, missing authority/inpu
 
 Routes method detail; grants no authority.
 
-1. Direct start, handoff, or changed Goal: [direction.md](references/direction.md).
+1. Direct start, handoff, open exploration, or changed Goal: [direction.md](references/direction.md) and [exploration.md](references/exploration.md).
 2. Every predicate: [evidence.md](references/evidence.md) (true judges, final state, high-risk route, review round, failure diagnosis, dependency waits).
 3. Producing or dispatching: [production.md](references/production.md) (topology, directives, re-evaluation, integration).
 4. Adding, changing, or removing a rule, default, constraint, or agent definition: [governed-changes.md](references/governed-changes.md) and `writing-for-agents`.
