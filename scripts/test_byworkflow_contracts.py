@@ -185,9 +185,22 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("stop-loss immediately", evidence.lower())
         self.assertNotIn("hard cap: 3", evidence.lower())
         self.assertNotIn("across two fixes", evidence.lower())
-        walkthrough = (BYWORKFLOW / "skills/qa/references/walkthrough.md").read_text(encoding="utf-8")
-        self.assertIn("convergence-driven", walkthrough.lower())
-        self.assertNotIn("round cap", walkthrough.lower())
+
+    def test_visual_review_routes_share_one_sequence(self) -> None:
+        skills = BYWORKFLOW / "skills"
+        owner = skills / "task-owner/references/evidence.md"
+        policy = owner.read_text(encoding="utf-8").partition("## One-round visual review\n")[2].partition("\n## ")[0]
+        self.assertEqual(
+            re.findall(r"^\d+\. \*\*(.*?)\*\*", policy, re.M),
+            ["System 1 pre-screen", "One blind round", "Repair verification"],
+        )
+        self.assertIn(("", "verifier-dispatch"), MD_LINK.findall(policy))
+        for entry in ("task-owner/SKILL.md", "task-owner/references/review-presentation.md",
+                      "experience-design/SKILL.md", "qa/SKILL.md", "qa/references/walkthrough.md"):
+            path = skills / entry
+            links = MD_LINK.findall(path.read_text(encoding="utf-8"))
+            self.assertIn((owner.resolve(), "one-round-visual-review"),
+                          {((path.parent / target).resolve(), anchor) for target, anchor in links}, entry)
 
     def test_codebase_first_pruning_and_falsification_contracts(self) -> None:
         wfa_path = BYWORKFLOW / "skills/writing-for-agents/SKILL.md"
@@ -412,7 +425,7 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("2 FAIL, 1 BLOCKED, 14 PASS", report)
         self.assertIn("2. **Items**:", report)
 
-    def test_dynamic_backpressure_rebound_surplus_and_kill_gate_contracts(self) -> None:
+    def test_dynamic_backpressure_rebound_and_surplus_contracts(self) -> None:
         manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
         project_path = BYWORKFLOW / "skills/manager/references/project.md"
         retired_surplus_path = BYWORKFLOW / "skills/manager/references/surplus-quota.md"
@@ -510,10 +523,18 @@ class ByworkflowContractsTest(unittest.TestCase):
         }
         for required_anchor in (
             "clean-room-upstream-discovery",
-            "two-track-quality-and-falsification-gate",
+            "reference-checks-and-triage",
             "domain-scoped-boldness-and-noise-only-brake",
         ):
             self.assertIn(required_anchor, exploration_anchors, f"exploration.md missing #{required_anchor}")
+
+        self.assertIn(("evidence.md", "owner-acceptance"), MD_LINK.findall(exploration))
+        for playbook in (codebase_pb_path, evals_pb_path, research_pb_path):
+            self.assertIn(
+                ("../../task-owner/references/exploration.md", "reference-checks-and-triage"),
+                MD_LINK.findall(playbook.read_text(encoding="utf-8")),
+                playbook.name,
+            )
 
         for consumer in (
             task_owner_path,

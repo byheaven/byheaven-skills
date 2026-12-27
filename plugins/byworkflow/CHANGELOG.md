@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.137.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.138.0...HEAD)
+
+## [0.138.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.137.0...byworkflow-0.138.0) (2026-12-27)
+
+**One round of visual review** — A fast visual check catches obvious problems in interfaces, artboards and promotional media before the independent blind review. The producer checks fixes on the revised work without sending it through another blind review. If the medium cannot deliver the intended result, you see the tradeoff immediately.
+
+**Faster research checks** — Exploration now uses local checks for broken links, access walls and invalid line references. The researcher verifies claims and separates supported findings from promising ideas without waiting for another model to judge the brief.
 
 ## [0.137.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.136.0...byworkflow-0.137.0) (2026-12-27)
 
