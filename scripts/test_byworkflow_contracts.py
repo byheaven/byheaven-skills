@@ -288,6 +288,22 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertNotIn("risks, unknowns, and undo in plain words", manager)
         self.assertIn("inside the main direction question—never as a separate standalone question", direction)
 
+    def test_inbox_first_self_contained_delivery_contract(self) -> None:
+        task_owner = (BYWORKFLOW / "skills/task-owner/SKILL.md").read_text(encoding="utf-8")
+        manager = (BYWORKFLOW / "skills/manager/SKILL.md").read_text(encoding="utf-8")
+
+        closure_section = task_owner.split("\n## Records and closure\n", 1)[1].split("\n## Checklist\n", 1)[0].lower()
+        after_delivery = manager.split("\n## After delivery\n", 1)[1].lower()
+
+        for label, section in (("task-owner closure", closure_section), ("manager after delivery", after_delivery)):
+            self.assertIn("self-contained primary delivery", section, f"{label} must mandate self-contained primary delivery")
+            self.assertIn("not linked report files", section, f"{label} must assume the user does not open linked report files")
+            self.assertIn("decision-shaping conclusion", section, f"{label} must inline decision-shaping conclusions")
+            self.assertIn("counterexample", section, f"{label} must inline key figures or counterexamples")
+            self.assertIn("decision cards", section, f"{label} must cover interactive decision cards alongside replies")
+            self.assertIn("backing evidence archive", section, f"{label} must treat linked report files as backing evidence archives only")
+            self.assertIn("never hiding", section, f"{label} must forbid hiding conclusions or open choices behind file links")
+
     def test_architecture_refactor_before_after_visual_contract(self) -> None:
         review_path = BYWORKFLOW / "skills/task-owner/references/review-presentation.md"
         audit_path = BYWORKFLOW / "skills/codebase-audit/SKILL.md"
