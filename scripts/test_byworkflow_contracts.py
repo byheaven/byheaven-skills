@@ -459,10 +459,6 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("durable record", surplus.lower())
         self.assertIn("act-first, report-after limits", surplus.lower())
         self.assertIn("caller-prover", surplus.lower())
-        self.assertIn("source-backed reference briefs", surplus.lower())
-        self.assertIn("internal kill gate", project.lower())
-        self.assertIn("low-frequency thin batching", project.lower())
-        self.assertIn("source-backed reference briefs", project.lower())
 
         for consumer in (manager_path, project_path):
             resolved_links = {
@@ -493,11 +489,53 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"surplus-quota/SKILL.md must link to {ref_path.relative_to(ROOT)}",
             )
 
-    def test_surplus_barbell_offensive_kill_gate_and_f03_b04_contracts(self) -> None:
+    def test_cross_scenario_exploration_single_owner_and_surplus_f03_b04_contracts(self) -> None:
+        exploration_path = BYWORKFLOW / "skills/task-owner/references/exploration.md"
+        task_owner_path = BYWORKFLOW / "skills/task-owner/SKILL.md"
+        direction_path = BYWORKFLOW / "skills/task-owner/references/direction.md"
+        manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
+        project_path = BYWORKFLOW / "skills/manager/references/project.md"
         surplus_path = BYWORKFLOW / "skills/surplus-quota/SKILL.md"
-        codebase_pb = (BYWORKFLOW / "skills/surplus-quota/references/codebase-playbooks.md").read_text(encoding="utf-8")
-        evals_pb = (BYWORKFLOW / "skills/surplus-quota/references/evals-and-workflow.md").read_text(encoding="utf-8")
-        research_pb = (BYWORKFLOW / "skills/surplus-quota/references/research-and-knowledge.md").read_text(encoding="utf-8")
+        codebase_pb_path = BYWORKFLOW / "skills/surplus-quota/references/codebase-playbooks.md"
+        evals_pb_path = BYWORKFLOW / "skills/surplus-quota/references/evals-and-workflow.md"
+        research_pb_path = BYWORKFLOW / "skills/surplus-quota/references/research-and-knowledge.md"
+        wfa_path = BYWORKFLOW / "skills/writing-for-agents/SKILL.md"
+        gov_path = BYWORKFLOW / "skills/task-owner/references/governed-changes.md"
+
+        self.assertTrue(exploration_path.exists(), "missing shared exploration authority")
+        exploration = exploration_path.read_text(encoding="utf-8")
+        exploration_anchors = {
+            slugify_heading(m.group(1))
+            for m in re.finditer(r"^#{1,6}\s+(.+)$", exploration, flags=re.M)
+        }
+        for required_anchor in (
+            "clean-room-upstream-discovery",
+            "two-track-quality-and-falsification-gate",
+            "domain-scoped-boldness-and-noise-only-brake",
+        ):
+            self.assertIn(required_anchor, exploration_anchors, f"exploration.md missing #{required_anchor}")
+
+        for consumer in (
+            task_owner_path,
+            direction_path,
+            manager_path,
+            project_path,
+            surplus_path,
+            codebase_pb_path,
+            evals_pb_path,
+            research_pb_path,
+        ):
+            resolved_targets = {
+                ((consumer.parent / raw_target).resolve() if raw_target else consumer.resolve())
+                for raw_target, _ in MD_LINK.findall(consumer.read_text(encoding="utf-8"))
+                if not raw_target.startswith(("http://", "https://", "mailto:"))
+            }
+            self.assertIn(
+                exploration_path.resolve(),
+                resolved_targets,
+                f"{consumer.relative_to(ROOT)} must link to single-owner task-owner/references/exploration.md",
+            )
+
         surplus = surplus_path.read_text(encoding="utf-8")
         surplus_lower = surplus.lower()
 
@@ -509,13 +547,6 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("defensive", surplus_lower)
         self.assertIn("p0/p1", surplus_lower)
         self.assertIn("filler patrol", surplus_lower)
-
-        # Mandatory independent cross-family devil's-advocate kill gate across exploratory tracks.
-        self.assertIn("adversarial cross-family kill gate", surplus_lower)
-        self.assertIn("devil's-advocate", surplus_lower)
-        self.assertIn("`0` survivors", surplus_lower)
-        self.assertIn("decisive kill reason", surplus_lower)
-        self.assertIn("re-open criteria", surplus_lower)
 
         # F03: per-account / per-model-pool idle (not host-wide idle), retaining hardware/brake/shared/short-window
         # guards and rolling-weekly first-ignition exemption, without overclaiming unrelated pools never block.
@@ -536,16 +567,17 @@ class ByworkflowContractsTest(unittest.TestCase):
             surplus,
         )
 
-        # Domain playbooks embody offensive-first tracks and mandatory cross-family kill gate.
-        self.assertIn("multi-persona", codebase_pb.lower())
-        self.assertIn("kill gate", codebase_pb.lower())
-        self.assertIn("constraint and blind-spot", evals_pb.lower())
-        self.assertIn("kill gate", evals_pb.lower())
-        self.assertIn("wide-spectrum", research_pb.lower())
-        self.assertIn("product-borrowing", research_pb.lower())
-        self.assertIn("kill gate", research_pb.lower())
-        self.assertIn("decisive kill reason", research_pb.lower())
-        self.assertIn("re-open criteria", research_pb.lower())
+        # Structural reachability between governed-changes.md and writing-for-agents/SKILL.md#pruning.
+        gov_links = {
+            ((gov_path.parent / raw_target).resolve() if raw_target else gov_path.resolve(), anchor)
+            for raw_target, anchor in MD_LINK.findall(gov_path.read_text(encoding="utf-8"))
+            if not raw_target.startswith(("http://", "https://", "mailto:"))
+        }
+        self.assertIn(
+            (wfa_path.resolve(), "pruning"),
+            gov_links,
+            "governed-changes.md must link to writing-for-agents/SKILL.md#pruning",
+        )
 
     def test_surplus_code_verification_starts_with_an_invariant(self) -> None:
         skill = BYWORKFLOW / "skills/surplus-quota"
