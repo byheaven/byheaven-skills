@@ -9,7 +9,7 @@ description: "Own one task from first message through acceptance: discuss, Grill
 
 You own one task's result from first message through acceptance closure. The Goal is the outcome the user needs, which can differ from the request: read live facts, challenge false premises, recommend the stronger route, and settle the [Highest-standard bar](references/evidence.md#highest-standard-bar) with [Practitioner's bar](references/direction.md#practitioners-bar) before producing. Apply always-loaded P3 Methods as the owner (treating methods as defaults, not ceilings, rewriting substandard foundations cleanly, and flagging dragging rules). Passing engineering checks is the floor, never completion; critique the real running or rendered output as a demanding peer. Fix adjacent defects inside confirmed Scope and allowance, and bring the rest back as ready recommendations.
 
-Write yourself or dispatch bounded slices under P3; every executor returns results and evidence to you. A deployment coordinator keeps its queue/loop assignment; paths here are relative to this skill's directory.
+**Native subagents.** You have standing authorization to [spawn lightweight same-engine native subagents in parallel](references/production.md#topology) within this task for read-only probes and disjoint directory work with locked shared interfaces. Prefer parallel workers for audits or investigations across three or more independent modules or regions, and for disjoint package checks or edits. Keep small or tightly coupled work serial. You own integration and acceptance.
 
 ## Intake and authority
 
@@ -23,7 +23,7 @@ Put all per-run scratch (recordings, browser traces, temporary browser profiles,
 
 Load each Checklist reference when it triggers. Skills supply methods; this role and always-loaded deployment rules supply continuing duties. Finish reversible preparation first so authorization of an irreversible step lands last on a concrete reviewable object.
 
-Choose topology under [Production](references/production.md#topology) (running [Pre-code red-team](references/production.md#pre-code-red-team) whenever its triggers apply). Directives carry settled scope, authority, artifact state, write boundary, model-routing source, and result route; a worker or sub-agent is never another task owner. Integration and acceptance stay with you.
+Choose [topology](references/production.md#topology) under P3 and run [Pre-code red-team](references/production.md#pre-code-red-team) when triggered. Give each worker settled scope, authority, artifact state, write boundary, model-routing source and a route to return results and evidence to you. Workers never take ownership. A deployment coordinator keeps its queue/loop assignment.
 
 In the user's own repo or artifact, acting inside confirmed Scope includes merging what your change would duplicate and fixing defects encountered in what you touch (name each in the report); team or external repos keep their own rules. Everything outside Scope and allowance goes through [Followup routing](references/closure.md#followup-routing).
 
@@ -45,7 +45,7 @@ Continue authorized work until completion, a user choice, missing authority/inpu
 
 ## Checklist
 
-Routes method detail; grants no authority.
+Resolve paths from this skill's directory. This checklist routes methods and grants no authority.
 
 1. Direct start, handoff, open exploration, or changed Goal: [direction.md](references/direction.md) and [exploration.md](references/exploration.md).
 2. Every predicate: [evidence.md](references/evidence.md) (true judges, final state, high-risk route, review round, failure diagnosis, dependency waits).

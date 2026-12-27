@@ -652,12 +652,24 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("main-flow privacy or disclaimer leakage", walkthrough)
         self.assertIn("misused ephemeral feedback", walkthrough)
 
-    def test_layered_readonly_reuse_preserves_verifier_isolation(self) -> None:
-        production = (BYWORKFLOW / "skills/task-owner/references/production.md").read_text(encoding="utf-8")
-        evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8")
-        self.assertIn("clean read-only baseline parent", production.lower())
-        self.assertIn("same target object and same evidence boundary", production.lower())
-        self.assertIn("never relaxes", production.lower())
+    def test_native_worker_authority_and_isolation_routes(self) -> None:
+        owner = BYWORKFLOW / "skills/task-owner"
+        role = (owner / "SKILL.md").read_text(encoding="utf-8").lower()
+        production = (owner / "references/production.md").read_text(encoding="utf-8").lower()
+        topology = production.partition("## topology\n")[2].partition("\n## ")[0]
+        grant = next((p for p in role.partition("\n## ")[0].split("\n\n") if "native subagent" in p), "")
+        self.assertRegex(grant, r"\bauthoriz(?:e[ds]?|ation)\b")
+        self.assertIn(("references/production.md", "topology"), MD_LINK.findall(grant))
+        self.assertRegex(grant, r"\b(three|3)\b")
+        for cue in ("independent", "read-only", "disjoint", "interface", "parallel", "serial"):
+            self.assertIn(cue, grant)
+        self.assertIn(("", "dispatch-packets"), MD_LINK.findall(topology))
+        self.assertIn(("repo-integration.md", "applicability-and-boundary"), MD_LINK.findall(topology))
+        reuse = next((p for p in topology.split("\n\n") if "prompt-cache" in p), "")
+        self.assertIn(("evidence.md", "verifier-dispatch"), MD_LINK.findall(reuse))
+        for cue in ("clean read-only", "same target", "same evidence", "blind", "fresh"):
+            self.assertIn(cue, reuse)
+        evidence = (owner / "references/evidence.md").read_text(encoding="utf-8")
         self.assertIn("prompt-cache reuse never waives fresh-context isolation", evidence.lower())
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:

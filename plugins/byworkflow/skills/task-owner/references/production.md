@@ -4,15 +4,17 @@ One task owner holds locked Intent, Acceptance, and integration continuously fro
 
 ## Topology
 
-Choose self-production or bounded dispatch under P3's hand-off reasons; accountability stays with the owner. Load role charters per the deployment's runtime binding rather than duplicating charter text. Open visual direction follows [Review presentation](review-presentation.md).
+**One isolated worktree.** For an audit spanning three independent regions, start read-only probes together on a stable snapshot with same-engine native subagents. In each [dispatch packet](#dispatch-packets), name the owning session's [already isolated worktree](repo-integration.md#applicability-and-boundary) as the in-session worker's assigned tree. No nested worktree is needed. Separate sessions, including standalone subagents and independent verifiers, get their own worktrees.
 
-Concurrent writers require locked interfaces, bounded Acceptance slices, and disjoint write surfaces (including mutating judges); unresolved interfaces, overlapping writes, and dependent slices stay serial. Dispatch only with a resuming result route and end the turn after remaining independent work. Sub-agents create no task state and integrate no peers; any sub-agents they spawn inherit their write boundary, question route, and read-only independence.
+For parallel package checks or edits, lock shared interfaces first. Give each worker a bounded slice of Acceptance, a disjoint directory and separate check outputs. The owner handles shared files and commits. Serialize dependencies, unsettled interfaces and overlapping writes, including mutating checks.
+
+Load role charters per the deployment's runtime binding. Open visual direction follows [Review presentation](review-presentation.md). Dispatch only with a resuming result route and end the turn after remaining independent work. Sub-agents create no task state and integrate no peers. Their children inherit the same write boundary, question route and read-only independence.
 
 ### Fresh execution context
 
 Keep user dialogue continuous in one owning `task-owner`, while dispatching each of three triggers to a fresh execution context: (1) a newly appended PR, (2) a distinct subsystem, or (3) a post-compaction delivery or rework phase. Same-scope, uncompacted rework resumes the recorded writer session and worktree (falling back to fresh only if resume is unsupported or fails). Use the [dispatch packet](#dispatch-packets) without prior chatter or compacted transcripts.
 
-**Layered read-only reuse (strict isolation bounds).** When a host supports native child/forked subagents that inherit prompt-cache affinity, parallel read-only repository probes or non-independent audit slices may fan out from a single **clean read-only baseline parent** holding only shared repository context and read-only scope—never from a producer session carrying implementation rationale, draft verdicts, or mutated state. Sequential read-only fact checks against the **same target object and same evidence boundary** may reuse one clean read-only session within prompt-cache retention instead of cold-spawning per query. Cache retention never relaxes [Verifier dispatch](evidence.md#verifier-dispatch) isolation for blind scans, independent judges across distinct commitments, or cross-task boundaries.
+**Layered read-only reuse.** Fan out fact-finding probes up front from a clean read-only parent containing only shared repository context and scope when the host supports prompt-cache reuse. Never fork from a producer carrying edits, rationale or draft verdicts. Start blind scans and independent judges fresh under [Verifier dispatch](evidence.md#verifier-dispatch), preserving required cross-family review. Within cache retention, reuse a clean session for sequential checks only on the same target and same evidence boundary within one task.
 
 ### Pre-code red-team
 
@@ -47,7 +49,7 @@ Size by independent verifiable pillars and state coupling, never by line count: 
 | **Complex research / governance** | (1) Read-only investigation & convergence → (2) per-repo/per-surface landing waves, each verified before advancing. |
 
 - **Autonomous dependency map.** Once direction settles, write a transient slice map (outcome, scope/exclusions, dependency edges), report alongside progress with zero extra approval pauses, and discard once landed.
-- **Parallelism and closure.** Run disjoint modules in parallel off `main`; serialize layers depending on earlier state or feel. Each landed slice closes itself (`Refs #<parent>`); the parent closes when every slice passes behavioral Acceptance.
+- **Parallelism and closure.** Apply [Topology](#topology) within each delivery unit. Run independent units in parallel off `main` and serialize layers depending on earlier state or feel. Each landed slice closes itself (`Refs #<parent>`). The parent closes when every slice passes behavioral Acceptance.
 
 ### State matrix
 

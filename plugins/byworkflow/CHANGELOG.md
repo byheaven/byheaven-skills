@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.136.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.137.0...HEAD)
+
+## [0.137.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.136.0...byworkflow-0.137.0) (2026-12-27)
+
+**Parallel checks in one worktree** — Your task owner can start independent investigations and package checks together in the same isolated worktree. Small or tightly coupled tasks stay with one worker. Blind scans and independent reviews still start fresh.
 
 ## [0.136.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.135.0...byworkflow-0.136.0) (2026-12-27)
 
