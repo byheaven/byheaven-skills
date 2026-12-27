@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.133.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.134.0...HEAD)
+
+## [0.134.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.133.0...byworkflow-0.134.0) (2026-12-27)
+
+**Manager Dispatched-Worker Precedence** — The `manager` role now yields explicitly when a bounded worker or read-only verifier is spawned inside a Manager workspace, preventing role-instruction conflict when hosts natively load the `manager` agent alongside worker directives.
+
+### Bug Fixes
+
+- **Manager role** Added the matching dispatched-worker precedence clause to `manager/SKILL.md` so bounded workers and read-only verifiers spawned inside Manager workspaces operate strictly under `worker.md` or `verifier.md`
 
 ## [0.133.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.132.0...byworkflow-0.133.0) (2026-12-27)
 
