@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.131.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.132.0...HEAD)
+
+## [0.132.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.131.0...byworkflow-0.132.0) (2026-12-27)
+
+**Self-Contained Inbox Delivery** — Task reports and manager digests now deliver every decision-shaping conclusion, key figure or counterexample, plain-word risk or unknown, and open user choice directly inside the inbox reply and interactive decision cards. You no longer need to open linked report files to get the full picture; file links now serve strictly as backing evidence archives and traceability appendices.
+
+### Improvements
+
+- **Task owner closure** Requires closure reports to be self-contained primary deliveries in the user's inbox or main conversation rather than hiding key conclusions or open decisions behind linked report files
+- **Manager reporting** Aligns manager reports and digests with self-contained primary delivery so key findings, counterexamples, risks, unknowns, and open user choices appear directly in replies and interactive decision cards
 
 ## [0.131.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.130.2...byworkflow-0.131.0) (2026-12-27)
 
