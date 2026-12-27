@@ -477,6 +477,60 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"surplus-quota/SKILL.md must link to {ref_path.relative_to(ROOT)}",
             )
 
+    def test_surplus_barbell_offensive_kill_gate_and_f03_b04_contracts(self) -> None:
+        surplus_path = BYWORKFLOW / "skills/surplus-quota/SKILL.md"
+        codebase_pb = (BYWORKFLOW / "skills/surplus-quota/references/codebase-playbooks.md").read_text(encoding="utf-8")
+        evals_pb = (BYWORKFLOW / "skills/surplus-quota/references/evals-and-workflow.md").read_text(encoding="utf-8")
+        research_pb = (BYWORKFLOW / "skills/surplus-quota/references/research-and-knowledge.md").read_text(encoding="utf-8")
+        surplus = surplus_path.read_text(encoding="utf-8")
+        surplus_lower = surplus.lower()
+
+        # Barbell allocation: high-convexity offensive primary, narrowed signal-gated defensive end,
+        # and strict preservation of Zone 2 / Zone 3 authority boundaries.
+        self.assertIn("barbell", surplus_lower)
+        self.assertIn("high-convexity", surplus_lower)
+        self.assertIn("offensive", surplus_lower)
+        self.assertIn("defensive", surplus_lower)
+        self.assertIn("p0/p1", surplus_lower)
+        self.assertIn("filler patrol", surplus_lower)
+
+        # Mandatory independent cross-family devil's-advocate kill gate across exploratory tracks.
+        self.assertIn("adversarial cross-family kill gate", surplus_lower)
+        self.assertIn("devil's-advocate", surplus_lower)
+        self.assertIn("`0` survivors", surplus_lower)
+        self.assertIn("decisive kill reason", surplus_lower)
+        self.assertIn("re-open criteria", surplus_lower)
+
+        # F03: per-account / per-model-pool idle (not host-wide idle), retaining hardware/brake/shared/short-window
+        # guards and rolling-weekly first-ignition exemption, without overclaiming unrelated pools never block.
+        self.assertNotIn("while the host is genuinely idle", surplus_lower)
+        self.assertNotIn("never suppress", surplus_lower)
+        self.assertNotIn("never block", surplus_lower)
+        self.assertIn("account and model pool", surplus_lower)
+        self.assertIn("exempt from the normal pool idle interval", surplus_lower)
+
+        # B04: independent short-window hard cutoff alongside 95% normal / 98% expiring weekly thresholds.
+        self.assertIn("short-window cutoff", surplus_lower)
+        self.assertIn("shorter session window used", surplus_lower)
+
+        # B03 hard floor: expiring_free admission contract semantics remain unchanged.
+        self.assertIn("bound to the slot's account identity and optional expiry", surplus)
+        self.assertIn(
+            "explicitly attested as expiring free credits, unrevoked, unexpired, account-matched",
+            surplus,
+        )
+
+        # Domain playbooks embody offensive-first tracks and mandatory cross-family kill gate.
+        self.assertIn("multi-persona", codebase_pb.lower())
+        self.assertIn("kill gate", codebase_pb.lower())
+        self.assertIn("constraint and blind-spot", evals_pb.lower())
+        self.assertIn("kill gate", evals_pb.lower())
+        self.assertIn("wide-spectrum", research_pb.lower())
+        self.assertIn("product-borrowing", research_pb.lower())
+        self.assertIn("kill gate", research_pb.lower())
+        self.assertIn("decisive kill reason", research_pb.lower())
+        self.assertIn("re-open criteria", research_pb.lower())
+
     def test_layered_readonly_reuse_preserves_verifier_isolation(self) -> None:
         production = (BYWORKFLOW / "skills/task-owner/references/production.md").read_text(encoding="utf-8")
         evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8")
