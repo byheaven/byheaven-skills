@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.139.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.140.0...HEAD)
+
+## [0.140.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.139.0...byworkflow-0.140.0) (2026-12-28)
+
+**Catch accidental lockouts** — When a guard changes, your agent tests that it blocks the risk and still lets you finish unrelated work. Reviewers check whether a temporary outage could leave you locked out after the service recovers.
 
 ## [0.139.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.138.0...byworkflow-0.139.0) (2026-12-28)
 

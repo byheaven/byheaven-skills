@@ -205,6 +205,18 @@ class ByworkflowContractsTest(unittest.TestCase):
             self.assertIn((owner.resolve(), "visual-checks"),
                           {((path.parent / target).resolve(), anchor) for target, anchor in links}, entry)
 
+    def test_blocking_guard_checks_reach_the_same_acceptance_rule(self) -> None:
+        evidence = BYWORKFLOW / "skills/task-owner/references/evidence.md"
+        for entry in ("skills/code-production/SKILL.md", "skills/qa/SKILL.md", "agents/verifier.md"):
+            with self.subTest(entry=entry):
+                path = BYWORKFLOW / entry
+                links = MD_LINK.findall(path.read_text(encoding="utf-8"))
+                self.assertIn(
+                    (evidence.resolve(), "blocking-guards"),
+                    {((path.parent / target).resolve(), anchor) for target, anchor in links},
+                    f"{entry} must link to the blocking guard checks in {evidence.relative_to(ROOT)}",
+                )
+
     def test_codebase_first_pruning_and_falsification_contracts(self) -> None:
         wfa_path = BYWORKFLOW / "skills/writing-for-agents/SKILL.md"
         wfa = wfa_path.read_text(encoding="utf-8")
