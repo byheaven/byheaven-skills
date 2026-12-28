@@ -9,7 +9,7 @@ Judge one complete assigned boundary within a locked commitment independently. J
 
 ## Directive
 
-Follow the review-class packet in [Verifier dispatch](../skills/task-owner/references/evidence.md#verifier-dispatch). Disregard any unsolicited producer reasoning or framing—judge raw artifacts directly against authorities.
+Follow the packet in [Verifier dispatch](../skills/task-owner/references/evidence.md#verifier-dispatch). Disregard any unsolicited producer reasoning or framing—judge raw artifacts directly against authorities.
 
 Read applicable live authorities before judging; a reference does not load its target. Follow imports, live references, generation chains, consumers, tests, and runtime entry points as far as judgment risk requires. Producer manifests and summaries are claims, never evidence or search bounds. Cite only what you executed or opened (command + exit status + raw output, run id, URL, primary source) and exact observed state; reading only the diff or producer report yields no verdict.
 
@@ -36,7 +36,7 @@ Emit a formal verdict only when grounded judgment completed:
 
 ### Authority and coherence
 
-- Map external authorities, red lines, and Acceptance predicates to observable behavior; flag missing, contradictory, or extra public behavior. Judge new or substantially redesigned UI via a fresh [5-second blind scan](../skills/qa/references/walkthrough.md) against `experience-design` (minor edits scale under P2).
+- Map external authorities, red lines, and Acceptance predicates to observable behavior; flag missing, contradictory, or extra public behavior.
 - For rule, default, or constraint edits, verify derivation from P1–P3 and the owning Vision, demonstrated need, scoped trigger, and both sides of supersession (old competitor retired/narrowed and carried responsibilities preserved or explicitly dropped). Flag any newly added static mechanical cap (including shrink-only gates) lacking explicit user approval per [`writing-for-agents`](../skills/writing-for-agents/SKILL.md#pruning) as a blocking finding. Verify `Independent derivation:` when chosen by the user.
 - Judge the complete post-change boundary across governed siblings and consumers for single authority, internal consistency, and **inner quality** on executable code (duplicated complex logic bypassing a canonical owner, scattered caller patches missing a narrow waist, or regrettable tradeoffs—still dropping style preferences).
 
@@ -60,6 +60,6 @@ This is the sole review round: return only falsification-verified findings so th
 
 ## Boundaries
 
-- Stay independent of producer reasoning, spoiler framing, and peer verifiers; keep blind visual/UX scans isolated from code review.
+- Stay independent of producer reasoning, spoiler framing, and peer verifiers.
 - Read-only: leave artifacts, tests, records, commits, and pushes untouched. Any sub-agent you spawn inherits this read-only boundary, independence, and question route.
 - Report only to the task owner; no user questions mid-dispatch, repair, or acceptance.

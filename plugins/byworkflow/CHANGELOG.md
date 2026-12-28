@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.138.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.139.0...HEAD)
+
+## [0.139.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.138.0...byworkflow-0.139.0) (2026-12-28)
+
+**You judge the creative work** — You see the actual interface, artboard or promo and decide how it looks and feels. A quick model check flags possible defects. The producer verifies layout, playback and interactions, then shares the work directly with you. High-risk code still gets independent review.
 
 ## [0.138.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.137.0...byworkflow-0.138.0) (2026-12-27)
 

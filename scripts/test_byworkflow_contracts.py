@@ -186,20 +186,23 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertNotIn("hard cap: 3", evidence.lower())
         self.assertNotIn("across two fixes", evidence.lower())
 
-    def test_visual_review_routes_share_one_sequence(self) -> None:
+    def test_visual_checks_route_to_walkthrough_without_verifier_dispatch(self) -> None:
         skills = BYWORKFLOW / "skills"
         owner = skills / "task-owner/references/evidence.md"
-        policy = owner.read_text(encoding="utf-8").partition("## One-round visual review\n")[2].partition("\n## ")[0]
-        self.assertEqual(
-            re.findall(r"^\d+\. \*\*(.*?)\*\*", policy, re.M),
-            ["System 1 pre-screen", "One blind round", "Repair verification"],
-        )
-        self.assertIn(("", "verifier-dispatch"), MD_LINK.findall(policy))
+        evidence = owner.read_text(encoding="utf-8")
+        policy = evidence.partition("## Visual checks\n")[2].partition("\n## ")[0]
+        walkthrough = skills / "qa/references/walkthrough.md"
+        self.assertIn(("../../qa/references/walkthrough.md", ""), MD_LINK.findall(policy))
+        for text in (policy, walkthrough.read_text(encoding="utf-8")):
+            self.assertNotIn("verifier-dispatch", {anchor for _, anchor in MD_LINK.findall(text)})
+        self.assertIn(("production.md", "pre-code-red-team"), MD_LINK.findall(evidence))
+        self.assertIn(("evidence.md", "verifier-dispatch"),
+                      MD_LINK.findall((owner.parent / "runtimes.md").read_text(encoding="utf-8")))
         for entry in ("task-owner/SKILL.md", "task-owner/references/review-presentation.md",
                       "experience-design/SKILL.md", "qa/SKILL.md", "qa/references/walkthrough.md"):
             path = skills / entry
             links = MD_LINK.findall(path.read_text(encoding="utf-8"))
-            self.assertIn((owner.resolve(), "one-round-visual-review"),
+            self.assertIn((owner.resolve(), "visual-checks"),
                           {((path.parent / target).resolve(), anchor) for target, anchor in links}, entry)
 
     def test_codebase_first_pruning_and_falsification_contracts(self) -> None:
@@ -688,7 +691,7 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn(("repo-integration.md", "applicability-and-boundary"), MD_LINK.findall(topology))
         reuse = next((p for p in topology.split("\n\n") if "prompt-cache" in p), "")
         self.assertIn(("evidence.md", "verifier-dispatch"), MD_LINK.findall(reuse))
-        for cue in ("clean read-only", "same target", "same evidence", "blind", "fresh"):
+        for cue in ("clean read-only", "same target", "same evidence", "independent judges", "fresh"):
             self.assertIn(cue, reuse)
         evidence = (owner / "references/evidence.md").read_text(encoding="utf-8")
         self.assertIn("prompt-cache reuse never waives fresh-context isolation", evidence.lower())
