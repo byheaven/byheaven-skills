@@ -43,7 +43,17 @@ Each predicate requires:
 3. **Discriminating power:** expected outcomes trace to authority (never implementation) and distinguish required behavior from failure (preferably red on unfixed code); root fixes add a new failure-class case alongside P3 path coverage. A stand-in proves only its own layer; reworded prose is judged by a qualified reader, not a test. For filtering, cleanup, archiving, or [blocking guards](#blocking-guards), verify **paired outcomes** against real or read-only host data before claiming closure—prove zero false drops (safety) and inspect remaining or retained items in kind so silent false blocks cannot hide behind aggregate skip counts.
 4. **Settled result:** missing, empty, refused, timed-out, pending, stale, or wrong-state evidence is unknown and blocks completion.
 
-Safety claims state the strongest level reached (`asserted`, `cited line`, `failure path`, `executed`, `reproduced`). Independent judgment requires a fresh verifier; the owner's read never substitutes.
+Safety claims state the strongest level reached (`asserted`, `cited line`, `failure path`, `executed`, `reproduced`). Independent judgment requires a fresh verifier; the owner's read never substitutes. Match verification depth to P2 credible harm and recoverability: invest full depth in genuine hazards, hard builds, and root fixes while omitting zero-risk-reduction ceremony; closeout cleanup and record-keeping follow [Records and closure](../SKILL.md#records-and-closure).
+
+### Auth and state-write triad
+
+For authentication, authorization, or access-controlled state-writing features (create, save, favorite/bookmark, update, or delete), acceptance requires all three observed on the real target layer:
+
+1. **Unauthorized or guest denial:** unauthenticated or disallowed requests are rejected cleanly with zero unintended state write.
+2. **Real authenticated positive success:** an authorized test identity completes the actual write operation successfully end to end.
+3. **Independent persistence readback:** a subsequent independent read confirms the persisted record and associations match expected state (cleaning up test data afterward).
+
+For unauthenticated or local-only state writes with no access boundary under governing policy, acceptance requires legs 2 (real positive write) and 3 (independent persistence readback). Missing any applicable leg forces `UNVERIFIED` and blocks advancing to the next stage or claiming closure. Negative denial alone never establishes positive write availability.
 
 ### Blocking guards
 
@@ -65,7 +75,7 @@ Evidence carries forward only when all inputs and observation conditions stay un
 
 ## Verifier dispatch
 
-For cross-family code or conformance review, provide the locked commitment, exact artifact state (SHA / base..head / paths), raw authorities, locked Acceptance, scope boundary, writing brief or approved review object if applicable, and needed skill excerpts. Quote user decisions with date and place. Add the [global-rules excerpt](production.md#topology) if the receiver does not load global rules. Omit producer reasoning, pre-populated defect lists, waiver dichotomies, step checklists and reply templates.
+For cross-family code or conformance review, send a **zero-spoiler review envelope**: provide only the locked commitment, exact artifact state (SHA / base..head / paths), raw authorities, locked Acceptance, scope boundary, writing brief or approved review object if applicable, and needed skill excerpts. Quote user decisions verbatim with source and date, cleanly separated from dispatcher notes. Add the [global-rules excerpt](production.md#topology) if the receiver does not load global rules. Omit producer reasoning, fix defenses ("all defects fixed"), pre-populated defect lists or verdict/conclusion columns, waiver dichotomies, step checklists, reply templates, and target brand or identity hints inside blind or logo-off evaluations.
 
 Prompt-cache reuse never waives fresh-context isolation. Each independent judge starts fresh for each commitment, high-risk change or separate task, without prior verdicts or another task's context. **Trace complete end-to-end user journeys and cross-layer seams** (e.g., auth/login → cache invalidation → UI refresh → live use) beyond the static diff and apply [Finding filter and falsification](#finding-filter-and-falsification).
 

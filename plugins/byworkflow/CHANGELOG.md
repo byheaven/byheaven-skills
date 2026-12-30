@@ -1,6 +1,18 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.140.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.141.0...HEAD)
+
+## [0.141.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.140.0...byworkflow-0.141.0) (2026-12-30)
+
+**Cleaner handoffs and unbiased reviews** — Handoffs now keep your exact words separate from agent routing choices, strip unrequested examples from open design work, and pass investigation clues instead of speculative write-scope locks. Reviewers receive zero-spoiler envelopes without producer fix defenses or blind-test brand hints, and pause immediately if an envelope leaks them.
+
+**End-to-end proof for auth and saves** — Every authentication, authorization, or access-controlled state-writing feature (create, save, favorite, edit, or delete) now verifies unauthorized denial, real authenticated success, and independent readback together, while local or unauthenticated state writes verify positive write and independent readback. Missing any required step marks the check unverified and blocks moving to the next stage.
+
+**Proportional checks without bloat** — Acceptance criteria and closeout steps now scale strictly with real harm and recoverability, keeping heavy release rituals out of reversible routine fixes. Managers step in on observable idle churn or intent drift rather than elapsed clock time.
+
+### Improvements
+
+- **Session hygiene** Independent pull requests always start in fresh execution contexts, handoffs list active concurrent repository writers, subscribed agents wait on callbacks instead of polling, stops use confirmable interrupts, and user-visible replies publish before internal completion receipts
 
 ## [0.140.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.139.0...byworkflow-0.140.0) (2026-12-28)
 
