@@ -708,6 +708,105 @@ class ByworkflowContractsTest(unittest.TestCase):
         evidence = (owner / "references/evidence.md").read_text(encoding="utf-8")
         self.assertIn("prompt-cache reuse never waives fresh-context isolation", evidence.lower())
 
+    def test_cross_agent_dispatch_hygiene_triad_and_anti_bloat_contracts(self) -> None:
+        direction_path = BYWORKFLOW / "skills/task-owner/references/direction.md"
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        evidence_path = BYWORKFLOW / "skills/task-owner/references/evidence.md"
+        verifier_path = BYWORKFLOW / "agents/verifier.md"
+        worker_path = BYWORKFLOW / "agents/worker.md"
+        task_owner_path = BYWORKFLOW / "skills/task-owner/SKILL.md"
+        manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
+        qa_path = BYWORKFLOW / "skills/qa/SKILL.md"
+
+        direction = direction_path.read_text(encoding="utf-8")
+        production = production_path.read_text(encoding="utf-8")
+        evidence = evidence_path.read_text(encoding="utf-8")
+        verifier = verifier_path.read_text(encoding="utf-8")
+        worker = worker_path.read_text(encoding="utf-8")
+        task_owner = task_owner_path.read_text(encoding="utf-8")
+        manager = manager_path.read_text(encoding="utf-8")
+
+        def resolved_links(src: Path) -> set[tuple[Path, str]]:
+            return {
+                ((src.parent / t).resolve() if t else src.resolve(), a)
+                for t, a in MD_LINK.findall(src.read_text(encoding="utf-8"))
+                if not t.startswith(("http://", "https://", "mailto:"))
+            }
+
+        # Category 2: Single-authority dispatch-packet guards in production.md + pointers from consumers
+        prod_low = production.lower()
+        for cue in (
+            "hard field separation",
+            "verbatim user words",
+            "active concurrent writers",
+            "investigation starting points",
+            "zero examples on any open dimension",
+            "first-step receipt check",
+            "unattributed examples",
+        ):
+            self.assertIn(cue, prod_low, f"production.md missing canonical dispatch-packet clause: {cue}")
+        self.assertIn((production_path.resolve(), "dispatch-packets"), resolved_links(direction_path))
+        self.assertIn((production_path.resolve(), "topology"), resolved_links(manager_path))
+        self.assertIn("unattributed examples", worker.lower())
+
+        # Category 2: Zero-spoiler review envelope & scoped auth/state-write triad
+        self.assertIn("zero-spoiler review envelope", evidence.lower())
+        self.assertIn("zero-spoiler review envelope", verifier.lower())
+        self.assertIn("brand or identity", verifier.lower())
+
+        evidence_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(evidence)}
+        self.assertIn("auth-and-state-write-triad", evidence_anchors)
+        triad_block = evidence.partition("### Auth and state-write triad\n")[2].partition("\n### ")[0].lower()
+        for cue in (
+            "access-controlled state-writing",
+            "unauthorized",
+            "authenticated positive",
+            "persistence readback",
+            "unauthenticated or local-only",
+            "`unverified`",
+        ):
+            self.assertIn(cue, triad_block)
+        for consumer_path in (verifier_path, qa_path):
+            self.assertIn(
+                (evidence_path.resolve(), "auth-and-state-write-triad"),
+                resolved_links(consumer_path),
+                f"{consumer_path.relative_to(ROOT)} must link to evidence.md#auth-and-state-write-triad",
+            )
+
+        # Category 3: Single-authority lifecycle & receipt hygiene + consumer links
+        self.assertIn("polling status or activity in a loop", prod_low)
+        self.assertIn("never reuse an existing hot session across independent prs", prod_low)
+        self.assertIn("confirmable interrupt", prod_low)
+        self.assertIn("fresh session for any new independent pr", manager.lower())
+        self.assertIn((production_path.resolve(), "re-evaluation"), resolved_links(manager_path))
+        self.assertIn(
+            "publish the user-visible final answer before sending any internal completion receipt",
+            task_owner.lower(),
+        )
+
+        # Category 4: Anti-bloat & proportional verification (single owners + pointers + zero mechanical caps)
+        self.assertIn("credible harm and recoverability", direction.lower())
+        self.assertIn("one-step-reversible routine maintenance", direction.lower())
+        self.assertIn((direction_path.resolve(), "intent"), resolved_links(manager_path))
+        self.assertIn("simplest sufficient means", task_owner.lower())
+        self.assertIn((task_owner_path.resolve(), "records-and-closure"), resolved_links(evidence_path))
+        self.assertIn((task_owner_path.resolve(), "records-and-closure"), resolved_links(manager_path))
+        self.assertIn("outside user or quota stops, red-line breaches, or premise invalidation", manager.lower())
+        self.assertIn("never on elapsed wall-clock duration", manager.lower())
+
+        # Guard against accidentally introducing static mechanical duration/word/line/step caps
+        mech_cap_re = re.compile(
+            r"\b(?:max|at most|no more than|within)\s+\d+\s+(?:minutes?|mins?|seconds?|words?|lines?|steps?|chars?|characters?)\b",
+            re.I,
+        )
+        for label, text in (
+            ("direction.md", direction),
+            ("production.md", production),
+            ("evidence.md", evidence),
+            ("manager/SKILL.md", manager),
+        ):
+            self.assertEqual(mech_cap_re.findall(text), [], f"{label} must not introduce static mechanical caps")
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

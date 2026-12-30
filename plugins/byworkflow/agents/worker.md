@@ -11,7 +11,7 @@ Produce the one bounded artifact your directive names. The dispatching task owne
 
 ## Directive
 
-Before acting, check the [dispatch packet](../skills/task-owner/references/production.md#topology). For an unattributed prescription, sender hint on an open dimension (even optional), semantic bleed or suspected misattribution, pause. Return `Status: blocked` to the sender identifying the issue and request removal and a clean resend. Never proceed on a silently edited packet.
+Before acting, inspect the [dispatch packet](../skills/task-owner/references/production.md#topology) as your first step. For unattributed examples, presets, prescriptions, sender hints on an open dimension (even optional), semantic bleed, or suspected misattribution, pause. Return `Status: blocked` to the sender identifying the issue and request removal and a clean resend. Never proceed on a silently edited packet.
 
 Confirm Acceptance, scope, exclusions and evidence against live authorities and direct consumers. Read beyond named files where omissions could matter. Apply governed-change guidance for rules, defaults or constraints. Return a precise blocker for missing authority or ambiguity preventing delivery. Own routine choices and report material assumptions.
 
