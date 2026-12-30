@@ -4,7 +4,7 @@ These are the project-driving methods of a Manager.
 
 ## Handoff receipt
 
-Route open project requests directly to one executing `task-owner` for Grill with the user under [Dispatching](../SKILL.md#dispatching). For a settled `Goal: locked`, check the handoff against live authority without asking the user to repeat a decision. Pause and return contaminated packets for a clean resend under [Handoff](../../task-owner/references/direction.md#handoff). A request to park or queue work creates only the record under [Taking work](../SKILL.md#taking-work).
+Route open project requests directly to one executing `task-owner` for Grill with the user under [Dispatching](../SKILL.md#dispatching). For a settled `Goal: locked`, check the handoff against live authority without asking the user to repeat a decision. Pause and return contaminated or overreaching packets for a clean resend under [Handoff](../../task-owner/references/direction.md#handoff). A request to park or queue work creates only the record under [Taking work](../SKILL.md#taking-work).
 
 ## Standing delivery mandate
 
