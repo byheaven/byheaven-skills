@@ -804,8 +804,42 @@ class ByworkflowContractsTest(unittest.TestCase):
             ("production.md", production),
             ("evidence.md", evidence),
             ("manager/SKILL.md", manager),
+            ("manager/references/project.md", (BYWORKFLOW / "skills/manager/references/project.md").read_text(encoding="utf-8")),
+            ("task-owner/SKILL.md", task_owner),
+            ("agents/worker.md", worker),
         ):
             self.assertEqual(mech_cap_re.findall(text), [], f"{label} must not introduce static mechanical caps")
+
+    def test_mission_type_dispatch_boundary_links_and_single_authority(self) -> None:
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        direction_path = BYWORKFLOW / "skills/task-owner/references/direction.md"
+        manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
+        task_owner_path = BYWORKFLOW / "skills/task-owner/SKILL.md"
+        worker_path = BYWORKFLOW / "agents/worker.md"
+
+        production = production_path.read_text(encoding="utf-8")
+        manager = manager_path.read_text(encoding="utf-8")
+
+        def resolved_links(src: Path) -> set[tuple[Path, str]]:
+            return {
+                ((src.parent / t).resolve() if t else src.resolve(), a)
+                for t, a in MD_LINK.findall(src.read_text(encoding="utf-8"))
+                if not t.startswith(("http://", "https://", "mailto:"))
+            }
+
+        anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(production)}
+        self.assertIn("dispatch-packets", anchors, "production.md must define the #dispatch-packets anchor")
+
+        # Single-authority wiring: every dispatch consumer links directly to production.md#dispatch-packets
+        for consumer_path in (manager_path, direction_path, task_owner_path, worker_path):
+            self.assertIn(
+                (production_path.resolve(), "dispatch-packets"),
+                resolved_links(consumer_path),
+                f"{consumer_path.relative_to(ROOT)} must link to production.md#dispatch-packets",
+            )
+
+        # Retired phrase that previously invited Managers to author granular acceptance checklists
+        self.assertNotIn("dispatched acceptance", manager.lower())
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}

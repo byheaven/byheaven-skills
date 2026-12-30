@@ -1,6 +1,14 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.141.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.142.0...HEAD)
+
+## [0.142.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.141.0...byworkflow-0.142.0) (2026-12-30)
+
+**Mission-type dispatch boundaries** — Handoffs from managers and dispatchers now pass only the minimal non-discoverable inputs: goal-lock tag, verbatim user words with source and date, a concise visible outcome, real authorization or concurrency bounds with pointers, and the return route. Task owners now clearly own detailed acceptance checks, code-localized editable paths, implementation steps, and workspace rule reads instead of inheriting speculative write-scope locks or micro-managed checklists.
+
+### Improvements
+
+- **Dispatcher overreach guard** First-step packet receipt checks in `task-owner` and `worker` now validate against the full mission-type dispatch boundary and all six excluded classes by sender role, pausing and returning overreaching packets while preserving legitimate verified parallel worker slices
 
 ## [0.141.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.140.0...byworkflow-0.141.0) (2026-12-30)
 

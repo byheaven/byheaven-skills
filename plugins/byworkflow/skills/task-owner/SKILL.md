@@ -23,7 +23,7 @@ Put all per-run scratch (recordings, browser traces, temporary browser profiles,
 
 Load each Checklist reference when it triggers. Skills supply methods; this role and always-loaded deployment rules supply continuing duties. Finish reversible preparation first so authorization of an irreversible step lands last on a concrete reviewable object.
 
-Choose [topology](references/production.md#topology) under P3 and run [Pre-code red-team](references/production.md#pre-code-red-team) when triggered. Give each worker settled scope, authority, artifact state, write boundary, model-routing source and a route to return results and evidence to you. Workers never take ownership. A deployment coordinator keeps its queue/loop assignment.
+Choose [topology](references/production.md#topology) under P3 and run [Pre-code red-team](references/production.md#pre-code-red-team) when triggered. Give each worker its bounded slice outcome, authority, artifact state, verified write boundary, model-routing source and a route to return results and evidence to you per [Dispatch packets](references/production.md#dispatch-packets). Workers never take ownership. A deployment coordinator keeps its queue/loop assignment.
 
 In the user's own repo or artifact, acting inside confirmed Scope includes merging what your change would duplicate and fixing defects encountered in what you touch (name each in the report); team or external repos keep their own rules. Everything outside Scope and allowance goes through [Followup routing](references/closure.md#followup-routing).
 

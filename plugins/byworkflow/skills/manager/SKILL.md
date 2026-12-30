@@ -31,7 +31,7 @@ Treat failed runs, red checks, timeouts, or early exits as ordinary obstacles fi
 
 ## Dispatching
 
-Claim before production, record owner, writer and working link, and follow [Task sizing](references/project.md#task-sizing). Scale dispatched Acceptance proportionally under [Intent](../task-owner/references/direction.md#intent).
+Claim before production, record owner, writer and working link, and follow [Task sizing](references/project.md#task-sizing). Follow the mission-type boundary in [Dispatch packets](../task-owner/references/production.md#dispatch-packets), leaving detailed Acceptance under [Intent](../task-owner/references/direction.md#intent), code-localized editable paths, and execution method to the executing task owner.
 
 - **Project work.** Route open or multi-step requests as `Goal: open (Grill first)` with only verbatim user words and hard bounds. The executing owner investigates read-only, runs [Grill](../task-owner/references/direction.md#grill) directly with the user and delivers on confirmation. A process or model pick leaves the Goal open. Preserve a genuinely settled `Goal: locked` under [Handoff](../task-owner/references/direction.md#handoff). Apply [packet rules](../task-owner/references/production.md#topology) even to exploratory pre-work and isolate repository work.
 - **Read-only research child.** For required synthesis (routines, cross-project triage, comparisons) or an unreachable user, dispatch read-only `worker` probes. Keep project questions with the executing owner until direct contact is available.
