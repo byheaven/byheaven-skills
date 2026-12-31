@@ -841,6 +841,14 @@ class ByworkflowContractsTest(unittest.TestCase):
         # Retired phrase that previously invited Managers to author granular acceptance checklists
         self.assertNotIn("dispatched acceptance", manager.lower())
 
+    def test_grill_empty_frontier_executes_without_redundant_goal_recap(self) -> None:
+        direction = (BYWORKFLOW / "skills/task-owner/references/direction.md").read_text(encoding="utf-8")
+        grilling = (BYWORKFLOW / "skills/grilling/SKILL.md").read_text(encoding="utf-8")
+        for doc_name, text in (("direction.md", direction), ("grilling/SKILL.md", grilling)):
+            self.assertIn("without a separate Goal-recap confirmation round", text, f"{doc_name} missing skip-recap clause")
+            self.assertIn("effective action request", text, f"{doc_name} must scope direct execution to effective action requests")
+        self.assertNotIn("Is this the outcome you want this task to deliver?", direction)
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

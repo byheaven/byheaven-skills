@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.142.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.143.0...HEAD)
+
+## [0.143.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.142.0...byworkflow-0.143.0) (2026-12-30)
+
+**Direct execution once Grill empties** — When the user has already made an effective action request and their answers empty the design-tree frontier with no materially new decision or irreversible authorization remaining, `task-owner` and `grilling` now proceed directly into authorized execution without pausing for a redundant Goal-recap confirmation round, attaching a concise defaults note to the next artifact or delivery instead. Evaluations without an action request, material Goal shifts, and irreversible authorizations still confirm before acting.
 
 ## [0.142.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.141.0...byworkflow-0.142.0) (2026-12-30)
 
