@@ -437,7 +437,9 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertNotIn("scoring every applicable dimension", report.lower())
         self.assertNotIn("highest-standard judgment", report.lower())
         self.assertNotIn("`N/A`", report)
-        self.assertIn("2 FAIL, 1 BLOCKED, 14 PASS", report)
+        self.assertIn("real PASS", report)
+        self.assertIn("stand-in PASS", report)
+        self.assertIn("executor_fallback", report)
         self.assertIn("2. **Items**:", report)
 
     def test_dynamic_backpressure_rebound_and_surplus_contracts(self) -> None:

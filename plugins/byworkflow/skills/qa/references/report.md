@@ -1,6 +1,6 @@
 # Report shape
 
-Lead with the overall verdict line, for example `QA <change> at <sha>: 2 FAIL, 1 BLOCKED, 14 PASS (3 qualified)`, followed immediately by one concise **Highest-standard verdict** line (`MEETS BAR`, `BELOW BAR`, or `UNVERIFIED`) naming only blocking gaps or unverified dimensions per [Highest-standard bar](../../task-owner/references/evidence.md#highest-standard-bar) (skip per-dimension scorecard tables). Then cover the following, in the arrangement that serves its reader:
+Lead with the overall verdict line, separating real-layer passes from qualified stand-in passes, for example `QA <change> at <sha>: 2 FAIL, 1 BLOCKED, 11 real PASS, 3 stand-in PASS` (adding `executor_fallback` per [Delegating execution](delegating.md#accepting-a-run) when applicable), followed immediately by one concise **Highest-standard verdict** line (`MEETS BAR`, `BELOW BAR`, or `UNVERIFIED`) naming only blocking gaps or unverified dimensions per [Highest-standard bar](../../task-owner/references/evidence.md#highest-standard-bar) (skip per-dimension scorecard tables). Then cover the following, in the arrangement that serves its reader:
 
 1. **Subject**: sha, build or CI and deploy runs, environment, how the tested build was confirmed to contain the change, carriers and who drove each, all times with their zone.
 2. **Items**: one row per item: item, verdict with its qualifier, the raw observable, evidence path. A batch of changes on one deploy gets rows per change.

@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.144.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.145.0...HEAD)
+
+## [0.145.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.144.0...byworkflow-0.145.0) (2027-01-01)
+
+**Fail-visible verification, QA, and fallback reporting** — Tightened silent-degradation seams across `task-owner`, `qa`, `verifier`, and `surplus-quota`: degraded cross-family independence or effort on high-risk changes now revokes standing merge authorization instead of auto-merging; post-review head changes and dismissed `critical`/`high` findings require concise closeout disclosure while keeping the one-round review cap; `qa` separates real-layer passes from qualified stand-ins (never closing Always-QA classes `MEETS BAR` on stand-ins alone) and flags `executor_fallback` when delegated execution fails; `verifier` pauses (`Verdict: none (blocked)`) on spoiler-contaminated high-risk review packets; `task-owner` records material primary-tool workarounds in delivery summaries; and `surplus-quota` logs discarded claim counts for paired adoption-vs-discard observability instead of silent discard.
 
 ## [0.144.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.143.0...byworkflow-0.144.0) (2027-01-01)
 

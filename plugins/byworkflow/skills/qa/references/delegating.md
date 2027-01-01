@@ -21,7 +21,7 @@ Accept an item only when the owner has:
 - viewed those screenshots directly: fast executors judge from page structure and can miss what their own screenshots show, such as an empty state flashing before content loads;
 - scanned the run's logs and transcripts for secrets and unmasked identifiers before anything leaves the machine.
 
-Every other item stays NOT RUN under [Verdicts](../SKILL.md#verdicts). A run that leaves no usable evidence, or an executor that is unavailable, falls back to the owner driving the item itself, and the report names the blocker.
+Every other item stays NOT RUN under [Verdicts](../SKILL.md#verdicts). A run that leaves no usable evidence, or an executor that is unavailable, falls back to the owner driving the item itself; record `executor_fallback` alongside the blocker in the QA report and deployment diagnostic record so broken harnesses stay visible without treating complete owner-verified evidence as a user-blocking defect.
 
 ## Depth
 
