@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.143.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.144.0...HEAD)
+
+## [0.144.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.143.0...byworkflow-0.144.0) (2027-01-01)
+
+**Real-model proof for agent-invoked protocols** — New or changed model-invoked tools, optional structured fields, and model-supplied labels now follow a lightweight two-layer acceptance bar in `evidence.md`, `qa`, and `verifier`: prefer server-side safe defaults before asking models to remember labels, ship the decision-time discovery surface alongside competing-rule cleanup, verify real-harness discovery and wire serialization with one paired cold positive/negative model probe before delivery, and track post-deploy structured vs. fallback adoption diagnostically (without hard pass-rate targets) so dead protocols get fixed or deleted and redundant fallbacks can be retired.
 
 ## [0.143.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.142.0...byworkflow-0.143.0) (2026-12-30)
 

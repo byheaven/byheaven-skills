@@ -63,6 +63,17 @@ Test that each real hazard is blocked. Pair every denial test with a positive te
 
 Where telemetry or a read-only dependency can fail, go stale or report an unknown result, exercise both outcomes through the fault and recovery in the same session. Missing required proof still blocks the protected action. Verify that a latch stays within its scope and clears without a restart or manual reset once the policy permits the action again.
 
+### Agent-invoked protocols
+
+Before introducing a model-invoked tool, optional structured parameter, or model-supplied label, apply P3 design filtering first: prefer host- or server-side safe defaults and deterministic hooks whenever the system can infer the invariant reliably. Add or change an agent-invoked protocol only when the model itself must supply semantic intent; ship its discovery surface (system-prompt guidance, owning rule, or runtime instruction visible at decision time) and reconcile or retire competing rules in the same change.
+
+Unit and schema tests verify plugin plumbing only, never real model discovery or harness serialization. For any new or changed agent-invoked protocol, delivery Acceptance at the earliest real layer requires one paired cold real-model probe through the target harness with its real loaded instructions and tool-exposure mode (omitting tool or field name hints from the user prompt unless the feature itself injects them):
+
+1. **Natural positive scenario:** a fresh session independently discovers and invokes the protocol on the first attempt with valid wire arguments (exposing lazy-load blindness, competing rules, generation-order conflicts, and harness serialization quirks).
+2. **Negative abstention control:** a paired scenario where the condition does not apply completes cleanly without false invocation or prompt bloat.
+
+Skip this probe for ordinary UI, display, cache, or internal changes that do not alter an agent-invoked protocol. When a structured protocol ships alongside a legacy text or heuristic fallback, pair it with a read-only post-deploy diagnostic observation comparing structured adoption against fallback usage and first-attempt errors (diagnostic only—never a hard pass-rate target that invites prompt stuffing) so dead protocols get repaired or deleted and redundant legacy fallbacks can be retired once adoption stabilizes.
+
 ## Predicate closure
 
 Each predicate closes **confirmed**, **refuted**, or **unjudgeable**. Refuted predicates or refused required actions block completion until repaired or Direction changes. A predicate is unjudgeable only when objectively unreachable by agents (physical device feel, external human/vendor gate, or non-existent users—never a reachable live environment, test account, or vendor round-trip within budget), naming missing layer and settling observation. When reachable predicates pass while a required behavioral predicate stays unjudgeable, close only as a labeled **staged handoff** leading with each unverified behavior, reason, and next owner.

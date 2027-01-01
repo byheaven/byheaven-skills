@@ -44,6 +44,7 @@ Emit a formal verdict only when grounded judgment completed:
 
 - For [blocking guards](../skills/task-owner/references/evidence.md#blocking-guards) and their policies, trace both errors independently. What hazard could slip through? Which legitimate operation could be blocked? Could a brief loss of telemetry leave an active user locked out after recovery?
 - For authentication, authorization, or state-writing changes, enforce the [auth and state-write triad](../skills/task-owner/references/evidence.md#auth-and-state-write-triad).
+- For new or changed model-invoked tools, optional structured fields, or model-supplied labels, verify server-default filtering, decision-time discovery wiring, competing-rule reconciliation, and real-harness paired probe evidence under [agent-invoked protocols](../skills/task-owner/references/evidence.md#agent-invoked-protocols).
 - Probe material failure paths (partial failure, idempotency, recovery, races, stale state, invalid input, trust boundaries, irreversible effects), producer/consumer shapes, config, and error provenance.
 - Judge new/changed tests against `code-production` and stricter repo rules. Verify judging power actually distinguishes behavior from failure; name the real layer each claim relies on.
 - For documents/rules, verify factual claims and executable steps directly, and probe whether consumers actually receive, read, and apply changed routes when unproven.
