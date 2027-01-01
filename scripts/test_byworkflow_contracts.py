@@ -885,6 +885,19 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"{consumer_path.relative_to(ROOT)} must link to evidence.md#agent-invoked-protocols",
             )
 
+    def test_three_speed_event_driven_feedback_contract(self) -> None:
+        direction = (BYWORKFLOW / "skills/task-owner/references/direction.md").read_text(encoding="utf-8").lower()
+        evidence = (BYWORKFLOW / "skills/task-owner/references/evidence.md").read_text(encoding="utf-8").lower()
+        manager = (BYWORKFLOW / "skills/manager/SKILL.md").read_text(encoding="utf-8").lower()
+
+        for name, text in (("direction.md", direction), ("evidence.md", evidence), ("manager/SKILL.md", manager)):
+            self.assertIn("natural calendar cycles", text, f"{name} must restrict calendar windows to natural calendar cycles")
+        self.assertIn("sample-based stopping criteria", direction)
+        self.assertIn("isolated deployment canary", evidence)
+        self.assertIn("sample-based sequential early-stopping", evidence)
+        self.assertIn("zero-polling high-risk runtime anomaly alert", manager)
+        self.assertIn("sequential futility early-stopping", manager)
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
