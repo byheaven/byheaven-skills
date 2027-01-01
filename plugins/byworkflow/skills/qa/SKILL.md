@@ -11,7 +11,7 @@ QA observes one change on the real build and returns a **verdict** per item with
 
 Each item ends **PASS**, **FAIL**, **NOT RUN** or **BLOCKED**:
 
-- **PASS:** required outcome observed on the stated build by a check able to fail. Name every stand-in it rests on (`PASS (emulated 320 px)`, `PASS (stubbed 410)`); ground any stand-in contract (inputs, defaults, and override precedence) in the real target so it cannot mask real-layer defects, and observe the real layer directly whenever reachable.
+- **PASS:** required outcome observed on the stated build by a check able to fail. Separate real-layer passes from qualified stand-in passes (`PASS (emulated 320 px)`, `PASS (stubbed 410)`); ground any stand-in contract (inputs, defaults, and override precedence) in the real target so it cannot mask real-layer defects, and observe the real layer directly whenever reachable. A stand-in pass on an [always-QA](#always-qa) class never satisfies `MEETS BAR` on its own—leave the unverified real layer `UNVERIFIED` until observed directly or handed off explicitly.
 - **FAIL:** observed outcome contradicting expected behavior, with reproducing steps.
 - **NOT RUN:** unexecuted, unsettled evidence ([Owner acceptance](../task-owner/references/evidence.md#owner-acceptance) item 4), unread, skipped, unqualified stub, or correlated repeat.
 - **BLOCKED:** prerequisite outside QA's reach is missing (account, device, access, quota); name it and what unblocks it.

@@ -83,7 +83,7 @@ Choose work inside the project's mandate and the deployment's act-first, report-
 
 ### Quality brakes
 
-- **Engineering evidence (Zone 1):** Silently discard engineering claims that fail their applicable reproduction, independent disprover, or measured before/after bar. Zone 2 exploratory candidates follow [Exploration](../task-owner/references/exploration.md#reference-checks-and-triage) for both tracks.
+- **Engineering evidence (Zone 1):** Discard engineering claims that fail their applicable reproduction, independent disprover, or measured before/after bar, recording the discarded count and failure class in the run summary or durable ledger for paired adoption-vs-discard observability. Zone 2 exploratory candidates follow [Exploration](../task-owner/references/exploration.md#reference-checks-and-triage) for both tracks.
 - **Automatic regression circuit breaker:** Before any Zone 1 auto-merge, check the project's durable record (decision log, task ledger, or repository history for recent reverts) for an open breaker trip in that repository and class. If any Zone 1 surplus auto-merge breaks a shared target branch, causes a post-merge regression, or is reverted by the user, immediately record the trip (repository, class, cause) in that durable record and downgrade that repository's surplus work in that class to Zone 2 (local branch only—or a draft PR only where the repository explicitly requests draft pull requests) until root-caused and explicitly re-enabled by the user.
 - **Explicit low-quality noise brake:** Backpressure-bounded parallelism serves useful outcomes, never utilization; apply the noise-only brake in [Exploration](../task-owner/references/exploration.md#domain-scoped-boldness-and-noise-only-brake).
 
