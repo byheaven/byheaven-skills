@@ -849,6 +849,40 @@ class ByworkflowContractsTest(unittest.TestCase):
             self.assertIn("effective action request", text, f"{doc_name} must scope direct execution to effective action requests")
         self.assertNotIn("Is this the outcome you want this task to deliver?", direction)
 
+    def test_agent_invoked_protocol_acceptance_contract(self) -> None:
+        evidence_path = BYWORKFLOW / "skills/task-owner/references/evidence.md"
+        qa_path = BYWORKFLOW / "skills/qa/SKILL.md"
+        verifier_path = BYWORKFLOW / "agents/verifier.md"
+
+        evidence = evidence_path.read_text(encoding="utf-8")
+        anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(evidence)}
+        self.assertIn("agent-invoked-protocols", anchors)
+
+        section = evidence.partition("### Agent-invoked protocols\n")[2].partition("\n## ")[0].lower()
+        for cue in (
+            "server-side safe defaults",
+            "discovery surface",
+            "competing rules",
+            "paired cold real-model probe",
+            "natural positive scenario",
+            "negative abstention control",
+            "never a hard pass-rate target",
+            "legacy fallbacks can be retired",
+        ):
+            self.assertIn(cue, section, f"evidence.md#agent-invoked-protocols missing clause: {cue}")
+
+        for consumer_path in (qa_path, verifier_path):
+            resolved_links = {
+                ((consumer_path.parent / raw_target).resolve() if raw_target else consumer_path.resolve(), anchor)
+                for raw_target, anchor in MD_LINK.findall(consumer_path.read_text(encoding="utf-8"))
+                if not raw_target.startswith(("http://", "https://", "mailto:"))
+            }
+            self.assertIn(
+                (evidence_path.resolve(), "agent-invoked-protocols"),
+                resolved_links,
+                f"{consumer_path.relative_to(ROOT)} must link to evidence.md#agent-invoked-protocols",
+            )
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
