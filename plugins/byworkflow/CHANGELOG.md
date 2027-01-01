@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.145.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.146.0...HEAD)
+
+## [0.146.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.145.0...byworkflow-0.146.0) (2027-01-01)
+
+**Event-driven three-speed feedback & sample-based sequential stopping** — Replaced default calendar-day post-merge observation phrasing across `direction.md`, `evidence.md`, and `manager` with event-driven verification: changes modifying live runtimes, plugins, or hooks run an immediate isolated deployment canary on the first updated host before broader rollout; zero-polling high-risk runtime anomaly alerts route directly into the deployment's autonomous improvement protocol alongside post-delivery friction receipts; and later-real-use observations (including structured-vs-fallback protocol diagnostics) settle or trigger repair via real settled samples and mathematical futility early-stopping, reserving fixed calendar windows strictly for effects objectively constrained by natural calendar cycles.
 
 ## [0.145.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.144.0...byworkflow-0.145.0) (2027-01-01)
 
