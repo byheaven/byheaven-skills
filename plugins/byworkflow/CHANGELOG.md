@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.2...HEAD)
+
+## [0.148.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.1...byworkflow-0.148.2) (2027-01-02)
+
+**Calibrated judges and error discovery** — `ai-evals` now calibrates binary LLM judges with human-gold TPR/TNR, Rogan-Gladen prevalence bias correction, and Bootstrap 95% confidence intervals, adds human-first trace error discovery with disposable single-file HTML viewers, and tightens judge prompt and blind-sentinel isolation without static sample caps or persistent annotation platforms.
+
+### Improvements
+
+- **Judge calibration and power** Binary LLM judges now measure TPR and TNR against human gold labels, apply Rogan-Gladen bias correction with joint Bootstrap 95% CIs, account for single-run false-red/false-green and low-prevalence PPV traps, and re-verify calibration after major model or grader changes without arbitrary static sample-size floors
+- **Error discovery and trace inspection** Trace review now combines deduplicated dimension-stratified and random baseline sampling, human-first open coding with on-demand AI back-scans, distinct-record failure counting, and disposable single-file HTML review pages in scratch instead of hardcoded split ratios or persistent platforms
+- **Judge prompt and sentinel isolation** LLM judges now write critique before binary `Pass`/`Fail` verdicts, restrict few-shot examples to `train` data, keep held-out answer keys physically separate from train files, and identify blind sanity sentinels with cryptographically random opaque IDs rather than readable `"sanity_*"` markers
 
 ## [0.148.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.0...byworkflow-0.148.1) (2027-01-02)
 

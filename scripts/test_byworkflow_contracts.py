@@ -1285,6 +1285,106 @@ class ByworkflowContractsTest(unittest.TestCase):
                 f"3-tier replay fixture must include a contrasting pair for {required_pair}",
             )
 
+    def test_ai_evals_calibration_error_discovery_and_isolation_contracts(self) -> None:
+        ai_evals_path = BYWORKFLOW / "skills/ai-evals/SKILL.md"
+        ai_evals = ai_evals_path.read_text(encoding="utf-8")
+        low = ai_evals.lower()
+
+        # Single-skill containment: no fragmented companion eval skills added
+        for forbidden_skill in (
+            "error-discovery",
+            "validate-evaluator",
+            "build-review-interface",
+            "write-judge-prompt",
+            "eval-audit",
+            "evals-start",
+        ):
+            self.assertFalse(
+                (BYWORKFLOW / "skills" / forbidden_skill).exists(),
+                f"ai-evals upgrades must stay inside skills/ai-evals rather than adding skills/{forbidden_skill}",
+            )
+
+        # Anchor and cross-section link integrity
+        anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(ai_evals)}
+        self.assertIn("2-error-discovery-and-lightweight-trace-review", anchors)
+        self.assertIn(
+            ("", "2-error-discovery-and-lightweight-trace-review"),
+            MD_LINK.findall(ai_evals),
+            "Iteration guidance must link to #2-error-discovery-and-lightweight-trace-review",
+        )
+
+        # 1. Binary judge TPR/TNR calibration + Rogan-Gladen bias correction + Bootstrap 95% CI + power/prevalence
+        for cue in (
+            "tpr",
+            "tnr",
+            "human-labeled ground truth",
+            "rogan-gladen",
+            "(p_obs + tnr - 1) / (tpr + tnr - 1)",
+            "tpr + tnr > 1",
+            "bootstrap 95% ci",
+            "low true failure prevalence",
+            "ppv",
+            "false-red",
+            "false-green",
+            "arbitrary static sample-size floors",
+        ):
+            self.assertIn(cue, low, f"ai-evals/SKILL.md missing calibration/power clause: {cue}")
+
+        # 2. Error discovery: dimension-stratified + random baseline, human-first open coding + on-demand AI back-scan, distinct records
+        for cue in (
+            "dimension-stratified + random sampling",
+            "deduplicated across strata",
+            "without hardcoded mechanical cluster/random ratios",
+            "human-first open coding",
+            "on demand",
+            "back-scan",
+            "distinct records",
+            "never raw annotation counts",
+            "never let ai invent the taxonomy autonomously",
+            "persistent background annotation daemons",
+        ):
+            self.assertIn(cue, low, f"ai-evals/SKILL.md missing error-discovery clause: {cue}")
+
+        # 3. Disposable single-file HTML viewer in scratch, no persistent review platform
+        for cue in (
+            "single-file html",
+            "~/tmp/<task>/",
+            "delete it once the review closes",
+            "persistent web annotation platform",
+        ):
+            self.assertIn(cue, low, f"ai-evals/SKILL.md missing disposable-viewer clause: {cue}")
+
+        # 4. Judge prompt & isolation discipline: critique before Pass/Fail, train-only few-shot, opaque blind sentinel IDs
+        for cue in (
+            "critique before verdict",
+            "`critique`",
+            "`pass`/`fail`",
+            "`train`-only few-shot isolation",
+            "strictly from `train` data",
+            "opaque blind sentinels",
+            "cryptographically random opaque ids",
+            '`"sanity_*"`',
+            "physically separate from `train` files",
+        ):
+            self.assertIn(cue, low, f"ai-evals/SKILL.md missing judge/isolation clause: {cue}")
+
+        # Preserved user-input prompts
+        for exact_prompt in (
+            '"Here are the proposed eval cases (<N> cases). Are they representative, and should any be added, changed, or removed?"',
+            '"Here are the pilot outputs and grades. Would you score any differently, and do you approve running the full eval (<N> cases × <R> reps)?"',
+            '"This change modifies the eval harness or grader (<files>). Review the diff and confirm whether to update the eval and re-baseline?"',
+        ):
+            self.assertIn(exact_prompt, ai_evals, f"ai-evals/SKILL.md must preserve user prompt: {exact_prompt}")
+
+        # Zero static mechanical caps or retired hardcoded sampling ratios
+        mech_cap_re = re.compile(
+            r"\b(?:max|at most|no more than|within)\s+\d+\s+(?:minutes?|mins?|seconds?|words?|lines?|steps?|chars?|characters?)\b",
+            re.I,
+        )
+        self.assertEqual(mech_cap_re.findall(ai_evals), [], "ai-evals/SKILL.md must not introduce static mechanical caps")
+        for forbidden in ("20–50 cases", "2–3 consecutive rounds", "60–70%", "30–40%", "watch_annotations"):
+            self.assertNotIn(forbidden, low, f"ai-evals/SKILL.md must not retain hardcoded/daemon phrasing `{forbidden}`")
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

@@ -1,3 +1,3 @@
 interface:
   display_name: "AI Evals"
-  short_description: "Build, audit, and hillclimb AI evals without overfitting"
+  short_description: "Build, audit, calibrate, and hillclimb AI evals and trace error discovery"
