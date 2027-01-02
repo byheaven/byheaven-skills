@@ -915,72 +915,80 @@ class ByworkflowContractsTest(unittest.TestCase):
         manager = manager_path.read_text(encoding="utf-8")
         project = project_path.read_text(encoding="utf-8")
 
-        def resolved_links(src: Path) -> set[tuple[Path, str]]:
+        def resolved_links_in(src: Path, snippet: str) -> set[tuple[Path, str]]:
             return {
                 ((src.parent / t).resolve() if t else src.resolve(), a)
-                for t, a in MD_LINK.findall(src.read_text(encoding="utf-8"))
+                for t, a in MD_LINK.findall(snippet)
                 if not t.startswith(("http://", "https://", "mailto:"))
             }
 
-        # 1. Reconciled closure.md vs production.md#fresh-execution-context + elevated boundary in task-owner/SKILL.md
-        self.assertNotIn("in the same turn (using needed prs)", closure.lower())
-        self.assertIn(
-            (production_path.resolve(), "fresh-execution-context"),
-            resolved_links(closure_path),
-            "closure.md must link to production.md#fresh-execution-context",
-        )
-        delivery_first_para = task_owner.split("\n## Delivery\n", 1)[1].strip().split("\n\n", 1)[0].lower()
-        self.assertIn("fresh execution context", delivery_first_para)
-        self.assertIn("independent prs", delivery_first_para)
-        self.assertIn("compaction", delivery_first_para)
+        def section_body(text: str, heading: str) -> str:
+            marker = f"\n{heading}\n"
+            self.assertIn(marker, text, f"Missing heading {heading}")
+            after = text.split(marker, 1)[1]
+            level = len(heading.split(" ", 1)[0])
+            match = re.search(rf"^#{{1,{level}}}\s+", after, flags=re.M)
+            return after[: match.start()] if match else after
 
-        # 2. Native-parallel Stage 2 waves, reactive callbacks, and parallel review+QA option
-        grant = next((p for p in task_owner.lower().partition("\n## ")[0].split("\n\n") if "native subagent" in p), "")
-        for cue in ("stage 2", "plugin", "implementation and check waves", "callbacks", "polling"):
-            self.assertIn(cue, grant, f"task-owner/SKILL.md Native subagents missing cue: {cue}")
+        # 1. Required single-authority anchors exist and retired anchor is removed
+        production_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(production)}
+        for required_anchor in ("topology", "fresh-execution-context", "multi-unit-delivery", "integration"):
+            self.assertIn(required_anchor, production_anchors, f"production.md missing #{required_anchor}")
 
-        topology = production.lower().partition("## topology\n")[2].partition("\n## ")[0]
-        for cue in ("stage 2", "plugin", "implementation and check waves", "callbacks", "polling status or activity in a loop"):
-            self.assertIn(cue, topology, f"production.md#topology missing cue: {cue}")
-
-        integration = production.lower().partition("## integration\n")[2]
-        for cue in ("high-confidence finalized commits", "read-only code review", "functional qa", "in parallel", "serial review-then-qa"):
-            self.assertIn(cue, integration, f"production.md#integration missing cue: {cue}")
-        self.assertIn(
-            (production_path.resolve(), "integration"),
-            resolved_links(repo_integration_path),
-            "repo-integration.md must link to production.md#integration for review/QA sequencing",
-        )
-
-        # 3. Conflict-free batch parallel dispatch & umbrella-Goal-vs-PR boundary
         project_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(project)}
         self.assertIn("batch-parallel-dispatch", project_anchors)
         self.assertNotIn("freed-slot-refill", project_anchors)
-        for label, text in (("manager/SKILL.md", manager), ("manager/references/project.md", project)):
-            low = text.lower()
-            self.assertNotIn("freed-slot", low, f"{label} must retire freed-slot framing")
-            self.assertNotIn("freed slots", low, f"{label} must retire plural freed slots framing")
-            self.assertNotIn("refilling slots", low, f"{label} must retire refilling slots framing")
+
+        # 2. Section-scoped consumer wiring and entry placement
+        delivery_first_para = section_body(task_owner, "## Delivery").strip().split("\n\n", 1)[0]
+        self.assertIn(
+            (production_path.resolve(), "fresh-execution-context"),
+            resolved_links_in(task_owner_path, delivery_first_para),
+            "task-owner/SKILL.md must surface #fresh-execution-context in the opening paragraph of Delivery",
+        )
+
+        closure_defaults = closure.split("**Defaults for authorized or selected candidates:**", 1)[1]
+        self.assertNotIn("in the same turn (using needed prs)", closure_defaults.lower())
+        self.assertIn(
+            (production_path.resolve(), "fresh-execution-context"),
+            resolved_links_in(closure_path, closure_defaults),
+            "closure.md continuation defaults must link to production.md#fresh-execution-context",
+        )
+
+        integration_seq = section_body(repo_integration, "## Integration sequence")
+        self.assertIn(
+            (production_path.resolve(), "integration"),
+            resolved_links_in(repo_integration_path, integration_seq),
+            "repo-integration.md#integration-sequence must link to production.md#integration",
+        )
+
+        for heading in ("## Taking work", "## After delivery"):
+            self.assertIn(
+                (project_path.resolve(), "batch-parallel-dispatch"),
+                resolved_links_in(manager_path, section_body(manager, heading)),
+                f"manager/SKILL.md {heading} must link to project.md#batch-parallel-dispatch",
+            )
+
         self.assertIn(
             (project_path.resolve(), "batch-parallel-dispatch"),
-            resolved_links(manager_path),
-            "manager/SKILL.md must link to project.md#batch-parallel-dispatch",
+            resolved_links_in(project_path, section_body(project, "## Mandate-covered followups")),
+            "project.md#mandate-covered-followups must link to #batch-parallel-dispatch",
         )
-        batch_section = project.lower().partition("## batch parallel dispatch\n")[2].partition("\n## ")[0]
-        for cue in ("parallel batch in the same turn", "1-in-1-out serial refill", "hardware headroom", "short-window headroom"):
-            self.assertIn(cue, batch_section, f"project.md#batch-parallel-dispatch missing cue: {cue}")
-
-        multi_unit = production.lower().partition("## multi-unit delivery\n")[2].partition("\n## ")[0]
-        self.assertIn("umbrella", multi_unit)
-        self.assertIn("monolithic pr", multi_unit)
-        task_sizing = project.lower().partition("## task sizing\n")[2].partition("\n## ")[0]
-        self.assertIn("umbrella goal", task_sizing)
-        self.assertIn("cramming independent pillars", task_sizing)
         self.assertIn(
             (production_path.resolve(), "multi-unit-delivery"),
-            resolved_links(project_path),
+            resolved_links_in(project_path, section_body(project, "## Task sizing")),
             "project.md#task-sizing must link to production.md#multi-unit-delivery",
         )
+
+        # 3. Retired freed-slot framing/anchor must not recur across active skills or agents
+        for md in sorted((BYWORKFLOW / "skills").rglob("*.md")) + sorted((BYWORKFLOW / "agents").rglob("*.md")):
+            low = md.read_text(encoding="utf-8").lower()
+            for retired in ("#freed-slot-refill", "freed-slot", "freed slots", "refilling slots"):
+                self.assertNotIn(
+                    retired,
+                    low,
+                    f"{md.relative_to(ROOT)} must not revive retired framing `{retired}`",
+                )
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}

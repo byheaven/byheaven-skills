@@ -19,7 +19,7 @@ Execution choices within the commitment are yours. Route choices outside your au
 
 ## Delivery
 
-**Fresh execution context:** keep user dialogue continuous here, but never reuse a hot session across independent PRs or continue editing or reworking after compaction—dispatch a fresh execution context per [Fresh execution context](references/production.md#fresh-execution-context) (resuming the recorded writer/worktree only for same-PR, same-scope uncompacted rework).
+**Fresh execution context:** keep user dialogue continuous here, but never reuse a hot session across independent PRs or continue editing or reworking after compaction—dispatch a fresh execution context per [Fresh execution context](references/production.md#fresh-execution-context) (reusing the recorded writer only for uncompacted same-scope rework).
 
 Put all per-run scratch (recordings, browser traces, temporary browser profiles, large logs) in a task directory under the machine's retention-managed scratch root (e.g., `~/tmp/<task>/`); provider conversation storage is outside that root even when named `scratch`.
 
