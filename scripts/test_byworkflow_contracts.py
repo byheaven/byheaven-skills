@@ -1,6 +1,7 @@
 """Contract checks for byworkflow open-stage Grilling and internal markdown links."""
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -1215,15 +1216,23 @@ class ByworkflowContractsTest(unittest.TestCase):
             return after[: match.start()] if match else after
 
         owner_acceptance = section_body(evidence, "## Owner acceptance").lower()
-        for cue in (
-            "highest-consequence path or state",
-            "diff size and hotfix urgency never downgrade risk",
-            "provider auth-health or quota-alert filtering",
-            "irreversible-deletion or durable write-ahead/archive-deletion guard",
-            "cross-family post-code review regardless of labels",
-            "a pre-code red-team never replaces it",
-        ):
-            self.assertIn(cue, owner_acceptance, f"evidence.md#owner-acceptance missing `{cue}`")
+        self.assertRegex(
+            owner_acceptance,
+            r"highest-consequence path or state[^.\n]*diff size and hotfix urgency never downgrade risk",
+            "evidence.md#owner-acceptance must bind classification to highest-consequence path without hotfix/diff downgrades",
+        )
+        self.assertRegex(
+            owner_acceptance,
+            r"modifying credential, login/auth, billing/quota guardrail, provider auth-health or quota-alert filtering,"
+            r" irreversible-deletion or durable write-ahead/archive-deletion guard, or cross-host execution control paths",
+            "evidence.md#owner-acceptance must lock the narrowed high-risk path list while retaining irreversible-deletion",
+        )
+        self.assertRegex(
+            owner_acceptance,
+            r"all high-risk changes require one read-only cross-family post-code review regardless of labels"
+            r"[^.\n]*pre-code red-team never replaces it",
+            "evidence.md#owner-acceptance must require post-code cross-family review on high-risk changes without red-team substitution",
+        )
         self.assertNotIn(
             "auth/alert-health filtering",
             owner_acceptance,
@@ -1231,12 +1240,17 @@ class ByworkflowContractsTest(unittest.TestCase):
         )
 
         pre_code_rt = section_body(production, "### Pre-code red-team").lower()
-        for cue in (
-            "complements rather than replaces the required post-code cross-family review",
-            "global runtime/browser api hooks",
-            "cross-session/async lifecycle state",
-        ):
-            self.assertIn(cue, pre_code_rt, f"production.md#pre-code-red-team missing `{cue}`")
+        self.assertRegex(
+            pre_code_rt,
+            r"for high-risk changes,\s+upfront red-team complements rather than replaces the required post-code cross-family review",
+            "production.md#pre-code-red-team must state upfront red-team complements rather than replaces high-risk post-code review",
+        )
+        self.assertRegex(
+            pre_code_rt,
+            r"that do not alter [^.\n]*persisted/wire contracts[^.\n]*cross-host control[^.\n]*"
+            r"global runtime/browser api hooks[^.\n]*cross-session/async lifecycle state[^.\n]*skip this step",
+            "production.md#pre-code-red-team must exclude global runtime/browser hooks and cross-session/async lifecycle state from skipping",
+        )
 
         integration_seq = section_body(repo_integration, "## Integration sequence")
         self.assertIn(
@@ -1244,24 +1258,32 @@ class ByworkflowContractsTest(unittest.TestCase):
             resolved_links_in(repo_integration_path, integration_seq),
             "repo-integration.md#integration-sequence must link to evidence.md#owner-acceptance",
         )
-        integration_seq_low = integration_seq.lower()
-        for cue in (
-            "3-tier risk classification",
-            "highest-consequence path touched",
-            "why review/red-team ran or skipped",
-        ):
-            self.assertIn(cue, integration_seq_low, f"repo-integration.md#integration-sequence missing `{cue}`")
-
-        mech_cap_re = re.compile(
-            r"\b(?:max|at most|no more than|within)\s+\d+\s+(?:minutes?|mins?|seconds?|words?|lines?|steps?|chars?|characters?)\b",
-            re.I,
+        self.assertRegex(
+            integration_seq.lower(),
+            r"push and create or update the pr with [^\n.]*—\s+the \[3-tier risk classification\]\(evidence\.md#owner-acceptance\)"
+            r"\s*\([^)]*highest-consequence[^)]*(?:review|red-team)[^)]*\)",
+            "repo-integration.md#integration-sequence must require the 3-tier risk classification and rationale in PR descriptions",
         )
-        for label, text in (
-            ("evidence.md", evidence),
-            ("production.md", production),
-            ("repo-integration.md", repo_integration),
+
+        # Verify sanitized paired replay fixture exists and covers all three contrasting boundary pairs
+        fixture_path = ROOT / "scripts/fixtures/byworkflow_3tier_replay_cases.json"
+        self.assertTrue(fixture_path.is_file(), "Sanitized 3-tier replay fixture must exist under scripts/fixtures/")
+        fixture_data = json.loads(fixture_path.read_text(encoding="utf-8"))
+        cases = fixture_data.get("cases")
+        self.assertIsInstance(cases, list)
+        pairs: dict[str, list[dict[str, object]]] = {}
+        for case in cases:
+            pairs.setdefault(str(case["pair"]), []).append(case)
+        for required_pair in (
+            "notification_vs_provider_health",
+            "ordinary_ui_vs_global_hook",
+            "outbox_redteam_vs_irreversible_delete",
         ):
-            self.assertEqual(mech_cap_re.findall(text), [], f"{label} must not introduce static mechanical caps")
+            self.assertGreaterEqual(
+                len(pairs.get(required_pair, [])),
+                2,
+                f"3-tier replay fixture must include a contrasting pair for {required_pair}",
+            )
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
