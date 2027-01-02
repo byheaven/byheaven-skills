@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.2...HEAD)
+
+## [0.148.2](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.1...byworkflow-0.148.2) (2027-01-02)
+
+**Calibrated judges and error discovery** — Separate genuine regressions and gains from judge bias and single-run noise in `ai-evals`, inspect real traces through human-first error discovery and disposable single-file HTML viewers, and tighten judge prompt and blind-sentinel isolation without static sample caps or persistent annotation platforms.
+
+### Improvements
+
+- **Judge calibration and paired power** Binary LLM judges now measure true positive and true negative rates against independent human gold labels, verify transfer or re-calibrate per affected variant or slice, apply Rogan-Gladen prevalence bias correction with joint case-clustered Bootstrap 95% CIs, preserve paired delta CI half-widths for variant promotion, and flag single-run false-red/false-green and low-prevalence false-positive traps without arbitrary static sample-size floors
+- **Error discovery and disposable trace review** Trace discovery now pairs deduplicated dimension-stratified and random baseline sampling with human-first open coding (asking the user before scanning when notes do not yet exist), on-demand AI back-scans, distinct-record counting separated from unbiased or design-weighted prevalence estimates, and disposable single-file HTML review pages in scratch
+- **Judge prompt and sentinel isolation** LLM judges now write critique strictly before binary `Pass`/`Fail` verdicts, source few-shot examples strictly from `train` data, separate held-out answer keys from train files where feasible while preserving held-out context isolation during tuning, and identify blind sanity sentinels with cryptographically random opaque IDs rather than readable `"sanity_*"` markers
 
 ## [0.148.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.0...byworkflow-0.148.1) (2027-01-02)
 
