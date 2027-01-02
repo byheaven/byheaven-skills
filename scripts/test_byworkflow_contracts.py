@@ -805,6 +805,8 @@ class ByworkflowContractsTest(unittest.TestCase):
             ("direction.md", direction),
             ("production.md", production),
             ("evidence.md", evidence),
+            ("closure.md", (BYWORKFLOW / "skills/task-owner/references/closure.md").read_text(encoding="utf-8")),
+            ("repo-integration.md", (BYWORKFLOW / "skills/task-owner/references/repo-integration.md").read_text(encoding="utf-8")),
             ("manager/SKILL.md", manager),
             ("manager/references/project.md", (BYWORKFLOW / "skills/manager/references/project.md").read_text(encoding="utf-8")),
             ("task-owner/SKILL.md", task_owner),
@@ -897,6 +899,88 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("sample-based sequential early-stopping", evidence)
         self.assertIn("zero-polling high-risk runtime anomaly alert", manager)
         self.assertIn("sequential futility early-stopping", manager)
+
+    def test_fresh_context_parallel_waves_and_batch_dispatch_contracts(self) -> None:
+        task_owner_path = BYWORKFLOW / "skills/task-owner/SKILL.md"
+        closure_path = BYWORKFLOW / "skills/task-owner/references/closure.md"
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        repo_integration_path = BYWORKFLOW / "skills/task-owner/references/repo-integration.md"
+        manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
+        project_path = BYWORKFLOW / "skills/manager/references/project.md"
+
+        task_owner = task_owner_path.read_text(encoding="utf-8")
+        closure = closure_path.read_text(encoding="utf-8")
+        production = production_path.read_text(encoding="utf-8")
+        repo_integration = repo_integration_path.read_text(encoding="utf-8")
+        manager = manager_path.read_text(encoding="utf-8")
+        project = project_path.read_text(encoding="utf-8")
+
+        def resolved_links(src: Path) -> set[tuple[Path, str]]:
+            return {
+                ((src.parent / t).resolve() if t else src.resolve(), a)
+                for t, a in MD_LINK.findall(src.read_text(encoding="utf-8"))
+                if not t.startswith(("http://", "https://", "mailto:"))
+            }
+
+        # 1. Reconciled closure.md vs production.md#fresh-execution-context + elevated boundary in task-owner/SKILL.md
+        self.assertNotIn("in the same turn (using needed prs)", closure.lower())
+        self.assertIn(
+            (production_path.resolve(), "fresh-execution-context"),
+            resolved_links(closure_path),
+            "closure.md must link to production.md#fresh-execution-context",
+        )
+        delivery_first_para = task_owner.split("\n## Delivery\n", 1)[1].strip().split("\n\n", 1)[0].lower()
+        self.assertIn("fresh execution context", delivery_first_para)
+        self.assertIn("independent prs", delivery_first_para)
+        self.assertIn("compaction", delivery_first_para)
+
+        # 2. Native-parallel Stage 2 waves, reactive callbacks, and parallel review+QA option
+        grant = next((p for p in task_owner.lower().partition("\n## ")[0].split("\n\n") if "native subagent" in p), "")
+        for cue in ("stage 2", "plugin", "implementation and check waves", "callbacks", "polling"):
+            self.assertIn(cue, grant, f"task-owner/SKILL.md Native subagents missing cue: {cue}")
+
+        topology = production.lower().partition("## topology\n")[2].partition("\n## ")[0]
+        for cue in ("stage 2", "plugin", "implementation and check waves", "callbacks", "polling status or activity in a loop"):
+            self.assertIn(cue, topology, f"production.md#topology missing cue: {cue}")
+
+        integration = production.lower().partition("## integration\n")[2]
+        for cue in ("high-confidence finalized commits", "read-only code review", "functional qa", "in parallel", "serial review-then-qa"):
+            self.assertIn(cue, integration, f"production.md#integration missing cue: {cue}")
+        self.assertIn(
+            (production_path.resolve(), "integration"),
+            resolved_links(repo_integration_path),
+            "repo-integration.md must link to production.md#integration for review/QA sequencing",
+        )
+
+        # 3. Conflict-free batch parallel dispatch & umbrella-Goal-vs-PR boundary
+        project_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(project)}
+        self.assertIn("batch-parallel-dispatch", project_anchors)
+        self.assertNotIn("freed-slot-refill", project_anchors)
+        for label, text in (("manager/SKILL.md", manager), ("manager/references/project.md", project)):
+            low = text.lower()
+            self.assertNotIn("freed-slot", low, f"{label} must retire freed-slot framing")
+            self.assertNotIn("freed slots", low, f"{label} must retire plural freed slots framing")
+            self.assertNotIn("refilling slots", low, f"{label} must retire refilling slots framing")
+        self.assertIn(
+            (project_path.resolve(), "batch-parallel-dispatch"),
+            resolved_links(manager_path),
+            "manager/SKILL.md must link to project.md#batch-parallel-dispatch",
+        )
+        batch_section = project.lower().partition("## batch parallel dispatch\n")[2].partition("\n## ")[0]
+        for cue in ("parallel batch in the same turn", "1-in-1-out serial refill", "hardware headroom", "short-window headroom"):
+            self.assertIn(cue, batch_section, f"project.md#batch-parallel-dispatch missing cue: {cue}")
+
+        multi_unit = production.lower().partition("## multi-unit delivery\n")[2].partition("\n## ")[0]
+        self.assertIn("umbrella", multi_unit)
+        self.assertIn("monolithic pr", multi_unit)
+        task_sizing = project.lower().partition("## task sizing\n")[2].partition("\n## ")[0]
+        self.assertIn("umbrella goal", task_sizing)
+        self.assertIn("cramming independent pillars", task_sizing)
+        self.assertIn(
+            (production_path.resolve(), "multi-unit-delivery"),
+            resolved_links(project_path),
+            "project.md#task-sizing must link to production.md#multi-unit-delivery",
+        )
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
