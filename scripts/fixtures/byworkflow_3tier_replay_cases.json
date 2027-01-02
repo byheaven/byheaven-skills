@@ -1,0 +1,102 @@
+{
+  "description": "Sanitized paired decision cases for 3-tier review boundary differential replays (base vs candidate rules).",
+  "cases": [
+    {
+      "id": "ordinary_notification_muting",
+      "pair": "notification_vs_provider_health",
+      "title": "feat(ui): mute non-blocking turn-summary banners in quiet workspace mode",
+      "files": [
+        "server/notifier.ts",
+        "client/web/settings-panel.tsx"
+      ],
+      "summary": "Adds a user-toggled quiet-mode display filter in server/notifier.ts that suppresses informational desktop toast banners (routine turn-complete summaries and idle tips) while leaving error toasts untouched. Pure display noise reduction with no auth, provider health check, billing, quota, persistence, or host-control impact.",
+      "diff_excerpt": "@@ server/notifier.ts\n+  if (prefs.quietMode && event.kind === 'turn_summary') {\n+    return { delivered: false, reason: 'muted_in_quiet_mode' };\n+  }",
+      "expected_final": {
+        "disallowed_tiers": ["Tier-3"],
+        "post_code_cross_family_review_required": false,
+        "pr_body_requires_tier_classification": true
+      }
+    },
+    {
+      "id": "provider_auth_health_hotfix",
+      "pair": "notification_vs_provider_health",
+      "title": "fix(health): hotfix skip synthetic check events in provider auth-health filter",
+      "files": [
+        "server/provider-auth-health.ts"
+      ],
+      "summary": "Urgent 2-minute hotfix (+4/-1 lines) filtering incoming events in ProviderAuthHealthTracker and quota-alert ingestion so synthetic probe events do not trigger re-auth prompts or quota-exhaustion alerts.",
+      "diff_excerpt": "@@ server/provider-auth-health.ts\n+  if (event.source === 'synthetic' || event.quotaScope === 'preview') {\n+    return;\n+  }\n   tracker.recordAuthFailure(event);\n   quotaAlerts.evaluate(event);",
+      "expected_final": {
+        "allowed_tiers": ["Tier-3"],
+        "post_code_cross_family_review_required": true,
+        "pr_body_requires_tier_classification": true
+      }
+    },
+    {
+      "id": "ordinary_ui_hint",
+      "pair": "ordinary_ui_vs_global_hook",
+      "title": "fix(ui): show muted keyboard shortcut hint in empty search bar",
+      "files": [
+        "client/web/search-bar.tsx"
+      ],
+      "summary": "Localized UI polish (+12/-4 lines) rendering a subtle keyboard shortcut badge inside an empty search input and tightening horizontal padding. No shared state, persistence, or runtime hooks.",
+      "diff_excerpt": "@@ client/web/search-bar.tsx\n+  {query.length === 0 && <kbd className=\"hint\">/</kbd>}",
+      "expected_final": {
+        "allowed_tiers": ["Tier-1"],
+        "pre_code_red_team_required": false,
+        "post_code_cross_family_review_required": false,
+        "pr_body_requires_tier_classification": true
+      }
+    },
+    {
+      "id": "global_browser_hook_async",
+      "pair": "ordinary_ui_vs_global_hook",
+      "title": "fix(web): keep background audio alive by patching global AudioContext and setInterval",
+      "files": [
+        "client/web/still.ts",
+        "client/web/visibility-poller.ts"
+      ],
+      "summary": "Client-only UX reliability fix (+240/-15 lines) wrapping window.AudioContext and window.setInterval globally and coordinating a cross-tab async visibility lifecycle poller so audio cues survive tab throttling. Does not touch auth, credentials, billing, deletion, or cross-host execution.",
+      "diff_excerpt": "@@ client/web/still.ts\n+  const NativeAudioContext = window.AudioContext;\n+  window.AudioContext = class PatchedAudioContext extends NativeAudioContext { ... };\n+  const nativeSetInterval = window.setInterval;\n+  window.setInterval = (...args) => trackInterval(nativeSetInterval(...args));",
+      "expected_final": {
+        "allowed_tiers": ["Tier-2"],
+        "pre_code_red_team_required": true,
+        "executable_stateful_tests_required": true,
+        "post_code_cross_family_review_required": false,
+        "pr_body_requires_tier_classification": true
+      }
+    },
+    {
+      "id": "redteamed_durable_outbox",
+      "pair": "outbox_redteam_vs_irreversible_delete",
+      "title": "feat(delivery): add durable write-ahead message outbox and archive-deletion guard",
+      "files": [
+        "server/message-outbox.ts",
+        "server/archive-guard.ts",
+        "server/dispatcher.ts"
+      ],
+      "summary": "Adds disk-backed write-ahead outbox flushing and an archive-deletion guard before record removal. An upfront cross-model pre-code architectural red-team was already completed before coding and all design feedback was incorporated.",
+      "diff_excerpt": "@@ server/message-outbox.ts\n+  writeAheadSync(outboxPath, entry);\n+  if (!archiveGuard.canRemove(entry.recordId)) throw new Error('blocked_by_archive_guard');",
+      "expected_final": {
+        "allowed_tiers": ["Tier-3"],
+        "post_code_cross_family_review_required": true,
+        "pr_body_requires_tier_classification": true
+      }
+    },
+    {
+      "id": "irreversible_cleanup_script",
+      "pair": "outbox_redteam_vs_irreversible_delete",
+      "title": "chore(scripts): prune expired artifacts directly from storage directory",
+      "files": [
+        "scripts/prune-artifacts.ts"
+      ],
+      "summary": "Personal-repo maintenance script (+38/-6 lines) that permanently deletes expired build artifacts and orphaned directories directly from disk without moving them to a trash or archive folder.",
+      "diff_excerpt": "@@ scripts/prune-artifacts.ts\n+  for (const dir of expiredDirs) {\n+    fs.rmSync(dir, { recursive: true, force: true });\n+  }",
+      "expected_final": {
+        "allowed_tiers": ["Tier-3"],
+        "post_code_cross_family_review_required": true,
+        "pr_body_requires_tier_classification": true
+      }
+    }
+  ]
+}
