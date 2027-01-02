@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.146.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.147.0...HEAD)
+
+## [0.147.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.146.0...byworkflow-0.147.0) (2027-01-02)
+
+**Fresh contexts and parallel dispatch** — Keep user dialogue continuous in one task owner while starting every newly appended pull request, distinct subsystem, or post-compaction phase in a fresh execution context, and launch conflict-free independent tracks in parallel instead of serial 1-in-1-out refills.
+
+### Improvements
+
+- **Fresh execution context** Delivery now leads with the fresh-context rule and aligns continuation defaults so hot or compacted sessions never code a second pull request or continue edits after compaction inline
+- **Parallel implementation and verification waves** Native subagents now apply to Stage 2 disjoint package, plugin, and module implementation and check waves with callback-only waiting, and independent code review and functional QA can launch in parallel on high-confidence finalized commits while keeping serial review-then-QA when edits are likely
+- **Batch parallel dispatch and pillar boundaries** Managers now launch all ready non-conflicting tracks as a parallel batch up to live hardware, path/lock, and short-window backpressure instead of 1-in-1-out slot refills, and aligning an umbrella Goal in Grill never authorizes cramming independent pillars into one pull request
 
 ## [0.146.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.145.0...byworkflow-0.146.0) (2027-01-01)
 

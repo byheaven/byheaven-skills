@@ -22,7 +22,7 @@ Read the project's learning-record branch when one exists; research retention an
 
 **Defaults for authorized or selected candidates:**
 
-1. **No blocker — continue now.** Merge into one continuation delivered by this task owner in the same turn (using needed PRs), recorded as a parent-linked owned record when rules allow, else via PR or report. Standalone owners start no extra task-owning session; bounded workers follow [Topology](production.md#topology).
+1. **No blocker — continue now.** Keep user dialogue and task ownership continuous in this task owner (recorded as a parent-linked owned record when rules allow, else via PR or report) and start immediately, choosing inline continuation vs. fresh dispatch per [Fresh execution context](production.md#fresh-execution-context) (never coding a newly appended PR, distinct subsystem, or post-compaction phase inside a hot or compacted session). Standalone owners start no extra task-owning session and route bounded work through [Topology](production.md#topology).
 2. **Blocked — queue or observe.** Record with its blocker unowned in the project queue for the Manager (otherwise report). When only later real use supplies evidence, record an observation under [Predicate closure](evidence.md#predicate-closure).
 3. **Deferred only on user instruction.** Never self-defer without a start condition.
 

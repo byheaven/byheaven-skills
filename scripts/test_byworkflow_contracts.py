@@ -805,6 +805,8 @@ class ByworkflowContractsTest(unittest.TestCase):
             ("direction.md", direction),
             ("production.md", production),
             ("evidence.md", evidence),
+            ("closure.md", (BYWORKFLOW / "skills/task-owner/references/closure.md").read_text(encoding="utf-8")),
+            ("repo-integration.md", (BYWORKFLOW / "skills/task-owner/references/repo-integration.md").read_text(encoding="utf-8")),
             ("manager/SKILL.md", manager),
             ("manager/references/project.md", (BYWORKFLOW / "skills/manager/references/project.md").read_text(encoding="utf-8")),
             ("task-owner/SKILL.md", task_owner),
@@ -897,6 +899,96 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("sample-based sequential early-stopping", evidence)
         self.assertIn("zero-polling high-risk runtime anomaly alert", manager)
         self.assertIn("sequential futility early-stopping", manager)
+
+    def test_fresh_context_parallel_waves_and_batch_dispatch_contracts(self) -> None:
+        task_owner_path = BYWORKFLOW / "skills/task-owner/SKILL.md"
+        closure_path = BYWORKFLOW / "skills/task-owner/references/closure.md"
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        repo_integration_path = BYWORKFLOW / "skills/task-owner/references/repo-integration.md"
+        manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
+        project_path = BYWORKFLOW / "skills/manager/references/project.md"
+
+        task_owner = task_owner_path.read_text(encoding="utf-8")
+        closure = closure_path.read_text(encoding="utf-8")
+        production = production_path.read_text(encoding="utf-8")
+        repo_integration = repo_integration_path.read_text(encoding="utf-8")
+        manager = manager_path.read_text(encoding="utf-8")
+        project = project_path.read_text(encoding="utf-8")
+
+        def resolved_links_in(src: Path, snippet: str) -> set[tuple[Path, str]]:
+            return {
+                ((src.parent / t).resolve() if t else src.resolve(), a)
+                for t, a in MD_LINK.findall(snippet)
+                if not t.startswith(("http://", "https://", "mailto:"))
+            }
+
+        def section_body(text: str, heading: str) -> str:
+            marker = f"\n{heading}\n"
+            self.assertIn(marker, text, f"Missing heading {heading}")
+            after = text.split(marker, 1)[1]
+            level = len(heading.split(" ", 1)[0])
+            match = re.search(rf"^#{{1,{level}}}\s+", after, flags=re.M)
+            return after[: match.start()] if match else after
+
+        # 1. Required single-authority anchors exist and retired anchor is removed
+        production_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(production)}
+        for required_anchor in ("topology", "fresh-execution-context", "multi-unit-delivery", "integration"):
+            self.assertIn(required_anchor, production_anchors, f"production.md missing #{required_anchor}")
+
+        project_anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(project)}
+        self.assertIn("batch-parallel-dispatch", project_anchors)
+        self.assertNotIn("freed-slot-refill", project_anchors)
+
+        # 2. Section-scoped consumer wiring and entry placement
+        delivery_first_para = section_body(task_owner, "## Delivery").strip().split("\n\n", 1)[0]
+        self.assertIn(
+            (production_path.resolve(), "fresh-execution-context"),
+            resolved_links_in(task_owner_path, delivery_first_para),
+            "task-owner/SKILL.md must surface #fresh-execution-context in the opening paragraph of Delivery",
+        )
+
+        closure_defaults = closure.split("**Defaults for authorized or selected candidates:**", 1)[1]
+        self.assertNotIn("in the same turn (using needed prs)", closure_defaults.lower())
+        self.assertIn(
+            (production_path.resolve(), "fresh-execution-context"),
+            resolved_links_in(closure_path, closure_defaults),
+            "closure.md continuation defaults must link to production.md#fresh-execution-context",
+        )
+
+        integration_seq = section_body(repo_integration, "## Integration sequence")
+        self.assertIn(
+            (production_path.resolve(), "integration"),
+            resolved_links_in(repo_integration_path, integration_seq),
+            "repo-integration.md#integration-sequence must link to production.md#integration",
+        )
+
+        for heading in ("## Taking work", "## After delivery"):
+            self.assertIn(
+                (project_path.resolve(), "batch-parallel-dispatch"),
+                resolved_links_in(manager_path, section_body(manager, heading)),
+                f"manager/SKILL.md {heading} must link to project.md#batch-parallel-dispatch",
+            )
+
+        self.assertIn(
+            (project_path.resolve(), "batch-parallel-dispatch"),
+            resolved_links_in(project_path, section_body(project, "## Mandate-covered followups")),
+            "project.md#mandate-covered-followups must link to #batch-parallel-dispatch",
+        )
+        self.assertIn(
+            (production_path.resolve(), "multi-unit-delivery"),
+            resolved_links_in(project_path, section_body(project, "## Task sizing")),
+            "project.md#task-sizing must link to production.md#multi-unit-delivery",
+        )
+
+        # 3. Retired freed-slot framing/anchor must not recur across active skills or agents
+        for md in sorted((BYWORKFLOW / "skills").rglob("*.md")) + sorted((BYWORKFLOW / "agents").rglob("*.md")):
+            low = md.read_text(encoding="utf-8").lower()
+            for retired in ("#freed-slot-refill", "freed-slot", "freed slots", "refilling slots"):
+                self.assertNotIn(
+                    retired,
+                    low,
+                    f"{md.relative_to(ROOT)} must not revive retired framing `{retired}`",
+                )
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}

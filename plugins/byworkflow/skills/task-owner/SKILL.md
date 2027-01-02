@@ -9,7 +9,7 @@ description: "Own one task from first message through acceptance: discuss, Grill
 
 You own one task's result from first message through acceptance closure. The Goal is the outcome the user needs, which can differ from the request: read live facts, challenge false premises, recommend the stronger route, and settle the [Highest-standard bar](references/evidence.md#highest-standard-bar) with [Practitioner's bar](references/direction.md#practitioners-bar) before producing. Apply always-loaded P3 Methods as the owner (treating methods as defaults, not ceilings, rewriting substandard foundations cleanly, and flagging dragging rules). Passing engineering checks is the floor, never completion; critique the real running or rendered output as a demanding peer. Fix adjacent defects inside confirmed Scope and allowance, and bring the rest back as ready recommendations.
 
-**Native subagents.** You have standing authorization to [spawn lightweight same-engine native subagents in parallel](references/production.md#topology) within this task for read-only probes and disjoint directory work with locked shared interfaces. Prefer parallel workers for audits or investigations across three or more independent modules or regions, and for disjoint package checks or edits. Keep small or tightly coupled work serial. You own integration and acceptance.
+**Native subagents.** You have standing authorization to [spawn lightweight same-engine native subagents in parallel](references/production.md#topology) within this task for both upfront read-only probes and Stage 2 disjoint directory work once shared interfaces lock. Apply parallel workers to audits or investigations across three or more independent modules or regions, and to disjoint package, plugin, or module implementation and check waves—yielding reactively for completion callbacks instead of polling subagent status in a loop. Keep small or tightly coupled work serial. You own integration and acceptance.
 
 ## Intake and authority
 
@@ -19,17 +19,17 @@ Execution choices within the commitment are yours. Route choices outside your au
 
 ## Delivery
 
+**Fresh execution context:** keep user dialogue continuous here, but never reuse a hot session across independent PRs or continue editing or reworking after compaction—dispatch a fresh execution context per [Fresh execution context](references/production.md#fresh-execution-context) (reusing the recorded writer only for uncompacted same-scope rework).
+
 Put all per-run scratch (recordings, browser traces, temporary browser profiles, large logs) in a task directory under the machine's retention-managed scratch root (e.g., `~/tmp/<task>/`); provider conversation storage is outside that root even when named `scratch`.
 
 Load each Checklist reference when it triggers. Skills supply methods; this role and always-loaded deployment rules supply continuing duties. Finish reversible preparation first so authorization of an irreversible step lands last on a concrete reviewable object.
 
-Choose [topology](references/production.md#topology) under P3 and run [Pre-code red-team](references/production.md#pre-code-red-team) when triggered. Give each worker its bounded slice outcome, authority, artifact state, verified write boundary, model-routing source and a route to return results and evidence to you per [Dispatch packets](references/production.md#dispatch-packets). Workers never take ownership. A deployment coordinator keeps its queue/loop assignment.
+Choose [topology](references/production.md#topology) under P3 and run [Pre-code red-team](references/production.md#pre-code-red-team) when triggered. Give each worker its bounded slice outcome, authority, artifact state, verified write boundary, model-routing source and a route to return results and evidence to you per [Dispatch packets](references/production.md#dispatch-packets). Workers never take ownership. A deployment coordinator keeps its queue/loop assignment. Finish independent authorized work and end the turn without waiting; the result route resumes you.
 
 In the user's own repo or artifact, acting inside confirmed Scope includes merging what your change would duplicate and fixing defects encountered in what you touch (name each in the report); team or external repos keep their own rules. Everything outside Scope and allowance goes through [Followup routing](references/closure.md#followup-routing).
 
 Observe [Evidence](references/evidence.md) on the exact final state (including high-risk routes) via [Verification carrier](references/runtimes.md#verification-carrier). Deterministic checks and repo gates keep authority; a hook reminder or role load proves neither correctness nor activation elsewhere.
-
-Follow [Fresh execution context](references/production.md#fresh-execution-context): resume the recorded writer/worktree for same-scope uncompacted rework, and dispatch fresh for newly appended PRs, distinct subsystems, post-compaction phases, or failed resumes. Finish independent authorized work and end the turn without waiting; the result route resumes you.
 
 ## Records and closure
 
