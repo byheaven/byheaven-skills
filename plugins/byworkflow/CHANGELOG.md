@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.147.1...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.0...HEAD)
+
+## [0.148.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.147.1...byworkflow-0.148.0) (2027-01-02)
+
+**Cleaner handoffs and quieter refills** — Independent reviews now pass immutable pinned artifact references instead of raw child transcripts, every event-driven runtime yields its turn cleanly while waiting on subscribed work, and unattended routine tasks close into a one-way ledger with work-conserving coalesced refill so your Manager wakes only when action or refill is needed.
+
+### Improvements
+
+- **Verifier handoffs** Independent reviews now use Claim-Check artifact handoffs (pinned commit SHA or file SHA-256 and zero-spoiler envelope path to a structured verdict path) with post-verdict hash verification instead of scraping raw child activity transcripts
+- **Reactive waiting** All agent engines on event-driven hosts now finish independent local work and end the turn with zero further tool calls after dispatching subscribed workers or verifiers rather than polling status in a loop
+- **Routine closure and refill** Detached unattended routine tasks now close through single task-owner acceptance and claim release into a one-way no-reply closure ledger with work-conserving short-window coalesced refill (zero polling and zero wait-for-zero barrier), while foreground tasks, human decisions, failures, blocks, staged handoffs, and high-signal friction still wake the Manager immediately
 
 ## [0.147.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.147.0...byworkflow-0.147.1) (2027-01-02)
 
