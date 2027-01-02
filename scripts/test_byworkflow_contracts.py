@@ -1287,10 +1287,18 @@ class ByworkflowContractsTest(unittest.TestCase):
 
     def test_ai_evals_calibration_error_discovery_and_isolation_contracts(self) -> None:
         ai_evals_path = BYWORKFLOW / "skills/ai-evals/SKILL.md"
+        openai_yaml_path = BYWORKFLOW / "skills/ai-evals/agents/openai.yaml"
         ai_evals = ai_evals_path.read_text(encoding="utf-8")
-        low = ai_evals.lower()
 
-        # Single-skill containment: no fragmented companion eval skills added
+        def section_body(text: str, heading: str) -> str:
+            marker = f"\n{heading}\n"
+            self.assertIn(marker, text, f"Missing heading {heading}")
+            after = text.split(marker, 1)[1]
+            level = len(heading.split(" ", 1)[0])
+            match = re.search(rf"^#{{1,{level}}}\s+", after, flags=re.M)
+            return after[: match.start()] if match else after
+
+        # 1. Single-skill containment & adapter short_description length bound (25-64 chars)
         for forbidden_skill in (
             "error-discovery",
             "validate-evaluator",
@@ -1303,87 +1311,116 @@ class ByworkflowContractsTest(unittest.TestCase):
                 (BYWORKFLOW / "skills" / forbidden_skill).exists(),
                 f"ai-evals upgrades must stay inside skills/ai-evals rather than adding skills/{forbidden_skill}",
             )
+        short_desc_match = re.search(r'^\s*short_description:\s*"([^"]+)"\s*$', openai_yaml_path.read_text(encoding="utf-8"), re.M)
+        self.assertIsNotNone(short_desc_match, "ai-evals/agents/openai.yaml must declare quoted short_description")
+        short_desc_len = len(short_desc_match.group(1))
+        self.assertGreaterEqual(short_desc_len, 25, "ai-evals openai.yaml short_description too short (<25 chars)")
+        self.assertLessEqual(short_desc_len, 64, "ai-evals openai.yaml short_description exceeds 64-char authoring limit")
 
-        # Anchor and cross-section link integrity
+        # 2. Structural anchors and internal link wiring
         anchors = {slugify_heading(m.group(1)) for m in HEADING.finditer(ai_evals)}
         self.assertIn("2-error-discovery-and-lightweight-trace-review", anchors)
         self.assertIn(
             ("", "2-error-discovery-and-lightweight-trace-review"),
-            MD_LINK.findall(ai_evals),
-            "Iteration guidance must link to #2-error-discovery-and-lightweight-trace-review",
+            MD_LINK.findall(section_body(ai_evals, "## 6. Single-variable iteration and plateau triage")),
+            "Iteration section must link to #2-error-discovery-and-lightweight-trace-review",
         )
 
-        # 1. Binary judge TPR/TNR calibration + Rogan-Gladen bias correction + Bootstrap 95% CI + power/prevalence
-        for cue in (
-            "tpr",
-            "tnr",
-            "human-labeled ground truth",
-            "rogan-gladen",
-            "(p_obs + tnr - 1) / (tpr + tnr - 1)",
-            "tpr + tnr > 1",
-            "bootstrap 95% ci",
-            "low true failure prevalence",
-            "ppv",
-            "false-red",
-            "false-green",
-            "arbitrary static sample-size floors",
-        ):
-            self.assertIn(cue, low, f"ai-evals/SKILL.md missing calibration/power clause: {cue}")
+        # 3. Section-scoped relational checks on Judge design & Calibration/Power (§1)
+        audit_sec = section_body(ai_evals, "## 1. Audit the eval before trusting or climbing").lower()
+        self.assertRegex(
+            audit_sec,
+            r"`critique`[^.\n]*\bbefore\b[^.\n]*`pass`/`fail`",
+            "Grader prompt discipline must require critique strictly before Pass/Fail",
+        )
+        self.assertRegex(
+            audit_sec,
+            r"few-shot[^.\n]*strictly from `train`[^.\n]*never from `dev` or `held-out test`",
+            "Grader prompt discipline must isolate few-shot examples to train only",
+        )
+        self.assertRegex(
+            audit_sec,
+            r"opaque ids[^.\n]*\bnever\b[^.\n]*readable markers[^.\n]*sanity_\*",
+            "Blind sentinels must require opaque random IDs and prohibit readable sanity_* markers",
+        )
+        self.assertRegex(
+            audit_sec,
+            r"rogan-gladen[^.\n]*\(p_obs \+ tnr - 1\) / \(tpr \+ tnr - 1\)[^.\n]*tpr \+ tnr > 1"
+            r"[^.\n]*bootstrap 95% ci[^.\n]*jointly resampling both calibration and evaluation",
+            "Calibration must pair Rogan-Gladen (TPR+TNR>1) with joint calibration+evaluation Bootstrap 95% CI",
+        )
+        self.assertRegex(
+            audit_sec,
+            r"verify calibration transfers[^.\n]*re-calibrate per affected variant or slice",
+            "Calibration must verify transfer or re-calibrate per affected variant/slice",
+        )
+        self.assertRegex(
+            audit_sec,
+            r"paired delta ci half-width[^.\n]*clustering dependent repetitions by case",
+            "Power guidance must preserve paired delta CI half-width with case-level clustering",
+        )
+        self.assertRegex(audit_sec, r"false-red[^.\n]*false-green", "Power guidance must explain false-red and false-green traps")
+        self.assertRegex(audit_sec, r"low true failure prevalence[^.\n]*ppv", "Calibration must cover low-prevalence PPV")
 
-        # 2. Error discovery: dimension-stratified + random baseline, human-first open coding + on-demand AI back-scan, distinct records
-        for cue in (
-            "dimension-stratified + random sampling",
-            "deduplicated across strata",
-            "without hardcoded mechanical cluster/random ratios",
-            "human-first open coding",
-            "on demand",
-            "back-scan",
-            "distinct records",
-            "never raw annotation counts",
-            "never let ai invent the taxonomy autonomously",
-            "persistent background annotation daemons",
-        ):
-            self.assertIn(cue, low, f"ai-evals/SKILL.md missing error-discovery clause: {cue}")
+        # 4. Section-scoped checks on Error discovery & Disposable viewer (§2)
+        discovery_sec = section_body(ai_evals, "## 2. Error discovery and lightweight trace review").lower()
+        self.assertRegex(
+            discovery_sec,
+            r"representatives across those dimensions[^.\n]*random baseline[^.\n]*deduplicated",
+            "Error discovery must combine deduplicated dimension-stratified and random baseline sampling",
+        )
+        self.assertRegex(
+            discovery_sec,
+            r"human defines the taxonomy first.*never let ai invent the taxonomy autonomously",
+            "Error discovery must keep taxonomy human-defined",
+        )
+        self.assertRegex(
+            discovery_sec,
+            r"distinct records[^.\n]*never raw annotation counts",
+            "Error discovery must count by distinct records rather than raw annotations",
+        )
+        self.assertRegex(
+            discovery_sec,
+            r"random baseline slice or design-weighted sampling",
+            "Error discovery must separate discovery counts from unbiased/design-weighted population prevalence",
+        )
+        self.assertRegex(
+            discovery_sec,
+            r"single-file html[^\n]*scratch directory[^\n]*delete it once the review closes[^\n]*never[^\n]*persistent web annotation platform",
+            "Disposable HTML viewer must live in scratch, be deleted after review, and avoid persistent platforms",
+        )
 
-        # 3. Disposable single-file HTML viewer in scratch, no persistent review platform
-        for cue in (
-            "single-file html",
-            "~/tmp/<task>/",
-            "delete it once the review closes",
-            "persistent web annotation platform",
-        ):
-            self.assertIn(cue, low, f"ai-evals/SKILL.md missing disposable-viewer clause: {cue}")
+        # 5. Held-out paired promotion gate (§4) and scoped completion bounds
+        split_sec = section_body(ai_evals, "## 4. Train and held-out test split").lower()
+        self.assertRegex(
+            split_sec,
+            r"paired held-out test delta[^.\n]*paired case-clustered confidence intervals",
+            "Held-out promotion gate must require paired case-clustered delta CIs",
+        )
+        done_tail = ai_evals.rsplit("\n\n", 1)[-1].lower()
+        self.assertIn("standalone error discovery", done_tail)
+        self.assertIn("comparative or hillclimbing evals", done_tail)
 
-        # 4. Judge prompt & isolation discipline: critique before Pass/Fail, train-only few-shot, opaque blind sentinel IDs
-        for cue in (
-            "critique before verdict",
-            "`critique`",
-            "`pass`/`fail`",
-            "`train`-only few-shot isolation",
-            "strictly from `train` data",
-            "opaque blind sentinels",
-            "cryptographically random opaque ids",
-            '`"sanity_*"`',
-            "physically separate from `train` files",
-        ):
-            self.assertIn(cue, low, f"ai-evals/SKILL.md missing judge/isolation clause: {cue}")
-
-        # Preserved user-input prompts
+        # 6. Preserved exact user-input prompts (original 3 + conditional discovery handoff)
         for exact_prompt in (
+            '"Here are the sampled traces (<N> distinct records). Which failure modes do you see, and what categories should we track before scanning the rest?"',
             '"Here are the proposed eval cases (<N> cases). Are they representative, and should any be added, changed, or removed?"',
             '"Here are the pilot outputs and grades. Would you score any differently, and do you approve running the full eval (<N> cases × <R> reps)?"',
             '"This change modifies the eval harness or grader (<files>). Review the diff and confirm whether to update the eval and re-baseline?"',
         ):
-            self.assertIn(exact_prompt, ai_evals, f"ai-evals/SKILL.md must preserve user prompt: {exact_prompt}")
+            self.assertIn(exact_prompt, ai_evals, f"ai-evals/SKILL.md must preserve exact user prompt: {exact_prompt}")
 
-        # Zero static mechanical caps or retired hardcoded sampling ratios
+        # 7. Zero static mechanical caps (including case/sample/label/round caps and hardcoded split ratios)
         mech_cap_re = re.compile(
-            r"\b(?:max|at most|no more than|within)\s+\d+\s+(?:minutes?|mins?|seconds?|words?|lines?|steps?|chars?|characters?)\b",
+            r"\b(?:max|at most|no more than|within|at least|minimum(?: of)?)\s+\d+\s+"
+            r"(?:minutes?|mins?|seconds?|words?|lines?|steps?|chars?|characters?|"
+            r"cases?|samples?|examples?|labels?|rounds?|traces?)\b"
+            r"|\b\d+\s*[-–]\s*\d+\s+(?:cases?|samples?|examples?|labels?|rounds?|traces?)\b"
+            r"|\b60\s*[-–]\s*70%|\b30\s*[-–]\s*40%",
             re.I,
         )
-        self.assertEqual(mech_cap_re.findall(ai_evals), [], "ai-evals/SKILL.md must not introduce static mechanical caps")
-        for forbidden in ("20–50 cases", "2–3 consecutive rounds", "60–70%", "30–40%", "watch_annotations"):
-            self.assertNotIn(forbidden, low, f"ai-evals/SKILL.md must not retain hardcoded/daemon phrasing `{forbidden}`")
+        self.assertEqual(mech_cap_re.findall(ai_evals), [], "ai-evals/SKILL.md must not introduce static mechanical caps or hardcoded ratios")
+        self.assertNotIn("watch_annotations", ai_evals.lower())
 
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
