@@ -1190,6 +1190,79 @@ class ByworkflowContractsTest(unittest.TestCase):
         )
         self.assertEqual(mech_cap_re.findall(runtimes), [], "runtimes.md must not introduce static mechanical caps")
 
+    def test_three_tier_review_boundary_calibration_contracts(self) -> None:
+        evidence_path = BYWORKFLOW / "skills/task-owner/references/evidence.md"
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        repo_integration_path = BYWORKFLOW / "skills/task-owner/references/repo-integration.md"
+
+        evidence = evidence_path.read_text(encoding="utf-8")
+        production = production_path.read_text(encoding="utf-8")
+        repo_integration = repo_integration_path.read_text(encoding="utf-8")
+
+        def resolved_links_in(src: Path, snippet: str) -> set[tuple[Path, str]]:
+            return {
+                ((src.parent / t).resolve() if t else src.resolve(), a)
+                for t, a in MD_LINK.findall(snippet)
+                if not t.startswith(("http://", "https://", "mailto:"))
+            }
+
+        def section_body(text: str, heading: str) -> str:
+            marker = f"\n{heading}\n"
+            self.assertIn(marker, text, f"Missing heading {heading}")
+            after = text.split(marker, 1)[1]
+            level = len(heading.split(" ", 1)[0])
+            match = re.search(rf"^#{{1,{level}}}\s+", after, flags=re.M)
+            return after[: match.start()] if match else after
+
+        owner_acceptance = section_body(evidence, "## Owner acceptance").lower()
+        for cue in (
+            "highest-consequence path or state",
+            "diff size and hotfix urgency never downgrade risk",
+            "provider auth-health or quota-alert filtering",
+            "irreversible-deletion or durable write-ahead/archive-deletion guard",
+            "cross-family post-code review regardless of labels",
+            "a pre-code red-team never replaces it",
+        ):
+            self.assertIn(cue, owner_acceptance, f"evidence.md#owner-acceptance missing `{cue}`")
+        self.assertNotIn(
+            "auth/alert-health filtering",
+            owner_acceptance,
+            "evidence.md#owner-acceptance must use narrowed provider auth-health/quota-alert wording",
+        )
+
+        pre_code_rt = section_body(production, "### Pre-code red-team").lower()
+        for cue in (
+            "complements rather than replaces the required post-code cross-family review",
+            "global runtime/browser api hooks",
+            "cross-session/async lifecycle state",
+        ):
+            self.assertIn(cue, pre_code_rt, f"production.md#pre-code-red-team missing `{cue}`")
+
+        integration_seq = section_body(repo_integration, "## Integration sequence")
+        self.assertIn(
+            (evidence_path.resolve(), "owner-acceptance"),
+            resolved_links_in(repo_integration_path, integration_seq),
+            "repo-integration.md#integration-sequence must link to evidence.md#owner-acceptance",
+        )
+        integration_seq_low = integration_seq.lower()
+        for cue in (
+            "3-tier risk classification",
+            "highest-consequence path touched",
+            "why review/red-team ran or skipped",
+        ):
+            self.assertIn(cue, integration_seq_low, f"repo-integration.md#integration-sequence missing `{cue}`")
+
+        mech_cap_re = re.compile(
+            r"\b(?:max|at most|no more than|within)\s+\d+\s+(?:minutes?|mins?|seconds?|words?|lines?|steps?|chars?|characters?)\b",
+            re.I,
+        )
+        for label, text in (
+            ("evidence.md", evidence),
+            ("production.md", production),
+            ("repo-integration.md", repo_integration),
+        ):
+            self.assertEqual(mech_cap_re.findall(text), [], f"{label} must not introduce static mechanical caps")
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 

@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.1...HEAD)
+
+## [0.148.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.148.0...byworkflow-0.148.1) (2027-01-02)
+
+**Tighter 3-tier review boundaries** — High-risk changes now keep post-code cross-family review regardless of diff size, hotfix urgency, or upfront red-teaming, complex browser-hook and cross-session client changes stay in Tier-2, and every pull request records its risk tier and review rationale.
+
+### Improvements
+
+- **Owner acceptance** Risk classification now follows the highest-consequence path or state touched regardless of diff size or hotfix urgency, adds provider auth-health or quota-alert filtering and durable write-ahead/archive-deletion guards alongside irreversible-deletion paths as high-risk, and states that pre-code red-teaming never replaces required post-code cross-family review
+- **Pre-code red-team** Upfront red-teaming explicitly complements rather than replaces post-code cross-family review on high-risk changes, and the skip exemption now excludes edits modifying global runtime/browser API hooks or cross-session/async lifecycle state
+- **Pull request integration** Pull request descriptions now record the 3-tier risk classification, naming the highest-consequence path touched and why review or red-teaming ran or skipped
 
 ## [0.148.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.147.1...byworkflow-0.148.0) (2027-01-02)
 
