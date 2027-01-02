@@ -586,13 +586,67 @@ class ByworkflowContractsTest(unittest.TestCase):
         self.assertIn("p0/p1", surplus_lower)
         self.assertIn("filler patrol", surplus_lower)
 
-        # F03: per-account / per-model-pool idle (not host-wide idle), retaining hardware/brake/shared/short-window
-        # guards and rolling-weekly first-ignition exemption, without overclaiming unrelated pools never block.
-        self.assertNotIn("while the host is genuinely idle", surplus_lower)
-        self.assertNotIn("never suppress", surplus_lower)
-        self.assertNotIn("never block", surplus_lower)
-        self.assertIn("account and model pool", surplus_lower)
-        self.assertIn("exempt from the normal pool idle interval", surplus_lower)
+        # Expiring-surplus pumping is gated by objective backpressure (not host/pool idle or zero active workers,
+        # and decoupled from resident Manager control-plane state), while rolling-weekly keeps the cross-host
+        # active-session guard strictly for first-session natural ignition.
+        for retired in (
+            "while the host is genuinely idle",
+            "is genuinely idle across hosts",
+            "idle expiring-surplus",
+            "exempt from the normal pool idle interval",
+            "staying silent while active",
+            "abundant positive balance",
+            "never suppress",
+            "never block",
+        ):
+            self.assertNotIn(retired, surplus_lower, f"surplus-quota must not revive retired wording `{retired}`")
+        manager_lower = manager_path.read_text(encoding="utf-8").lower()
+        self.assertNotIn("idle expiring-surplus", manager_lower)
+        self.assertIn("expiring-surplus wakeup", manager_lower)
+        self.assertIn("rolling-weekly ignition wakeup", manager_lower)
+
+        expiring_bullet = surplus_lower.split("**expiring-surplus pumping", 1)[1].split(
+            "**rolling-weekly first-session wakeup", 1
+        )[0]
+        rolling_bullet = surplus_lower.split("**rolling-weekly first-session wakeup", 1)[1].split("\n- ", 1)[0]
+
+        for required in (
+            "evaluates eligibility and issues one crash-safe deduplicated wakeup",
+            "even while workers are already active on that account and model pool",
+            "decoupled from resident manager control-plane state",
+            "without requiring zero active workers or a pool-idle interval",
+            "live host hardware headroom",
+            "recovery readiness",
+            "short-window headroom below its cutoff",
+            "weekly usage below the expiring [stop threshold](#observable-stop)",
+            "fresh authorized positive bonus balance",
+            "open quality brake",
+            "per-pool and per-target cooldowns",
+            "persistent adaptive backoff",
+            "staying silent during cooldown/backoff or once headroom drops below threshold",
+        ):
+            self.assertIn(required, expiring_bullet, f"expiring-surplus bullet missing `{required}`")
+        self.assertNotIn("may issue one", expiring_bullet)
+        self.assertNotIn("no active session already using", expiring_bullet)
+
+        for required in (
+            "evaluates eligibility and issues one crash-safe deduplicated wakeup only when",
+            "objective host hardware headroom",
+            "recovery readiness",
+            "short-window headroom below its cutoff",
+            "open quality brake",
+            "per-pool/target cooldowns and persistent adaptive backoff",
+            "no active session already using that account and model pool across hosts",
+            "unknown or unmapped account aliases as shared",
+            "staying silent once any session uses that pool",
+        ):
+            self.assertIn(required, rolling_bullet, f"rolling-weekly bullet missing `{required}`")
+
+        # Observable stop thresholds stay pinned per window class (95% short-window, 95% normal weekly, 98% expiring).
+        stop_section = surplus_lower.split("### observable stop\n", 1)[1].split("\n## ", 1)[0]
+        self.assertRegex(stop_section, r"- \*\*short session windows[^:\n]*:\*\* \*\*95% or more of the shorter session window used\*\*")
+        self.assertRegex(stop_section, r"- \*\*normal weekly windows:\*\* \*\*95% or more of the included weekly allowance used")
+        self.assertRegex(stop_section, r"- \*\*expiring weekly windows\*\*[^:\n]*: \*\*98% or more of the included weekly allowance used")
 
         # B04: independent short-window hard cutoff alongside 95% normal / 98% expiring weekly thresholds.
         self.assertIn("short-window cutoff", surplus_lower)

@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.147.0...HEAD)
+## [Unreleased](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.147.1...HEAD)
+
+## [0.147.1](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.147.0...byworkflow-0.147.1) (2027-01-02)
+
+**Use expiring quota while work runs** — Expiring subscription allowance and authorized expiring free bonus credits now launch additional verified work whenever hardware, short-window, weekly stop, quality-brake, and cooldown limits allow—even while workers are already active on that pool or a Manager is busy. Reset rolling-weekly pools still wait for zero active sessions across hosts before starting their first real session.
+
+### Improvements
+
+- **Surplus quota** Expiring-surplus wakeups now fire from objective backpressure instead of waiting for zero active workers or a pool-idle interval, while keeping the cross-host active-session check strictly on rolling-weekly first-session ignition
+- **Manager** Surplus wakeup triggers now reflect continuous backpressure-gated expiring-surplus pumping alongside rolling-weekly ignition
 
 ## [0.147.0](https://github.com/byheaven/byheaven-skills/compare/byworkflow-0.146.0...byworkflow-0.147.0) (2027-01-02)
 
