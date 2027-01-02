@@ -1044,6 +1044,152 @@ class ByworkflowContractsTest(unittest.TestCase):
                     f"{md.relative_to(ROOT)} must not revive retired framing `{retired}`",
                 )
 
+    def test_data_attention_plane_handoffs_and_coalesced_refill_contracts(self) -> None:
+        evidence_path = BYWORKFLOW / "skills/task-owner/references/evidence.md"
+        runtimes_path = BYWORKFLOW / "skills/task-owner/references/runtimes.md"
+        production_path = BYWORKFLOW / "skills/task-owner/references/production.md"
+        task_owner_path = BYWORKFLOW / "skills/task-owner/SKILL.md"
+        manager_path = BYWORKFLOW / "skills/manager/SKILL.md"
+        project_path = BYWORKFLOW / "skills/manager/references/project.md"
+
+        evidence = evidence_path.read_text(encoding="utf-8")
+        runtimes = runtimes_path.read_text(encoding="utf-8")
+        production = production_path.read_text(encoding="utf-8")
+        task_owner = task_owner_path.read_text(encoding="utf-8")
+        manager = manager_path.read_text(encoding="utf-8")
+        project = project_path.read_text(encoding="utf-8")
+
+        def resolved_links_in(src: Path, snippet: str) -> set[tuple[Path, str]]:
+            return {
+                ((src.parent / t).resolve() if t else src.resolve(), a)
+                for t, a in MD_LINK.findall(snippet)
+                if not t.startswith(("http://", "https://", "mailto:"))
+            }
+
+        def section_body(text: str, heading: str) -> str:
+            marker = f"\n{heading}\n"
+            self.assertIn(marker, text, f"Missing heading {heading}")
+            after = text.split(marker, 1)[1]
+            level = len(heading.split(" ", 1)[0])
+            match = re.search(rf"^#{{1,{level}}}\s+", after, flags=re.M)
+            return after[: match.start()] if match else after
+
+        # 1. Claim-Check zero-spoiler artifact handoffs in evidence.md & runtimes.md
+        verifier_dispatch = section_body(evidence, "## Verifier dispatch")
+        self.assertIn(
+            (runtimes_path.resolve(), "verification-carrier"),
+            resolved_links_in(evidence_path, verifier_dispatch),
+            "evidence.md#verifier-dispatch must link to runtimes.md#verification-carrier",
+        )
+        for cue in (
+            "claim-check",
+            "sha-256",
+            "zero-spoiler envelope path",
+            "structured verdict path",
+            "raw child activity transcripts",
+        ):
+            self.assertIn(cue, verifier_dispatch.lower(), f"evidence.md#verifier-dispatch missing `{cue}`")
+
+        verification_carrier = section_body(runtimes, "## Verification carrier")
+        for cue in (
+            "claim-check",
+            "sha-256",
+            "structured verdict path",
+            "raw child activity transcripts",
+            "unchanged candidate and envelope hashes",
+        ):
+            self.assertIn(cue, verification_carrier.lower(), f"runtimes.md#verification-carrier missing `{cue}`")
+
+        # 2. Cross-engine reactive turn-yield in runtimes.md & production.md
+        wait_and_wake = section_body(runtimes, "## Wait and wake")
+        for cue in (
+            "every agent engine and runtime",
+            "event-driven",
+            "end the turn with zero further tool calls",
+            "never busy-polling",
+            "activity transcripts",
+        ):
+            self.assertIn(cue, wait_and_wake.lower(), f"runtimes.md#wait-and-wake missing `{cue}`")
+
+        topology = section_body(production, "## Topology")
+        self.assertIn(
+            (runtimes_path.resolve(), "wait-and-wake"),
+            resolved_links_in(production_path, topology),
+            "production.md#topology must link to runtimes.md#wait-and-wake",
+        )
+        for cue in (
+            "attached subscriptions",
+            "cross-engine reactive turn-yield",
+            "every event-driven runtime",
+            "end the turn with zero further tool calls",
+        ):
+            self.assertIn(cue, topology.lower(), f"production.md#topology missing `{cue}`")
+
+        # 3. One-way closure ledger & work-conserving coalesced refill
+        closure_sec = section_body(task_owner, "## Records and closure")
+        for cue in (
+            "detached unattended routine task",
+            "single `task-owner` behavioral acceptance",
+            "claim release",
+            "one-way durable closure ledger",
+            "`no_reply`",
+            "attached worker and verifier subscriptions",
+            "foreground user-initiated",
+            "`needs_human`",
+            "`failed`",
+            "`blocked`",
+            "`staged_handoff`",
+            "high-signal post-delivery friction",
+        ):
+            self.assertIn(cue, closure_sec.lower(), f"task-owner/SKILL.md#records-and-closure missing `{cue}`")
+
+        batch_dispatch = section_body(project, "## Batch parallel dispatch")
+        self.assertIn(
+            (task_owner_path.resolve(), "records-and-closure"),
+            resolved_links_in(project_path, batch_dispatch),
+            "project.md#batch-parallel-dispatch must link to task-owner/SKILL.md#records-and-closure",
+        )
+        for cue in (
+            "detached (unsubscribed)",
+            "one-way durable closure ledger",
+            "`no_reply`",
+            "work-conserving short-window coalesced refill",
+            "zero polling",
+            "zero wait-for-zero straggler barrier",
+            "remain attached to their owning `task-owner`",
+        ):
+            self.assertIn(cue, batch_dispatch.lower(), f"project.md#batch-parallel-dispatch missing `{cue}`")
+
+        manager_dispatching = section_body(manager, "## Dispatching")
+        self.assertIn(
+            (project_path.resolve(), "batch-parallel-dispatch"),
+            resolved_links_in(manager_path, manager_dispatching),
+            "manager/SKILL.md#dispatching must link to project.md#batch-parallel-dispatch",
+        )
+        self.assertIn("detached", manager_dispatching.lower())
+        self.assertIn("one-way durable closure ledger", manager_dispatching.lower())
+
+        manager_after = section_body(manager, "## After delivery")
+        for cue in (
+            "single task owner",
+            "claim release",
+            "one-way durable closure ledger",
+            "`no_reply`",
+            "immediate bypass wakeup",
+            "`needs_human`",
+            "`failed`",
+            "`blocked`",
+            "`staged_handoff`",
+        ):
+            self.assertIn(cue, manager_after.lower(), f"manager/SKILL.md#after-delivery missing `{cue}`")
+
+        # Ensure runtimes.md introduces no static mechanical caps
+        mech_cap_re = re.compile(
+            r"\b(?:max|at most|no more than|within)\s+\d+\s+(?:minutes?|mins?|seconds?|words?|lines?|steps?|chars?|characters?)\b",
+            re.I,
+        )
+        self.assertEqual(mech_cap_re.findall(runtimes), [], "runtimes.md must not introduce static mechanical caps")
+
     def test_relative_markdown_links_and_anchors_resolve(self) -> None:
         heading_cache: dict[Path, set[str]] = {}
 
